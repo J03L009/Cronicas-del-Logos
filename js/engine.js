@@ -3748,6 +3748,15 @@ class LogosEngine {
 
       const rec = storage.getChapter(cap.id);
       const hasSavedRun = Boolean(rec.currentNodeId);
+      const isDiscovered = Boolean(
+        rec.lastPlayedAt
+        || rec.currentNodeId
+        || rec.completedCount > 0
+        || (Array.isArray(rec.visitedNodes) && rec.visitedNodes.length > 0)
+        || rec.bossBestScore
+        || (rec.relicTier && rec.relicTier !== 'none')
+      );
+      const isIncognito = isPlayableFile && !isDiscovered;
       const bestSint = rec.bestSintonia > 0 ? `${rec.bestSintonia}%` : '--%';
       const achUnlocked = storage.getAchievements().unlocked || {};
       const masterySeal = getBossMasterySealForChapter(cap.id);
@@ -3757,7 +3766,7 @@ class LogosEngine {
         || (masterySeal && achUnlocked[masterySeal.id])
       );
 
-      card.className = `chapter-card carousel-card archive-plaque${isUnlockedPlayable ? '' : ' chapter-card--locked'}${isMastered100 ? ' chapter-card--mastered-100' : ''}`;
+      card.className = `chapter-card carousel-card archive-plaque${isUnlockedPlayable ? '' : ' chapter-card--locked'}${isIncognito ? ' chapter-card--incognito' : ''}${isMastered100 ? ' chapter-card--mastered-100' : ''}`;
       const cardAccent = this._ensureReadableAccent(cap.colorAcento || subject.colorAcento || '#D4AF37');
       card.style.setProperty('--card-accent', cardAccent);
 
@@ -3783,10 +3792,23 @@ class LogosEngine {
       const activeMode = this.selectedReadingMode || rec.currentMode || 'profunda';
       const theme = CHAPTER_VISUAL_THEMES[cap.id];
       const shortTitle = (theme && theme.title) || cap.autorNombre || cap.titulo;
-      const shortSub = (theme && theme.epigraph) || cap.epoca || cap.escenarioEtiqueta || '';
+      const shortSub = isIncognito
+        ? 'Entra al capítulo para revelar al pensador'
+        : ((theme && theme.epigraph) || cap.epoca || cap.escenarioEtiqueta || '');
+
+      const incognitoVeilHtml = isIncognito
+        ? `<div class="chapter-card__incognito-veil" aria-hidden="true">
+            <svg class="chapter-card__incognito-crest" viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.65"/>
+              <polygon points="24,8 38,24 24,40 10,24" stroke="currentColor" stroke-width="1.4" fill="rgba(12,16,26,0.58)"/>
+              <text x="24" y="29" text-anchor="middle" fill="currentColor" font-family="Georgia, serif" font-size="16" font-weight="700">?</text>
+            </svg>
+            <span class="chapter-card__incognito-tag">Por descubrir</span>
+          </div>`
+        : '';
 
       const thumbHtml = cap.personajeId
-        ? `<div class="chapter-card__portrait-stage">${renderCharacter(cap.personajeId, 'serio', { compact: true, variant: 'card' })}</div>`
+        ? `<div class="chapter-card__portrait-stage${isIncognito ? ' chapter-card__portrait-stage--incognito' : ''}">${renderCharacter(cap.personajeId, 'serio', { compact: true, variant: 'card' })}${incognitoVeilHtml}</div>`
         : `<div class="chapter-card__portrait-stage chapter-card__portrait-stage--emblem">${getSubjectLogo(subject.id)}</div>`;
 
       const chapterCoverCfg = resolveChapterCover(cap.id);
@@ -4144,6 +4166,9 @@ class LogosEngine {
       console.error(err);
       return;
     }
+
+    // Revela el retrato del capítulo en el carrusel al entrar por primera vez (compatible con v4)
+    storage.markChapterDiscovered(chapterId);
 
     const saved = storage.getChapter(chapterId);
     const isResuming = !restart && Boolean(saved.currentNodeId && this.activeChapter.nodos[saved.currentNodeId]);

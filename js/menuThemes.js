@@ -156,16 +156,21 @@ export function getProfileAvatarById(avatarId) {
 }
 
 const MENU_MOTE_SEEDS = [
-  { x: 10, y: 22, s: 3.0, d: 9.2, del: -1.1 },
-  { x: 21, y: 68, s: 2.6, d: 10.6, del: -4.2 },
-  { x: 32, y: 36, s: 2.2, d: 8.8, del: -2.4 },
-  { x: 46, y: 78, s: 2.8, d: 11.4, del: -5.6 },
-  { x: 64, y: 26, s: 2.5, d: 9.8, del: -3.0 },
-  { x: 76, y: 64, s: 3.2, d: 10.2, del: -1.8 },
-  { x: 85, y: 42, s: 2.4, d: 8.6, del: -4.9 },
-  { x: 92, y: 74, s: 2.6, d: 11.0, del: -6.3 },
-  { x: 14, y: 48, s: 2.2, d: 9.5, del: -2.9 },
-  { x: 56, y: 18, s: 2.8, d: 10.8, del: -7.1 }
+  { x: 8, y: 20, s: 5.2, d: 8.6, del: -1.1 },
+  { x: 17, y: 74, s: 4.4, d: 9.8, del: -4.2 },
+  { x: 26, y: 38, s: 3.8, d: 8.2, del: -2.4 },
+  { x: 35, y: 82, s: 6.0, d: 10.6, del: -5.6 },
+  { x: 44, y: 28, s: 4.8, d: 9.0, del: -3.0 },
+  { x: 53, y: 66, s: 5.6, d: 9.4, del: -1.8 },
+  { x: 62, y: 22, s: 4.2, d: 8.4, del: -4.9 },
+  { x: 71, y: 76, s: 6.4, d: 10.2, del: -6.3 },
+  { x: 80, y: 40, s: 4.6, d: 8.8, del: -2.9 },
+  { x: 88, y: 68, s: 5.4, d: 9.6, del: -7.1 },
+  { x: 94, y: 28, s: 4.0, d: 9.2, del: -3.7 },
+  { x: 12, y: 52, s: 5.8, d: 10.4, del: -5.1 },
+  { x: 48, y: 16, s: 4.6, d: 8.9, del: -0.9 },
+  { x: 66, y: 50, s: 6.8, d: 11.0, del: -6.8 },
+  { x: 30, y: 60, s: 4.2, d: 9.3, del: -4.4 }
 ];
 
 function buildMotes(kind) {
@@ -175,10 +180,15 @@ function buildMotes(kind) {
 }
 
 function buildEffectLayersHtml(effectType) {
+  const ambientSweep = `
+    <span class="menu-fx-luminous-aura"></span>
+    <span class="menu-fx-sunbeam-sweep"></span>
+  `;
   switch (effectType) {
     case 'tales_sea':
       return `
         <div class="menu-fx-layer menu-fx-layer--tales" aria-hidden="true">
+          ${ambientSweep}
           <span class="menu-fx-sea-glint menu-fx-sea-glint--1"></span>
           <span class="menu-fx-sea-glint menu-fx-sea-glint--2"></span>
           <span class="menu-fx-sea-glint menu-fx-sea-glint--3"></span>
@@ -189,6 +199,7 @@ function buildEffectLayersHtml(effectType) {
     case 'heraclito_fire':
       return `
         <div class="menu-fx-layer menu-fx-layer--heraclito" aria-hidden="true">
+          ${ambientSweep}
           <span class="menu-fx-brazier-glow menu-fx-brazier-glow--left"></span>
           <span class="menu-fx-brazier-glow menu-fx-brazier-glow--right"></span>
           <span class="menu-fx-river-shimmer"></span>
@@ -198,6 +209,7 @@ function buildEffectLayersHtml(effectType) {
     case 'parmenides_zenith':
       return `
         <div class="menu-fx-layer menu-fx-layer--parmenides" aria-hidden="true">
+          ${ambientSweep}
           <span class="menu-fx-zenith-ray menu-fx-zenith-ray--1"></span>
           <span class="menu-fx-zenith-ray menu-fx-zenith-ray--2"></span>
           <span class="menu-fx-zenith-ray menu-fx-zenith-ray--3"></span>
@@ -209,6 +221,7 @@ function buildEffectLayersHtml(effectType) {
     case 'anaximandro_cosmos':
       return `
         <div class="menu-fx-layer menu-fx-layer--anaximandro" aria-hidden="true">
+          ${ambientSweep}
           <span class="menu-fx-horizon-glow"></span>
           <span class="menu-fx-celestial-halo"></span>
           ${buildMotes('star')}
@@ -217,6 +230,7 @@ function buildEffectLayersHtml(effectType) {
     case 'anaximenes_wind':
       return `
         <div class="menu-fx-layer menu-fx-layer--anaximenes" aria-hidden="true">
+          ${ambientSweep}
           <svg class="menu-fx-wind-svg" viewBox="0 0 600 400" preserveAspectRatio="none" fill="none">
             <path d="M-80 110 Q140 74 340 118 T680 96" class="menu-fx-wind-stream menu-fx-wind-stream--1"/>
             <path d="M-100 185 Q180 152 390 198 T700 174" class="menu-fx-wind-stream menu-fx-wind-stream--2"/>
@@ -230,6 +244,7 @@ function buildEffectLayersHtml(effectType) {
     case 'pitagoras_golden':
       return `
         <div class="menu-fx-layer menu-fx-layer--pitagoras" aria-hidden="true">
+          ${ambientSweep}
           <span class="menu-fx-oblique-beam menu-fx-oblique-beam--1"></span>
           <span class="menu-fx-oblique-beam menu-fx-oblique-beam--2"></span>
           <span class="menu-fx-cypress-sway menu-fx-cypress-sway--left"></span>
@@ -240,6 +255,7 @@ function buildEffectLayersHtml(effectType) {
     case 'empedocles_etna':
       return `
         <div class="menu-fx-layer menu-fx-layer--empedocles" aria-hidden="true">
+          ${ambientSweep}
           <span class="menu-fx-etna-plume menu-fx-etna-plume--1"></span>
           <span class="menu-fx-etna-plume menu-fx-etna-plume--2"></span>
           <span class="menu-fx-etna-plume menu-fx-etna-plume--3"></span>
@@ -250,6 +266,7 @@ function buildEffectLayersHtml(effectType) {
     case 'anaxagoras_dawn':
       return `
         <div class="menu-fx-layer menu-fx-layer--anaxagoras" aria-hidden="true">
+          ${ambientSweep}
           <span class="menu-fx-oblique-beam menu-fx-oblique-beam--1"></span>
           <span class="menu-fx-zenith-ray menu-fx-zenith-ray--2"></span>
           <span class="menu-fx-breeze-ribbon menu-fx-breeze-ribbon--1"></span>
@@ -260,6 +277,9 @@ function buildEffectLayersHtml(effectType) {
     default:
       return `
         <div class="menu-fx-layer menu-fx-layer--classic" aria-hidden="true">
+          ${ambientSweep}
+          <span class="menu-fx-oblique-beam menu-fx-oblique-beam--1"></span>
+          <span class="menu-fx-breeze-ribbon menu-fx-breeze-ribbon--1"></span>
           ${buildMotes('gold')}
         </div>
       `;

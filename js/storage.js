@@ -559,6 +559,16 @@ class LogosStorage {
     return this.data.chapters[chapterId];
   }
 
+  markChapterDiscovered(chapterId) {
+    if (!chapterId) return null;
+    const rec = this._ensureChapter(chapterId);
+    if (!rec.lastPlayedAt) {
+      rec.lastPlayedAt = new Date().toISOString();
+      this._save();
+    }
+    return rec;
+  }
+
   saveProgress(chapterId, { nodeId, sintonia, visitedNodes, mode }) {
     const rec = this._ensureChapter(chapterId);
     rec.currentNodeId = nodeId;

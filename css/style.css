@@ -14313,3 +14313,291 @@ button:focus-visible {
 .theme-seal-card__thumb:not(.is-locked) img {
   filter: saturate(1.06) brightness(1.03);
 }
+
+/* =====================================================================
+ * 4. FONDOS DE RECOMPENSA REALMENTE ANIMADOS (60 FPS), MAPA SAGRADO Y RETRATOS
+ * ===================================================================== */
+
+/* 4.1 Animación artística continua y luminosa en el Menú Principal */
+.cover-editorial-stage__img--living {
+  animation: menuBackdropBreatheLive 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes menuBackdropBreatheLive {
+  0% { transform: scale(1.04) translate3d(-1.0%, 0, 0); }
+  50% { transform: scale(1.075) translate3d(0.4%, -0.8%, 0); }
+  100% { transform: scale(1.095) translate3d(1.1%, -1.4%, 0); }
+}
+
+.menu-fx-luminous-aura {
+  position: absolute;
+  inset: -12%;
+  background: radial-gradient(
+    ellipse at 52% 28%,
+    rgba(255, 232, 166, 0.24) 0%,
+    rgba(212, 175, 55, 0.08) 42%,
+    transparent 72%
+  );
+  opacity: 0.45;
+  will-change: transform, opacity;
+  animation: menuAuraBreathe 8.4s ease-in-out infinite alternate;
+}
+
+@keyframes menuAuraBreathe {
+  0% { opacity: 0.28; transform: scale(0.96) translate3d(-1%, 0, 0); }
+  50% { opacity: 0.62; transform: scale(1.04) translate3d(1%, -1%, 0); }
+  100% { opacity: 0.36; transform: scale(0.99) translate3d(0, 1%, 0); }
+}
+
+.menu-fx-sunbeam-sweep {
+  position: absolute;
+  top: -22%;
+  left: -36%;
+  width: 56%;
+  height: 146%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 240, 194, 0.08) 32%,
+    rgba(255, 248, 222, 0.22) 50%,
+    rgba(255, 240, 194, 0.08) 68%,
+    transparent 100%
+  );
+  transform: rotate(22deg) translate3d(-45%, 0, 0);
+  opacity: 0.22;
+  will-change: transform, opacity;
+  animation: menuSunbeamSweep 14s ease-in-out infinite alternate;
+}
+
+@keyframes menuSunbeamSweep {
+  0% { transform: rotate(22deg) translate3d(-38%, 0, 0); opacity: 0.14; }
+  45% { opacity: 0.44; }
+  100% { transform: rotate(22deg) translate3d(118%, 0, 0); opacity: 0.18; }
+}
+
+/* Partículas luminosas suaves con halo radial (sin blur pesado) */
+.menu-fx-mote--gold {
+  background: radial-gradient(circle, #FFF8DC 0%, #F5DA8A 48%, rgba(245, 218, 138, 0) 100%);
+}
+.menu-fx-mote--ember {
+  background: radial-gradient(circle, #FFE5B4 0%, #FF8E3C 52%, rgba(255, 110, 40, 0) 100%);
+}
+.menu-fx-mote--silver {
+  background: radial-gradient(circle, #FFFFFF 0%, #CFE0FF 52%, rgba(207, 224, 255, 0) 100%);
+}
+.menu-fx-mote--star {
+  background: radial-gradient(circle, #FFFFFF 0%, #FFF2C2 50%, rgba(255, 242, 194, 0) 100%);
+}
+.menu-fx-mote--breeze {
+  background: radial-gradient(circle, #F2FDFF 0%, #9EE6F8 52%, rgba(158, 230, 248, 0) 100%);
+}
+.menu-fx-mote--sicily {
+  background: radial-gradient(circle, #FFF0DF 0%, #F5A982 52%, rgba(245, 169, 130, 0) 100%);
+}
+
+@keyframes menuMoteFloat {
+  0% { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.72); }
+  25% { opacity: 0.9; }
+  75% { opacity: 0.68; }
+  100% { opacity: 0; transform: translate3d(18px, -54px, 0) scale(1.18); }
+}
+
+.menu-fx-sea-glint {
+  height: 22px;
+  background: linear-gradient(90deg, transparent 8%, rgba(255, 226, 152, 0.34) 48%, rgba(255, 248, 214, 0.48) 56%, transparent 90%);
+}
+
+.menu-fx-oblique-beam {
+  background: linear-gradient(180deg, rgba(255, 230, 152, 0.32) 0%, rgba(255, 218, 126, 0.1) 56%, transparent 100%);
+}
+
+.menu-fx-zenith-ray {
+  background: linear-gradient(180deg, rgba(236, 244, 255, 0.32) 0%, rgba(226, 236, 255, 0.09) 56%, transparent 100%);
+}
+
+.menu-fx-wind-stream {
+  stroke: rgba(212, 246, 255, 0.42);
+  stroke-width: 1.9;
+}
+
+/* 4.2 Mapa Sagrado del Logos con efectos especiales (60 FPS) */
+.map-canvas-wrap {
+  position: relative;
+  border-radius: 16px;
+  border: 1px solid rgba(232, 201, 98, 0.36);
+  background: #090D16;
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.56),
+    inset 0 0 28px rgba(212, 175, 55, 0.08);
+}
+
+.map-link-energy {
+  fill: none;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.map-link-energy--lit {
+  stroke: #FFF0BA;
+  stroke-width: 2.2;
+  stroke-dasharray: 12 46;
+  opacity: 0.88;
+  animation: mapEnergyFlow 3.4s linear var(--link-delay, 0s) infinite;
+}
+
+.map-link-energy--active {
+  stroke: rgba(232, 201, 98, 0.72);
+  stroke-width: 1.5;
+  stroke-dasharray: 8 54;
+  opacity: 0.7;
+  animation: mapEnergyFlow 4.8s linear var(--link-delay, 0s) infinite;
+}
+
+@keyframes mapEnergyFlow {
+  from { stroke-dashoffset: 58; }
+  to { stroke-dashoffset: -58; }
+}
+
+.map-node__halo--restored {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mapHaloBreathe 3.8s ease-in-out var(--node-delay, 0s) infinite alternate;
+}
+
+@keyframes mapHaloBreathe {
+  0% { opacity: 0.35; transform: scale(0.92); }
+  100% { opacity: 0.85; transform: scale(1.12); }
+}
+
+.map-node__pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mapNodePulse 2.8s ease-out infinite;
+}
+
+@keyframes mapNodePulse {
+  0% { opacity: 0.82; transform: scale(0.84); }
+  100% { opacity: 0; transform: scale(1.38); }
+}
+
+.map-node__orbit {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mapOrbitSpin 18s linear infinite;
+}
+
+@keyframes mapOrbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.map-star {
+  animation: mapStarTwinkle 4.4s ease-in-out var(--star-delay, 0s) infinite alternate;
+}
+
+@keyframes mapStarTwinkle {
+  0% { opacity: 0.22; }
+  100% { opacity: 0.88; }
+}
+
+.map-node:hover .map-node__disc,
+.map-node:focus-visible .map-node__disc {
+  stroke: #FFF0BA;
+  stroke-width: 2.6;
+}
+
+.is-tab-hidden .logos-map-svg *,
+[data-reduced-motion="true"] .logos-map-svg *,
+.is-tab-hidden .menu-fx-luminous-aura,
+.is-tab-hidden .menu-fx-sunbeam-sweep,
+[data-reduced-motion="true"] .menu-fx-luminous-aura,
+[data-reduced-motion="true"] .menu-fx-sunbeam-sweep {
+  animation: none !important;
+}
+
+/* 4.3 Encuadre perfecto de retratos (CERO recorte de cabeza/coronilla) + Modo Incógnito */
+.chapter-card__portrait-stage {
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 34%, rgba(232, 201, 98, 0.22) 0%, rgba(13, 18, 30, 0.88) 76%);
+}
+
+.chapter-card__portrait-stage .portrait-stage-card,
+.chapter-card__portrait-stage .portrait-sprite-wrap {
+  width: 100%;
+  height: 100%;
+  padding: 5px 4px 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.chapter-card__portrait-stage img,
+.chapter-card__portrait-stage .portrait-sprite-img,
+.chapter-card__portrait-stage .portrait-sprite-img--thumb {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: 50% 4% !important;
+  transform: none !important;
+  transform-origin: 50% 0% !important;
+  transition: filter 0.36s ease, opacity 0.36s ease;
+}
+
+/* Modo Incógnito inicial antes de entrar al capítulo */
+.chapter-card--incognito .chapter-card__portrait-stage {
+  border-color: rgba(212, 175, 55, 0.38);
+  background: radial-gradient(circle at 50% 38%, rgba(44, 38, 28, 0.62) 0%, rgba(8, 11, 18, 0.96) 76%);
+}
+
+.chapter-card--incognito .chapter-card__portrait-stage img,
+.chapter-card--incognito .chapter-card__portrait-stage .portrait-sprite-img,
+.chapter-card--incognito .chapter-card__portrait-stage .portrait-sprite-img--thumb {
+  filter: brightness(0.06) contrast(1.35) saturate(0) !important;
+  opacity: 0.72;
+}
+
+.chapter-card__incognito-veil {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px;
+  box-sizing: border-box;
+  background: radial-gradient(circle at 50% 46%, rgba(10, 14, 24, 0.22) 0%, rgba(7, 10, 18, 0.72) 100%);
+  color: #E8C962;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.chapter-card__incognito-crest {
+  width: 34px;
+  height: 34px;
+  color: #E8C962;
+  opacity: 0.94;
+  flex-shrink: 0;
+}
+
+.chapter-card__incognito-tag {
+  font-family: var(--font-sans);
+  font-size: 0.46rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.12;
+  text-align: center;
+  max-width: 78%;
+  text-transform: uppercase;
+  color: #F5DA8A;
+  text-shadow: 0 1px 4px rgba(5, 8, 14, 0.95);
+}
+
+.chapter-card--incognito .chapter-card__subtitle {
+  color: rgba(232, 201, 98, 0.84);
+  font-style: italic;
+}

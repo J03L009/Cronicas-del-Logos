@@ -439,7 +439,7 @@ const MAP_LINKS = [
 export function renderLogosMapSvg(storageObj, selectedChapterId = 'filosofia_cap01_tales') {
   const nodeById = new Map(MAP_NODES.map((n) => [n.id, n]));
 
-  const linksSvg = MAP_LINKS.map(([aId, bId]) => {
+  const linksSvg = MAP_LINKS.map(([aId, bId], idx) => {
     const a = nodeById.get(aId);
     const b = nodeById.get(bId);
     if (!a || !b) return '';
@@ -447,62 +447,150 @@ export function renderLogosMapSvg(storageObj, selectedChapterId = 'filosofia_cap
     const recB = storageObj.getChapter(bId);
     const lit = recA.completedCount > 0 && recB.completedCount > 0;
     const partial = recA.completedCount > 0 || recB.completedCount > 0;
-    return `
+    const touchesSel = aId === selectedChapterId || bId === selectedChapterId;
+
+    const baseLine = `
       <line
+        class="map-link-base${lit ? ' is-lit' : partial ? ' is-partial' : ''}"
         x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"
-        stroke="${lit ? '#E8C962' : partial ? 'rgba(212,175,55,0.42)' : 'rgba(164,176,198,0.22)'}"
-        stroke-width="${lit ? '2.2' : '1.3'}"
+        stroke="${lit ? '#D9B652' : partial ? 'rgba(212,175,55,0.46)' : 'rgba(164,176,198,0.22)'}"
+        stroke-width="${lit ? '2.2' : touchesSel ? '1.6' : '1.2'}"
         ${lit ? '' : 'stroke-dasharray="4 4"'}
       />
     `;
+
+    const energyLine = (lit || partial || touchesSel)
+      ? `<line
+          class="map-link-energy ${lit ? 'map-link-energy--lit' : 'map-link-energy--active'}"
+          x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"
+          style="--link-delay:${(idx * -0.55).toFixed(2)}s"
+        />`
+      : '';
+
+    return baseLine + energyLine;
   }).join('');
 
-  const nodesSvg = MAP_NODES.map((n) => {
+  const nodesSvg = MAP_NODES.map((n, idx) => {
     const rec = storageObj.getChapter(n.id);
     const completed = rec.completedCount > 0;
     const hasReal = Boolean(rec.endingsUnlocked && rec.endingsUnlocked.real);
+    const hasRelic = Boolean(rec.relicTier && rec.relicTier !== 'none');
     const isSel = n.id === selectedChapterId;
+    const stateLabel = completed ? 'Restaurado' : isSel ? 'Disponible' : 'Por explorar';
 
     return `
       <g
-        class="map-node${completed ? ' is-lit' : ''}${isSel ? ' is-selected' : ''}"
+        class="map-node${completed ? ' is-lit' : ''}${isSel ? ' is-selected' : ''}${hasReal ? ' is-real' : ''}"
         data-map-chapter="${n.id}"
         role="button"
         tabindex="0"
-        aria-label="${n.short} (${completed ? 'Restaurado' : 'Por restaurar'})"
+        aria-label="${n.short} (${stateLabel})"
       >
-        ${completed || isSel ? `<circle cx="${n.x}" cy="${n.y}" r="${isSel ? 26 : 22}" fill="${n.accent}" fill-opacity="${isSel ? '0.26' : '0.16'}"/>` : ''}
+        ${completed ? `
+          <circle class="map-node__halo map-node__halo--restored" cx="${n.x}" cy="${n.y}" r="24" fill="${n.accent}" fill-opacity="0.22" style="--node-delay:${(idx * -0.45).toFixed(2)}s"/>
+        ` : ''}
+        ${isSel ? `
+          <circle class="map-node__pulse" cx="${n.x}" cy="${n.y}" r="22" fill="none" stroke="#F5DA8A" stroke-width="1.4"/>
+          <circle class="map-node__orbit" cx="${n.x}" cy="${n.y}" r="23.5" fill="none" stroke="#E8C962" stroke-width="1.15" stroke-dasharray="5 4 2 4"/>
+        ` : ''}
         <circle
-          cx="${n.x}" cy="${n.y}" r="16"
-          fill="${completed ? '#182235' : '#0E131D'}"
-          stroke="${isSel ? '#E8C962' : completed ? n.accent : 'rgba(164,176,198,0.34)'}"
-          stroke-width="${isSel ? '2.6' : completed ? '2' : '1.3'}"
+          class="map-node__disc"
+          cx="${n.x}" cy="${n.y}" r="16.5"
+          fill="${completed ? 'url(#mapNodeLitFill)' : isSel ? 'url(#mapNodeSelFill)' : '#0C121D'}"
+          stroke="${isSel ? '#F5DA8A' : completed ? n.accent : 'rgba(172,184,206,0.34)'}"
+          stroke-width="${isSel ? '2.5' : completed ? '2.1' : '1.3'}"
         />
         <circle
-          cx="${n.x}" cy="${n.y}" r="${hasReal ? 6 : 4.2}"
-          fill="${hasReal ? '#E8C962' : completed ? n.accent : 'rgba(164,176,198,0.45)'}"
+          cx="${n.x}" cy="${n.y}" r="12.5"
+          fill="none"
+          stroke="${completed || isSel ? 'rgba(245,218,138,0.28)' : 'rgba(164,176,198,0.12)'}"
+          stroke-width="0.8"
         />
-        <text x="${n.x}" y="${n.y + 30}" text-anchor="middle" fill="${completed || isSel ? '#EFE8D8' : '#8A8375'}" stroke="#0B101A" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="Georgia, serif" font-size="11" font-weight="700">${n.short}</text>
-        <text x="${n.x}" y="${n.y + 42}" text-anchor="middle" fill="#B5AA94" stroke="#0B101A" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round" font-family="system-ui, sans-serif" font-size="8.5">${n.era}</text>
+        ${hasReal || hasRelic ? `
+          <polygon
+            points="${n.x},${n.y - 7.2} ${n.x + 2.2},${n.y - 2.2} ${n.x + 7.2},${n.y} ${n.x + 2.2},${n.y + 2.2} ${n.x},${n.y + 7.2} ${n.x - 2.2},${n.y + 2.2} ${n.x - 7.2},${n.y} ${n.x - 2.2},${n.y - 2.2}"
+            fill="#FCE8A6"
+          />
+        ` : `
+          <circle
+            cx="${n.x}" cy="${n.y}" r="${completed ? 5.2 : isSel ? 4.8 : 3.6}"
+            fill="${completed ? n.accent : isSel ? '#F5DA8A' : 'rgba(164,176,198,0.44)'}"
+          />
+        `}
+        <text x="${n.x}" y="${n.y + 30}" text-anchor="middle" fill="${completed || isSel ? '#F5EFE0' : '#958D7E'}" stroke="#090D16" stroke-width="4.2" paint-order="stroke" stroke-linejoin="round" font-family="Georgia, serif" font-size="11.2" font-weight="700">${n.short}</text>
+        <text x="${n.x}" y="${n.y + 42}" text-anchor="middle" fill="${completed || isSel ? '#D4C39A' : '#857E70'}" stroke="#090D16" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round" font-family="system-ui, sans-serif" font-size="8.6">${n.era}</text>
       </g>
     `;
   }).join('');
 
   return `
-    <svg class="logos-map-svg" viewBox="0 0 360 374" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Constelación cronológica del Archivo del Logos">
+    <svg class="logos-map-svg" viewBox="0 0 360 404" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Constelación sagrada del Archivo del Logos">
       <defs>
-        <radialGradient id="mapHalo" cx="50%" cy="48%" r="56%">
-          <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.14"/>
-          <stop offset="100%" stop-color="#090D15" stop-opacity="0"/>
+        <radialGradient id="mapSanctuaryBg" cx="50%" cy="46%" r="64%">
+          <stop offset="0%" stop-color="#1A2438"/>
+          <stop offset="56%" stop-color="#0E1524"/>
+          <stop offset="100%" stop-color="#080C14"/>
+        </radialGradient>
+        <radialGradient id="mapHalo" cx="50%" cy="48%" r="54%">
+          <stop offset="0%" stop-color="#E8C962" stop-opacity="0.18"/>
+          <stop offset="55%" stop-color="#8C6D2E" stop-opacity="0.07"/>
+          <stop offset="100%" stop-color="#080C14" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="mapBronzeFrame" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#E8C962" stop-opacity="0.58"/>
+          <stop offset="50%" stop-color="#9A7B38" stop-opacity="0.26"/>
+          <stop offset="100%" stop-color="#E8C962" stop-opacity="0.52"/>
+        </linearGradient>
+        <radialGradient id="mapNodeLitFill" cx="35%" cy="30%" r="75%">
+          <stop offset="0%" stop-color="#293856"/>
+          <stop offset="100%" stop-color="#121A2B"/>
+        </radialGradient>
+        <radialGradient id="mapNodeSelFill" cx="35%" cy="30%" r="75%">
+          <stop offset="0%" stop-color="#352B18"/>
+          <stop offset="100%" stop-color="#141824"/>
         </radialGradient>
       </defs>
-      <rect width="360" height="374" rx="14" fill="#0B101A"/>
-      <rect width="360" height="374" rx="14" fill="url(#mapHalo)"/>
-      <g fill="#E8D8B0" opacity="0.35">
-        <circle cx="34" cy="36" r="1"/><circle cx="322" cy="48" r="1.2"/>
-        <circle cx="44" cy="264" r="1.1"/><circle cx="328" cy="276" r="1"/>
-        <circle cx="182" cy="182" r="1.2"/><circle cx="308" cy="346" r="1"/>
+
+      <!-- Fondo santuario obsidiana-bronce -->
+      <rect width="360" height="404" rx="14" fill="url(#mapSanctuaryBg)"/>
+      <rect width="360" height="404" rx="14" fill="url(#mapHalo)"/>
+
+      <!-- Geometría sagrada y astrolabio griego -->
+      <g class="map-astrolabe" fill="none" stroke="#D4AF37" opacity="0.22">
+        <circle cx="180" cy="198" r="154" stroke-width="0.9" stroke-dasharray="3 6"/>
+        <circle cx="180" cy="198" r="120" stroke-width="0.8"/>
+        <circle cx="180" cy="198" r="82" stroke-width="0.7" stroke-dasharray="6 5"/>
+        <circle cx="180" cy="198" r="40" stroke-width="0.7" opacity="0.7"/>
+        <!-- Rosa de los vientos de 8 puntas -->
+        <line x1="180" y1="22" x2="180" y2="374" stroke-width="0.65" opacity="0.6"/>
+        <line x1="22" y1="198" x2="338" y2="198" stroke-width="0.65" opacity="0.6"/>
+        <line x1="68" y1="86" x2="292" y2="310" stroke-width="0.55" opacity="0.45"/>
+        <line x1="292" y1="86" x2="68" y2="310" stroke-width="0.55" opacity="0.45"/>
+        <!-- Rombo sagrado interior -->
+        <polygon points="180,78 300,198 180,318 60,198" stroke-width="0.65" opacity="0.45"/>
       </g>
+
+      <!-- Marco ceremonial de bronce y filigranas de esquina -->
+      <rect x="6" y="6" width="348" height="392" rx="11" fill="none" stroke="url(#mapBronzeFrame)" stroke-width="1"/>
+      <g fill="none" stroke="#E8C962" stroke-width="1.2" opacity="0.52">
+        <path d="M14 28 V14 H28"/>
+        <path d="M332 14 H346 V28"/>
+        <path d="M14 376 V390 H28"/>
+        <path d="M332 390 H346 V376"/>
+      </g>
+
+      <!-- Estrellas tenues del firmamento -->
+      <g fill="#F4E3B4">
+        <circle class="map-star" cx="32" cy="40" r="1.2" style="--star-delay:0s"/>
+        <circle class="map-star" cx="324" cy="52" r="1.3" style="--star-delay:-1.4s"/>
+        <circle class="map-star" cx="40" cy="264" r="1.1" style="--star-delay:-2.8s"/>
+        <circle class="map-star" cx="326" cy="272" r="1.2" style="--star-delay:-0.9s"/>
+        <circle class="map-star" cx="180" cy="198" r="1.5" style="--star-delay:-2.1s"/>
+        <circle class="map-star" cx="304" cy="358" r="1.1" style="--star-delay:-3.2s"/>
+        <circle class="map-star" cx="56" cy="356" r="1.1" style="--star-delay:-1.7s"/>
+        <circle class="map-star" cx="288" cy="34" r="1.0" style="--star-delay:-2.5s"/>
+      </g>
+
       ${linksSvg}
       ${nodesSvg}
     </svg>
