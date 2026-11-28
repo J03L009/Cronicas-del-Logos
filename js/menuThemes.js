@@ -123,6 +123,45 @@ export const MENU_THEMES = [
     effectType: 'anaxagoras_dawn',
     accent: '#7CA3EB',
     defaultUnlocked: false
+  },
+  {
+    id: 'menu_democrito',
+    subjectId: 'filosofia',
+    chapterId: 'fil_09_democrito',
+    philosopher: 'Demócrito de Abdera',
+    title: 'Costa Luminosa de Abdera',
+    subtitle: 'Mar turquesa del Egeo norte, acantilados al sol y motas de luz',
+    unlockHint: 'Forja el amuleto de Demócrito o completa el Cap. IX con buena Sintonía',
+    src: 'assets/menu_themes/menu_democrito.jpg',
+    effectType: 'democrito_abdera',
+    accent: '#42A8B8',
+    defaultUnlocked: false
+  },
+  {
+    id: 'menu_protagoras',
+    subjectId: 'filosofia',
+    chapterId: 'fil_10_protagoras',
+    philosopher: 'Protágoras de Abdera',
+    title: 'Terraza Dorada de Atenas',
+    subtitle: 'Mirador soleado de mármol, tejados coral y brisa ateniense',
+    unlockHint: 'Forja el amuleto de Protágoras o completa el Cap. X con buena Sintonía',
+    src: 'assets/menu_themes/menu_protagoras.jpg',
+    effectType: 'protagoras_terrace',
+    accent: '#D47C52',
+    defaultUnlocked: false
+  },
+  {
+    id: 'menu_socrates',
+    subjectId: 'filosofia',
+    chapterId: 'fil_11_socrates',
+    philosopher: 'Sócrates',
+    title: 'Olivar Luminoso al Alba',
+    subtitle: 'Colinas del Ática en flor, rayos matinales y paz sobre Atenas',
+    unlockHint: 'Forja el amuleto de Sócrates o completa el Cap. XI con buena Sintonía',
+    src: 'assets/menu_themes/menu_socrates.jpg',
+    effectType: 'socrates_grove',
+    accent: '#C9A449',
+    defaultUnlocked: false
   }
 ];
 
@@ -139,7 +178,10 @@ export const PROFILE_AVATARS = [
   { id: 'anaximenes', label: 'Anaxímenes de Mileto', src: 'assets/portraits/anaximenes.jpg' },
   { id: 'pitagoras', label: 'Pitágoras de Samos', src: 'assets/portraits/pitagoras.jpg' },
   { id: 'empedocles', label: 'Empédocles de Agrigento', src: 'assets/portraits/empedocles.jpg' },
-  { id: 'anaxagoras', label: 'Anaxágoras de Clazomenai', src: 'assets/portraits/anaxagoras.jpg' }
+  { id: 'anaxagoras', label: 'Anaxágoras de Clazomenai', src: 'assets/portraits/anaxagoras.jpg' },
+  { id: 'democrito', label: 'Demócrito de Abdera', src: 'assets/portraits/democrito.jpg' },
+  { id: 'protagoras', label: 'Protágoras de Abdera', src: 'assets/portraits/protagoras.jpg' },
+  { id: 'socrates', label: 'Sócrates', src: 'assets/portraits/socrates.jpg' }
 ];
 
 export function getMenuThemeById(themeId) {
@@ -268,6 +310,36 @@ function buildEffectLayersHtml(effectType) {
         <div class="menu-fx-layer menu-fx-layer--anaxagoras" aria-hidden="true">
           ${ambientSweep}
           <span class="menu-fx-oblique-beam menu-fx-oblique-beam--1"></span>
+          <span class="menu-fx-zenith-ray menu-fx-zenith-ray--2"></span>
+          <span class="menu-fx-breeze-ribbon menu-fx-breeze-ribbon--1"></span>
+          ${buildMotes('gold')}
+        </div>
+      `;
+    case 'democrito_abdera':
+      return `
+        <div class="menu-fx-layer menu-fx-layer--democrito" aria-hidden="true">
+          ${ambientSweep}
+          <span class="menu-fx-sea-glint menu-fx-sea-glint--1"></span>
+          <span class="menu-fx-sea-glint menu-fx-sea-glint--2"></span>
+          <span class="menu-fx-breeze-ribbon menu-fx-breeze-ribbon--1"></span>
+          ${buildMotes('breeze')}
+        </div>
+      `;
+    case 'protagoras_terrace':
+      return `
+        <div class="menu-fx-layer menu-fx-layer--protagoras" aria-hidden="true">
+          ${ambientSweep}
+          <span class="menu-fx-oblique-beam menu-fx-oblique-beam--1"></span>
+          <span class="menu-fx-oblique-beam menu-fx-oblique-beam--2"></span>
+          <span class="menu-fx-cloud-drift menu-fx-cloud-drift--1"></span>
+          ${buildMotes('sicily')}
+        </div>
+      `;
+    case 'socrates_grove':
+      return `
+        <div class="menu-fx-layer menu-fx-layer--socrates" aria-hidden="true">
+          ${ambientSweep}
+          <span class="menu-fx-zenith-ray menu-fx-zenith-ray--1"></span>
           <span class="menu-fx-zenith-ray menu-fx-zenith-ray--2"></span>
           <span class="menu-fx-breeze-ribbon menu-fx-breeze-ribbon--1"></span>
           ${buildMotes('gold')}

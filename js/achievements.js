@@ -524,26 +524,116 @@ export const ARCHIVE_SEALS = [
     check: (ctx) => ctx.isChapterBossMastered100('fil_08_anaxagoras')
   },
   {
+    id: 'dominio_100_abdera',
+    category: 'jefes100',
+    categoryLabel: 'Maestría 100% · Jefe Final',
+    isBoss100: true,
+    chapterId: 'fil_09_democrito',
+    title: 'Dominio Absoluto: Abdera (100%)',
+    description: 'Superaste el Juicio de Abdera ante Demócrito con 100% de precisión, forjando el Amuleto del Átomo y el Vacío en Oro.',
+    hint: 'Supera el Juicio de Abdera acertando los 7 desafíos y la pregunta final decisiva (Oro 100%).',
+    rewardType: 'both',
+    rewardTitle: 'Vigía del Vacío',
+    rewardSummary: 'Amuleto de Oro en Cap. IX + Título «Vigía del Vacío» + Pergamino Secreto',
+    accent: '#42A8B8',
+    waxColor: '#1E5B68',
+    parchment: {
+      quote: 'En realidad solo existen átomos y vacío.',
+      author: 'Demócrito de Abdera',
+      era: 'Abdera · Maestría 100%',
+      sealMark: 'ABDERA 100%',
+      commentary: 'Responder sin fisuras ante Demócrito confirma que la claridad sobre lo diminuto e indivisible disipa el temor y abre el camino a la serenidad.'
+    },
+    svg: `
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="24" cy="24" r="20.5" stroke-opacity="0.55"/>
+        <ellipse cx="24" cy="24" rx="15" ry="7" transform="rotate(-30 24 24)"/>
+        <ellipse cx="24" cy="24" rx="15" ry="7" transform="rotate(30 24 24)"/>
+        <circle cx="24" cy="24" r="3.4" fill="currentColor" stroke="none"/>
+      </svg>`,
+    check: (ctx) => ctx.isChapterBossMastered100('fil_09_democrito')
+  },
+  {
+    id: 'dominio_100_portico',
+    category: 'jefes100',
+    categoryLabel: 'Maestría 100% · Jefe Final',
+    isBoss100: true,
+    chapterId: 'fil_10_protagoras',
+    title: 'Dominio Absoluto: El Pórtico (100%)',
+    description: 'Superaste el Juicio del Pórtico ante Protágoras con 100% de precisión, forjando el Amuleto de la Balanza y el Pórtico en Oro.',
+    hint: 'Supera el Juicio del Pórtico acertando los 7 desafíos y la pregunta final decisiva (Oro 100%).',
+    rewardType: 'both',
+    rewardTitle: 'Orador de la Medida',
+    rewardSummary: 'Amuleto de Oro en Cap. X + Título «Orador de la Medida» + Pergamino Secreto',
+    accent: '#D47C52',
+    waxColor: '#7B3C22',
+    parchment: {
+      quote: 'Sobre todo asunto existen dos razones contrapuestas que conviene sopesar con cuidado.',
+      author: 'Protágoras de Abdera',
+      era: 'Atenas · Maestría 100%',
+      sealMark: 'PÓRTICO 100%',
+      commentary: 'Sostener el equilibrio entre perspectiva humana y responsabilidad cívica convierte la palabra en puente de justicia dentro de la ciudad.'
+    },
+    svg: `
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="24" cy="24" r="20.5" stroke-opacity="0.55"/>
+        <line x1="24" y1="12" x2="24" y2="35"/>
+        <line x1="12" y1="18" x2="36" y2="18"/>
+        <path d="M12 18 L9 27 H15 Z M36 18 L33 27 H39 Z"/>
+        <line x1="17" y1="35" x2="31" y2="35"/>
+      </svg>`,
+    check: (ctx) => ctx.isChapterBossMastered100('fil_10_protagoras')
+  },
+  {
+    id: 'dominio_100_agora',
+    category: 'jefes100',
+    categoryLabel: 'Maestría 100% · Jefe Final',
+    isBoss100: true,
+    chapterId: 'fil_11_socrates',
+    title: 'Dominio Absoluto: El Ágora (100%)',
+    description: 'Superaste el Juicio del Ágora ante Sócrates con 100% de precisión, forjando el Amuleto de la Brújula del Ágora en Oro.',
+    hint: 'Supera el Juicio del Ágora acertando los 7 desafíos y la pregunta final decisiva (Oro 100%).',
+    rewardType: 'both',
+    rewardTitle: 'Buscador del Ágora',
+    rewardSummary: 'Amuleto de Oro en Cap. XI + Título «Buscador del Ágora» + Pergamino Secreto',
+    accent: '#C9A449',
+    waxColor: '#6D541B',
+    parchment: {
+      quote: 'Una vida sin examen no merece ser vivida.',
+      author: 'Sócrates',
+      era: 'Atenas · Maestría 100%',
+      sealMark: 'ÁGORA 100%',
+      commentary: 'Superar el examen socrático con honestidad y claridad demuestra que la verdadera brújula interior nace de preguntar sin soberbia y cuidar el alma.'
+    },
+    svg: `
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="24" cy="24" r="20.5" stroke-opacity="0.55"/>
+        <polygon points="24,10 27.5,20.5 38,24 27.5,27.5 24,38 20.5,27.5 10,24 20.5,20.5" fill="currentColor" fill-opacity="0.22"/>
+        <circle cx="24" cy="24" r="2.6" fill="currentColor" stroke="none"/>
+      </svg>`,
+    check: (ctx) => ctx.isChapterBossMastered100('fil_11_socrates')
+  },
+  {
     id: 'soberano_filosofia',
     category: 'jefes100',
     categoryLabel: 'Logro Supremo · Filosofía',
     isSubjectSupreme: true,
     subjectId: 'filosofia',
-    targetCount: 8,
+    targetCount: 11,
     title: 'Soberano de la Filosofía',
-    description: 'Forjaste los 8 Amuletos de Oro al superar todos los Jefes Finales de Filosofía al 100%.',
-    hint: 'Alcanza el 100% en las 8 Pruebas Finales de Filosofía (de Mileto a Atenas).',
+    description: 'Forjaste los 11 Amuletos de Oro al superar todos los Jefes Finales de Filosofía al 100%.',
+    hint: 'Alcanza el 100% en las 11 Pruebas Finales de Filosofía (de Mileto al Ágora de Atenas).',
     rewardType: 'both',
     rewardTitle: 'Soberano del Logos',
     rewardSummary: 'Título Supremo «Soberano del Logos» + Pergamino del Archivo Helénico',
     accent: '#FFE58F',
     waxColor: '#8B2323',
     parchment: {
-      quote: 'Del agua de Mileto al Nous en Atenas, la pregunta humana encendió una luz que ningún siglo apaga.',
+      quote: 'Del agua de Mileto al Ágora de Atenas, la pregunta humana encendió una luz que ningún siglo apaga.',
       author: 'Archivo del Logos',
       era: 'Crónica Completa · Filosofía 100%',
       sealMark: 'SOBERANO',
-      commentary: 'Has demostrado dominio total ante los ocho pilares presocráticos: observación natural, devenir, ser, infinito, aliento, proporción, mezcla elemental e inteligencia ordenadora.'
+      commentary: 'Has demostrado dominio total ante los once pilares clásicos: de los físicos de Jonia y Magna Grecia hasta los átomos de Abdera, la medida cívica y el examen socrático.'
     },
     svg: `
       <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -555,8 +645,8 @@ export const ARCHIVE_SEALS = [
         <circle cx="14.5" cy="13.2" r="1.4" fill="currentColor" stroke="none"/>
         <circle cx="33.5" cy="13.2" r="1.4" fill="currentColor" stroke="none"/>
       </svg>`,
-    getProgress: (ctx) => ({ current: ctx.masteredPhilosophyBosses100, total: 8 }),
-    check: (ctx) => ctx.masteredPhilosophyBosses100 >= 8
+    getProgress: (ctx) => ({ current: ctx.masteredPhilosophyBosses100, total: 11 }),
+    check: (ctx) => ctx.masteredPhilosophyBosses100 >= 11
   }
 ];
 
@@ -568,7 +658,10 @@ export const PHILOSOPHY_CHAPTER_IDS = [
   'fil_05_anaximenes',
   'fil_06_pitagoras',
   'fil_07_empedocles',
-  'fil_08_anaxagoras'
+  'fil_08_anaxagoras',
+  'fil_09_democrito',
+  'fil_10_protagoras',
+  'fil_11_socrates'
 ];
 
 export function getSealById(sealId) {

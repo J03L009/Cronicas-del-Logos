@@ -174,6 +174,65 @@ export const CHAPTER_LOADER_THEMES = {
         <path d="M90 42 C99 52, 99 68, 90 78 C81 68, 81 52, 90 42 Z" fill="#FFE69A" fill-opacity="0.28" stroke="#FFF2C4" stroke-width="1.6"/>
         <circle cx="90" cy="60" r="3.2" fill="#FFFFFF"/>
       </svg>`
+  },
+  fil_09_democrito: {
+    id: 'democrito',
+    kicker: 'CAPÍTULO IX',
+    title: 'Demócrito de Abdera',
+    origin: 'Abdera · Siglo V a. C. (Costa norte del Egeo)',
+    phrase: 'Átomos indivisibles en el vacío y serenidad',
+    accent: '#42A8B8',
+    grad: 'linear-gradient(155deg, #0A2030 0%, #194A5E 52%, #594828 100%)',
+    coverSrc: 'assets/covers/cap09_democrito.jpg',
+    motifSvg: `
+      <svg class="loader-motif-svg loader-motif-svg--democrito" viewBox="0 0 180 120" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <g class="lm-orbit-slow">
+          <ellipse cx="90" cy="60" rx="44" ry="18" transform="rotate(-28 90 60)" stroke="#5EC8DA" stroke-width="1.4" stroke-opacity="0.72"/>
+          <ellipse cx="90" cy="60" rx="44" ry="18" transform="rotate(28 90 60)" stroke="#F5DA8A" stroke-width="1.4" stroke-opacity="0.72"/>
+          <circle cx="52" cy="40" r="3.2" fill="#F5DA8A"/>
+          <circle cx="128" cy="80" r="3.2" fill="#5EC8DA"/>
+        </g>
+        <polygon points="90,42 106,51 106,69 90,78 74,69 74,51" fill="#42A8B8" fill-opacity="0.22" stroke="#FFF0BE" stroke-width="1.6"/>
+        <circle cx="90" cy="60" r="3.4" fill="#FFFFFF"/>
+      </svg>`
+  },
+  fil_10_protagoras: {
+    id: 'protagoras',
+    kicker: 'CAPÍTULO X',
+    title: 'Protágoras de Abdera',
+    origin: 'Atenas · Siglo V a. C. (Origen: Abdera)',
+    phrase: 'La medida humana, la palabra y el pórtico',
+    accent: '#D47C52',
+    grad: 'linear-gradient(155deg, #24131B 0%, #5B2E26 52%, #7D5830 100%)',
+    coverSrc: 'assets/covers/cap10_protagoras.jpg',
+    motifSvg: `
+      <svg class="loader-motif-svg loader-motif-svg--protagoras" viewBox="0 0 180 120" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="90" cy="60" r="42" stroke="#D47C52" stroke-width="1.2" stroke-dasharray="6 5" stroke-opacity="0.55"/>
+        <line x1="90" y1="26" x2="90" y2="90" stroke="#F5DA8A" stroke-width="1.8"/>
+        <line x1="54" y1="42" x2="126" y2="42" stroke="#FFF0BE" stroke-width="1.8"/>
+        <path d="M54 42 L44 66 H64 Z M126 42 L116 66 H136 Z" stroke="#E89D72" stroke-width="1.3"/>
+        <path d="M43 66 Q54 75 65 66 Z M115 66 Q126 75 137 66 Z" fill="#E89D72" fill-opacity="0.34" stroke="#FFF0BE" stroke-width="1.2"/>
+        <line x1="72" y1="90" x2="108" y2="90" stroke="#F5DA8A" stroke-width="2"/>
+      </svg>`
+  },
+  fil_11_socrates: {
+    id: 'socrates',
+    kicker: 'CAPÍTULO XI',
+    title: 'Sócrates',
+    origin: 'Atenas · Siglo V a. C. (Ágora clásica)',
+    phrase: 'El examen honesto y el cuidado del alma',
+    accent: '#C9A449',
+    grad: 'linear-gradient(155deg, #121D1E 0%, #2C4234 52%, #6E5929 100%)',
+    coverSrc: 'assets/covers/cap11_socrates.jpg',
+    motifSvg: `
+      <svg class="loader-motif-svg loader-motif-svg--socrates" viewBox="0 0 180 120" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <g class="lm-orbit-slow">
+          <circle cx="90" cy="60" r="42" stroke="#C9A449" stroke-width="1.3" stroke-dasharray="5 5" stroke-opacity="0.65"/>
+        </g>
+        <polygon points="90,22 97,52 128,60 97,68 90,98 83,68 52,60 83,52" fill="#E8C962" fill-opacity="0.22" stroke="#FFF2C4" stroke-width="1.5"/>
+        <circle cx="90" cy="60" r="6" fill="#182420" stroke="#F5DA8A" stroke-width="1.6"/>
+        <circle cx="90" cy="60" r="2.6" fill="#FFFFFF"/>
+      </svg>`
   }
 };
 

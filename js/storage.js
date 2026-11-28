@@ -21,7 +21,10 @@ const CHAPTER_THEME_MAP = {
   fil_05_anaximenes: 'menu_anaximenes',
   fil_06_pitagoras: 'menu_pitagoras',
   fil_07_empedocles: 'menu_empedocles',
-  fil_08_anaxagoras: 'menu_anaxagoras'
+  fil_08_anaxagoras: 'menu_anaxagoras',
+  fil_09_democrito: 'menu_democrito',
+  fil_10_protagoras: 'menu_protagoras',
+  fil_11_socrates: 'menu_socrates'
 };
 
 function clampUnit(val, fallback) {

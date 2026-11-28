@@ -189,6 +189,72 @@ export const BOSS_ARENA_CONFIGS = {
     particleKind: 'glints',
     geometry: 'nous',
     masterySealId: 'dominio_100_atenas'
+  },
+  fil_09_democrito: {
+    chapterId: 'fil_09_democrito',
+    philosopher: 'Demócrito de Abdera',
+    kicker: 'PRUEBA FINAL · CAPÍTULO IX',
+    trialTitle: 'EL JUICIO DE ABDERA',
+    subtitle: 'Taller Costero de Abdera · Demócrito de Abdera',
+    sealTitle: 'Sello del Átomo',
+    relicName: 'Amuleto del Átomo y el Vacío',
+    amuletId: 'amuleto_democrito_atomo_vacio',
+    amuletName: 'Amuleto del Átomo y el Vacío',
+    amuletIdea: 'Solo existen átomos indivisibles y vacío; su orden y movimiento sostienen la naturaleza entera.',
+    obstacleName: 'Bloque de Mármol Costero de Abdera',
+    breakVerb: 'Mármol cincelado',
+    breakStageType: 'atom_marble',
+    menuThemeId: 'menu_democrito',
+    dustColor: '#B8DCE3',
+    shardColor: '#3C6E7C',
+    accent: '#42A8B8',
+    particleKind: 'glints',
+    geometry: 'atom',
+    masterySealId: 'dominio_100_abdera'
+  },
+  fil_10_protagoras: {
+    chapterId: 'fil_10_protagoras',
+    philosopher: 'Protágoras de Abdera',
+    kicker: 'PRUEBA FINAL · CAPÍTULO X',
+    trialTitle: 'EL JUICIO DEL PÓRTICO',
+    subtitle: 'Pórtico de Atenas · Protágoras de Abdera',
+    sealTitle: 'Sello de la Balanza',
+    relicName: 'Amuleto de la Balanza y el Pórtico',
+    amuletId: 'amuleto_protagoras_balanza_portico',
+    amuletName: 'Amuleto de la Balanza y el Pórtico',
+    amuletIdea: 'Cada perspectiva es real, pero el diálogo cuidadoso sopesa las razones para elegir lo más justo.',
+    obstacleName: 'Estela de Terracota y Mármol Ateniense',
+    breakVerb: 'Estela cincelada',
+    breakStageType: 'portico_scale',
+    menuThemeId: 'menu_protagoras',
+    dustColor: '#E5BEA6',
+    shardColor: '#8B4D35',
+    accent: '#D47C52',
+    particleKind: 'glints',
+    geometry: 'scale',
+    masterySealId: 'dominio_100_portico'
+  },
+  fil_11_socrates: {
+    chapterId: 'fil_11_socrates',
+    philosopher: 'Sócrates',
+    kicker: 'PRUEBA FINAL · CAPÍTULO XI',
+    trialTitle: 'EL JUICIO DEL ÁGORA',
+    subtitle: 'Ágora de Atenas · Sócrates',
+    sealTitle: 'Sello del Ágora',
+    relicName: 'Amuleto de la Brújula del Ágora',
+    amuletId: 'amuleto_socrates_brujula_agora',
+    amuletName: 'Amuleto de la Brújula del Ágora',
+    amuletIdea: 'Reconocer lo que no sabemos y examinar nuestras creencias guía el cuidado del alma.',
+    obstacleName: 'Losa de Caliza del Ágora',
+    breakVerb: 'Losa cincelada',
+    breakStageType: 'agora_compass',
+    menuThemeId: 'menu_socrates',
+    dustColor: '#E6D6AE',
+    shardColor: '#7A6842',
+    accent: '#C9A449',
+    particleKind: 'glints',
+    geometry: 'compass',
+    masterySealId: 'dominio_100_agora'
   }
 };
 
@@ -366,6 +432,24 @@ function buildRealisticDefsSvg(uid) {
         <stop offset="80%" stop-color="#333E52" stop-opacity="1"/>
         <stop offset="100%" stop-color="#1C2330" stop-opacity="1"/>
       </linearGradient>
+      <linearGradient id="${uid}_atom" x1="14%" y1="10%" x2="86%" y2="90%">
+        <stop offset="0%" stop-color="#88B7C2" stop-opacity="1"/>
+        <stop offset="46%" stop-color="#4B7B88" stop-opacity="1"/>
+        <stop offset="80%" stop-color="#2A4C57" stop-opacity="1"/>
+        <stop offset="100%" stop-color="#172B33" stop-opacity="1"/>
+      </linearGradient>
+      <linearGradient id="${uid}_portico" x1="14%" y1="10%" x2="86%" y2="90%">
+        <stop offset="0%" stop-color="#BA8E74" stop-opacity="1"/>
+        <stop offset="46%" stop-color="#875943" stop-opacity="1"/>
+        <stop offset="80%" stop-color="#543326" stop-opacity="1"/>
+        <stop offset="100%" stop-color="#2E1B14" stop-opacity="1"/>
+      </linearGradient>
+      <linearGradient id="${uid}_agora" x1="14%" y1="10%" x2="86%" y2="90%">
+        <stop offset="0%" stop-color="#B5A683" stop-opacity="1"/>
+        <stop offset="46%" stop-color="#807152" stop-opacity="1"/>
+        <stop offset="80%" stop-color="#4F4531" stop-opacity="1"/>
+        <stop offset="100%" stop-color="#2B251A" stop-opacity="1"/>
+      </linearGradient>
       <!-- Piedra fría / fracturada para tramos fallados o derrota (100% opaca) -->
       <linearGradient id="${uid}_cracked" x1="14%" y1="10%" x2="86%" y2="90%">
         <stop offset="0%" stop-color="#5E5B62" stop-opacity="1"/>
@@ -397,6 +481,9 @@ function getStoneGradKey(breakStageType) {
     case 'harmonic_lattice': return 'lattice';
     case 'four_root_locks': return 'roots';
     case 'nous_meteor': return 'meteor';
+    case 'atom_marble': return 'atom';
+    case 'portico_scale': return 'portico';
+    case 'agora_compass': return 'agora';
     case 'coastal_limestone':
     default: return 'limestone';
   }
@@ -493,6 +580,49 @@ function getAmuletArtworkSvg(breakStageType, uid) {
         <circle cx="29" cy="78" r="2.8" class="amulet-gem"/>
         <circle cx="29" cy="42" r="2.8" class="amulet-gem"/>
         <circle cx="60" cy="60" r="4.5" class="amulet-gem"/>
+      `;
+    case 'atom_marble':
+      // 9. Demócrito — Amuleto del Átomo y el Vacío (núcleo hexagonal + 3 órbitas atómicas + esferas en vacío)
+      return `
+        <circle cx="60" cy="60" r="44" class="amulet-rim"/>
+        <ellipse cx="60" cy="60" rx="40" ry="17" transform="rotate(-35 60 60)" class="amulet-silver-band" ${silverStroke}/>
+        <ellipse cx="60" cy="60" rx="40" ry="17" transform="rotate(35 60 60)" class="amulet-accent-line"/>
+        <ellipse cx="60" cy="60" rx="17" ry="40" class="amulet-silver-band" ${silverStroke} stroke-dasharray="4 3"/>
+        <polygon points="60,40 77,50 77,70 60,80 43,70 43,50" class="amulet-core-fill"/>
+        <circle cx="60" cy="60" r="7" class="amulet-core-stroke"/>
+        <circle cx="60" cy="20" r="3.4" class="amulet-gem"/>
+        <circle cx="94" cy="42" r="3.4" class="amulet-gem"/>
+        <circle cx="26" cy="78" r="3.4" class="amulet-gem"/>
+        <circle cx="60" cy="60" r="3.6" class="amulet-gem"/>
+      `;
+    case 'portico_scale':
+      // 10. Protágoras — Amuleto de la Balanza y el Pórtico (frontón clásico + balanza equilibrada)
+      return `
+        <circle cx="60" cy="60" r="44" class="amulet-rim"/>
+        <circle cx="60" cy="60" r="36" class="amulet-silver-band" ${silverStroke}/>
+        <line x1="60" y1="26" x2="60" y2="90" class="amulet-core-stroke"/>
+        <line x1="30" y1="42" x2="90" y2="42" class="amulet-core-stroke"/>
+        <path d="M30 42 L22 65 H38 Z" class="amulet-accent-line"/>
+        <path d="M90 42 L82 65 H98 Z" class="amulet-accent-line"/>
+        <path d="M21 65 Q30 74 39 65 Z" class="amulet-core-fill"/>
+        <path d="M81 65 Q90 74 99 65 Z" class="amulet-core-fill"/>
+        <path d="M44 90 L76 90 L70 83 L50 83 Z" class="amulet-core-fill"/>
+        <circle cx="60" cy="24" r="4" class="amulet-gem"/>
+        <circle cx="60" cy="42" r="3.4" class="amulet-gem"/>
+      `;
+    case 'agora_compass':
+      // 11. Sócrates — Amuleto de la Brújula del Ágora (estrella cardinal de 8 puntas + anillo del examen)
+      return `
+        <circle cx="60" cy="60" r="44" class="amulet-rim"/>
+        <circle cx="60" cy="60" r="34" class="amulet-silver-band" ${silverStroke} stroke-dasharray="6 3"/>
+        <polygon points="60,18 67,51 102,60 67,69 60,102 53,69 18,60 53,51" class="amulet-core-fill"/>
+        <polygon points="60,30 65,55 90,60 65,65 60,90 55,65 30,60 55,55" class="amulet-accent-line"/>
+        <circle cx="60" cy="60" r="9" class="amulet-core-stroke"/>
+        <circle cx="60" cy="60" r="4.2" class="amulet-gem"/>
+        <circle cx="60" cy="18" r="2.8" class="amulet-gem"/>
+        <circle cx="102" cy="60" r="2.8" class="amulet-gem"/>
+        <circle cx="60" cy="102" r="2.8" class="amulet-gem"/>
+        <circle cx="18" cy="60" r="2.8" class="amulet-gem"/>
       `;
     case 'four_root_locks':
     default:
@@ -677,7 +807,10 @@ function buildRoughStoneShellSvg(breakStageType, uid) {
     wind_rock: 'M14 12 L104 9 L114 42 L108 79 L97 109 L22 111 L7 80 L10 42 Z',
     harmonic_lattice: 'M60 5 L110 33 L110 87 L60 115 L10 87 L10 33 Z',
     four_root_locks: 'M60 4 L99 21 L116 60 L99 99 L60 116 L21 99 L4 60 L21 21 Z',
-    nous_meteor: 'M60 4 L94 16 L114 48 L110 84 L82 112 L42 114 L12 88 L6 52 L26 18 Z'
+    nous_meteor: 'M60 4 L94 16 L114 48 L110 84 L82 112 L42 114 L12 88 L6 52 L26 18 Z',
+    atom_marble: 'M60 5 L103 24 L115 62 L98 102 L58 115 L18 98 L6 58 L24 20 Z',
+    portico_scale: 'M18 10 L102 10 L114 44 L108 86 L92 112 L28 112 L12 86 L6 44 Z',
+    agora_compass: 'M60 4 L98 18 L115 58 L100 98 L60 116 L20 98 L5 58 L22 18 Z'
   };
   const d = roughSilhouettes[breakStageType] || roughSilhouettes.coastal_limestone;
   const gradKey = getStoneGradKey(breakStageType);

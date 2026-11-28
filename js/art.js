@@ -3752,6 +3752,36 @@ const PORTRAIT_ASSETS = {
     beardBase: '#666B75',
     lipTone: '#905B47',
     svgBuilder: buildParmenidesSvg
+  },
+  democrito: {
+    src: 'assets/portraits/democrito.jpg',
+    label: 'Retrato vivo de Demócrito de Abdera',
+    accent: '#42A8B8',
+    skinLid: '#CFA07E',
+    lidStroke: '#2D221B',
+    beardBase: '#5C5B5E',
+    lipTone: '#96604C',
+    svgBuilder: buildParmenidesSvg
+  },
+  protagoras: {
+    src: 'assets/portraits/protagoras.jpg',
+    label: 'Retrato vivo de Protágoras de Abdera',
+    accent: '#D47C52',
+    skinLid: '#CA9A78',
+    lidStroke: '#2D221B',
+    beardBase: '#4B4440',
+    lipTone: '#8D5846',
+    svgBuilder: buildParmenidesSvg
+  },
+  socrates: {
+    src: 'assets/portraits/socrates.jpg',
+    label: 'Retrato vivo de Sócrates',
+    accent: '#C9A449',
+    skinLid: '#C79674',
+    lidStroke: '#2D221B',
+    beardBase: '#7A7D82',
+    lipTone: '#8E5947',
+    svgBuilder: buildParmenidesSvg
   }
 };
 

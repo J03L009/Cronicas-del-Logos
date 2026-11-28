@@ -1754,7 +1754,10 @@ class LogosEngine {
       fil_05_anaximenes: 'JONIA',
       fil_06_pitagoras: 'SAMOS',
       fil_07_empedocles: 'SICILIA',
-      fil_08_anaxagoras: 'ATENAS'
+      fil_08_anaxagoras: 'ATENAS',
+      fil_09_democrito: 'ABDERA',
+      fil_10_protagoras: 'ATENAS',
+      fil_11_socrates: 'ÁGORA'
     };
     return map[chapterId] || 'LOGOS';
   }
@@ -3300,10 +3303,10 @@ class LogosEngine {
       this.dom.joniaEraPill.textContent = `${this.allChapters.length} capítulos · Siglos VI–V a. C.`;
     }
     if (this.dom.joniaCardTitle && this.allChapters.length >= 3) {
-      this.dom.joniaCardTitle.textContent = 'Jonia y Magna Grecia';
+      this.dom.joniaCardTitle.textContent = 'Jonia, Magna Grecia y Atenas';
     }
     if (this.dom.joniaCardSub && this.allChapters.length >= 2) {
-      this.dom.joniaCardSub.textContent = 'De Tales de Mileto a Empédocles';
+      this.dom.joniaCardSub.textContent = 'De Tales de Mileto a Sócrates';
     }
 
     // Botón principal protagonista: "Continuar" si existe avance guardado, o "Comenzar" si es nuevo
@@ -3385,7 +3388,10 @@ class LogosEngine {
   }
 
   _toRomanNumeral(num) {
-    const romans = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+    const romans = [
+      'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X',
+      'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX'
+    ];
     return romans[Math.max(0, (Number(num) || 1) - 1)] || String(num || '');
   }
 

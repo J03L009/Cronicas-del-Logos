@@ -79,6 +79,33 @@ export const CHAPTER_BACKGROUNDS = {
     questionFocus: '50% 33%',
     particleKind: 'sundust',
     atmosphereClass: 'vn-bg-atmo--parmenides'
+  },
+  fil_09_democrito: {
+    id: 'cap9_democrito',
+    src: 'assets/backgrounds/cap9_democrito.jpg',
+    alt: 'Taller y patio costero de piedra en Abdera frente al mar Egeo',
+    focus: '50% 44%',
+    questionFocus: '50% 34%',
+    particleKind: 'sea',
+    atmosphereClass: 'vn-bg-atmo--tales'
+  },
+  fil_10_protagoras: {
+    id: 'cap10_protagoras',
+    src: 'assets/backgrounds/cap10_protagoras.jpg',
+    alt: 'Pórtico de mármol y plaza cívica luminosa en Atenas',
+    focus: '50% 44%',
+    questionFocus: '50% 34%',
+    particleKind: 'sundust',
+    atmosphereClass: 'vn-bg-atmo--parmenides'
+  },
+  fil_11_socrates: {
+    id: 'cap11_socrates',
+    src: 'assets/backgrounds/cap11_socrates.jpg',
+    alt: 'Ágora clásica de Atenas bajo la sombra de un plátano y columnas al sol',
+    focus: '50% 44%',
+    questionFocus: '50% 34%',
+    particleKind: 'sundust',
+    atmosphereClass: 'vn-bg-atmo--pitagoras'
   }
 };
 
@@ -95,7 +122,10 @@ const SCENE_FALLBACK_TO_CHAPTER = {
   samos_puerto: 'fil_06_pitagoras',
   crotona_patio: 'fil_06_pitagoras',
   agrigento_acantilado: 'fil_07_empedocles',
-  atenas_patio: 'fil_08_anaxagoras'
+  atenas_patio: 'fil_08_anaxagoras',
+  abdera_taller: 'fil_09_democrito',
+  atenas_portico: 'fil_10_protagoras',
+  atenas_agora: 'fil_11_socrates'
 };
 
 // 12 partículas exactas (dentro del límite estricto de 10-14) con posiciones
@@ -310,7 +340,10 @@ export const CHAPTER_COVERS = {
   fil_05_anaximenes: { id: 'cover_cap05_anaximenes', src: 'assets/covers/cap05_anaximenes.jpg', alt: 'Portada · Anaxímenes de Mileto' },
   fil_06_pitagoras: { id: 'cover_cap06_pitagoras', src: 'assets/covers/cap06_pitagoras.jpg', alt: 'Portada · Pitágoras de Samos' },
   fil_07_empedocles: { id: 'cover_cap07_empedocles', src: 'assets/covers/cap07_empedocles.jpg', alt: 'Portada · Empédocles de Agrigento' },
-  fil_08_anaxagoras: { id: 'cover_cap08_anaxagoras', src: 'assets/covers/cap08_anaxagoras.jpg', alt: 'Portada · Anaxágoras de Clazomenai' }
+  fil_08_anaxagoras: { id: 'cover_cap08_anaxagoras', src: 'assets/covers/cap08_anaxagoras.jpg', alt: 'Portada · Anaxágoras de Clazomenai' },
+  fil_09_democrito: { id: 'cover_cap09_democrito', src: 'assets/covers/cap09_democrito.jpg', alt: 'Portada · Demócrito de Abdera' },
+  fil_10_protagoras: { id: 'cover_cap10_protagoras', src: 'assets/covers/cap10_protagoras.jpg', alt: 'Portada · Protágoras de Abdera' },
+  fil_11_socrates: { id: 'cover_cap11_socrates', src: 'assets/covers/cap11_socrates.jpg', alt: 'Portada · Sócrates' }
 };
 
 export function resolveChapterCover(chapterId) {

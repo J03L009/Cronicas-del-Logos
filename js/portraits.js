@@ -272,6 +272,68 @@ export const CHAPTER_VISUAL_THEMES = {
           <path d="M215 224 C245 256, 245 332, 215 364 C185 332, 185 256, 215 224 Z" fill="#F5DA8A" fill-opacity="0.16" stroke="#FFF2C4" stroke-width="1.4"/>
         </g>
       </svg>`
+  },
+  fil_09_democrito: {
+    id: 'democrito',
+    epigraph: 'Abdera · Siglo V a. C. (Costa del Egeo)',
+    kicker: 'CAPÍTULO IX · ÁTOMOS Y VACÍO',
+    title: 'Demócrito de Abdera',
+    tagline: 'Átomos indivisibles en el vacío y serenidad del ánimo',
+    accent: '#42A8B8',
+    secondary: '#F5DA8A',
+    surfaceDeep: '#0B1E2B',
+    surfaceMid: '#183C4F',
+    stageTint: 'radial-gradient(ellipse at 36% 24%, rgba(124, 222, 238, 0.24), rgba(245, 218, 138, 0.14) 52%, transparent 78%)',
+    introGrad: 'linear-gradient(155deg, #0A2030 0%, #1C4F64 48%, #4F7D85 78%, #C4A258 100%)',
+    renderMotif: () => `
+      <svg viewBox="0 0 430 844" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g fill="none">
+          <ellipse cx="215" cy="294" rx="146" ry="58" transform="rotate(-28 215 294)" stroke="#5EC8DA" stroke-opacity="0.34" stroke-width="1.4"/>
+          <ellipse cx="215" cy="294" rx="146" ry="58" transform="rotate(28 215 294)" stroke="#F5DA8A" stroke-opacity="0.36" stroke-width="1.4"/>
+          <circle cx="215" cy="294" r="24" fill="#42A8B8" fill-opacity="0.18" stroke="#FFF0BE" stroke-width="1.4"/>
+        </g>
+      </svg>`
+  },
+  fil_10_protagoras: {
+    id: 'protagoras',
+    epigraph: 'Atenas · Siglo V a. C. (Origen: Abdera)',
+    kicker: 'CAPÍTULO X · LA MEDIDA HUMANA',
+    title: 'Protágoras de Abdera',
+    tagline: 'Perspectiva humana, palabra y deliberación en el pórtico',
+    accent: '#D47C52',
+    secondary: '#F5DA8A',
+    surfaceDeep: '#21131A',
+    surfaceMid: '#4A2823',
+    stageTint: 'radial-gradient(ellipse at 34% 24%, rgba(242, 168, 118, 0.24), rgba(232, 201, 98, 0.14) 52%, transparent 78%)',
+    introGrad: 'linear-gradient(155deg, #24131B 0%, #5B2E26 48%, #8F5B3C 78%, #D6A868 100%)',
+    renderMotif: () => `
+      <svg viewBox="0 0 430 844" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g fill="none" stroke="#F5DA8A" stroke-opacity="0.34">
+          <circle cx="215" cy="294" r="142" stroke-width="1.2" stroke-dasharray="6 6"/>
+          <line x1="215" y1="184" x2="215" y2="396" stroke-width="1.6"/>
+          <line x1="115" y1="240" x2="315" y2="240" stroke-width="1.6"/>
+        </g>
+      </svg>`
+  },
+  fil_11_socrates: {
+    id: 'socrates',
+    epigraph: 'Atenas · Siglo V a. C. (Ágora clásica)',
+    kicker: 'CAPÍTULO XI · LA BRÚJULA DEL ÁGORA',
+    title: 'Sócrates',
+    tagline: 'El examen honesto, la mayéutica y el cuidado del alma',
+    accent: '#C9A449',
+    secondary: '#9AC284',
+    surfaceDeep: '#121C1D',
+    surfaceMid: '#26382E',
+    stageTint: 'radial-gradient(ellipse at 36% 24%, rgba(245, 218, 138, 0.26), rgba(146, 188, 124, 0.14) 52%, transparent 78%)',
+    introGrad: 'linear-gradient(155deg, #121D1E 0%, #2C4234 48%, #5D6A44 78%, #C9A449 100%)',
+    renderMotif: () => `
+      <svg viewBox="0 0 430 844" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g fill="none">
+          <circle cx="215" cy="294" r="148" stroke="#C9A449" stroke-opacity="0.34" stroke-width="1.3" stroke-dasharray="6 5"/>
+          <polygon points="215,174 236,272 335,294 236,316 215,414 194,316 95,294 194,272" fill="#E8C962" fill-opacity="0.14" stroke="#FFF2C4" stroke-opacity="0.4" stroke-width="1.4"/>
+        </g>
+      </svg>`
   }
 };
 
@@ -1168,7 +1230,10 @@ export const CHARACTER_SPRITE_META = {
   anaximenes: { src: 'assets/characters/anaximenes.png', label: 'Anaxímenes de Mileto', thumbPos: '50% 10%' },
   pitagoras: { src: 'assets/characters/pitagoras.png', label: 'Pitágoras de Samos', thumbPos: '50% 9%' },
   empedocles: { src: 'assets/characters/empedocles.png', label: 'Empédocles de Agrigento', thumbPos: '50% 9%' },
-  anaxagoras: { src: 'assets/characters/anaxagoras.png', label: 'Anaxágoras de Clazomenai', thumbPos: '50% 9%' }
+  anaxagoras: { src: 'assets/characters/anaxagoras.png', label: 'Anaxágoras de Clazomenai', thumbPos: '50% 9%' },
+  democrito: { src: 'assets/characters/democrito.png', label: 'Demócrito de Abdera', thumbPos: '50% 6%' },
+  protagoras: { src: 'assets/characters/protagoras.png', label: 'Protágoras de Abdera', thumbPos: '50% 6%' },
+  socrates: { src: 'assets/characters/socrates.png', label: 'Sócrates', thumbPos: '50% 6%' }
 };
 
 const PRELOADED_CHARACTERS = new Map();

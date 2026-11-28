@@ -413,14 +413,17 @@ export const CHAPTER_CG_META = {
 /* ==================== MAPA VISUAL DEL LOGOS (CONSTELACIÓN SVG INTERACTIVA) ==================== */
 
 const MAP_NODES = [
-  { id: 'filosofia_cap01_tales', short: 'Tales', x: 180, y: 48, accent: '#4E9BB8', era: 's. VI a. C.' },
-  { id: 'fil_04_anaximandro', short: 'Anaximandro', x: 96, y: 112, accent: '#3A9D8F', era: 'c. 610 a. C.' },
-  { id: 'fil_02_heraclito', short: 'Heráclito', x: 266, y: 120, accent: '#E06D2B', era: 'c. 535 a. C.' },
-  { id: 'fil_05_anaximenes', short: 'Anaxímenes', x: 88, y: 192, accent: '#5FA8D3', era: 'c. 585 a. C.' },
-  { id: 'fil_03_parmenides', short: 'Parménides', x: 270, y: 202, accent: '#6D7BB8', era: 'c. 515 a. C.' },
-  { id: 'fil_06_pitagoras', short: 'Pitágoras', x: 116, y: 274, accent: '#C99A2E', era: 'c. 570 a. C.' },
-  { id: 'fil_07_empedocles', short: 'Empédocles', x: 248, y: 282, accent: '#C86D51', era: 'c. 495 a. C.' },
-  { id: 'fil_08_anaxagoras', short: 'Anaxágoras', x: 180, y: 344, accent: '#5B7FC7', era: 'c. 500 a. C.' }
+  { id: 'filosofia_cap01_tales', short: 'Tales', x: 180, y: 44, accent: '#4E9BB8', era: 's. VI a. C.' },
+  { id: 'fil_04_anaximandro', short: 'Anaximandro', x: 94, y: 102, accent: '#3A9D8F', era: 'c. 610 a. C.' },
+  { id: 'fil_02_heraclito', short: 'Heráclito', x: 266, y: 108, accent: '#E06D2B', era: 'c. 535 a. C.' },
+  { id: 'fil_05_anaximenes', short: 'Anaxímenes', x: 86, y: 174, accent: '#5FA8D3', era: 'c. 585 a. C.' },
+  { id: 'fil_03_parmenides', short: 'Parménides', x: 272, y: 180, accent: '#6D7BB8', era: 'c. 515 a. C.' },
+  { id: 'fil_06_pitagoras', short: 'Pitágoras', x: 108, y: 248, accent: '#C99A2E', era: 'c. 570 a. C.' },
+  { id: 'fil_07_empedocles', short: 'Empédocles', x: 252, y: 254, accent: '#C86D51', era: 'c. 495 a. C.' },
+  { id: 'fil_08_anaxagoras', short: 'Anaxágoras', x: 180, y: 306, accent: '#5B7FC7', era: 'c. 500 a. C.' },
+  { id: 'fil_09_democrito', short: 'Demócrito', x: 96, y: 368, accent: '#42A8B8', era: 'c. 460 a. C.' },
+  { id: 'fil_10_protagoras', short: 'Protágoras', x: 264, y: 372, accent: '#D47C52', era: 'c. 490 a. C.' },
+  { id: 'fil_11_socrates', short: 'Sócrates', x: 180, y: 428, accent: '#C9A449', era: 'c. 470 a. C.' }
 ];
 
 const MAP_LINKS = [
@@ -433,7 +436,11 @@ const MAP_LINKS = [
   ['fil_02_heraclito', 'fil_07_empedocles'],
   ['fil_06_pitagoras', 'fil_07_empedocles'],
   ['fil_07_empedocles', 'fil_08_anaxagoras'],
-  ['fil_05_anaximenes', 'fil_08_anaxagoras']
+  ['fil_05_anaximenes', 'fil_08_anaxagoras'],
+  ['fil_08_anaxagoras', 'fil_09_democrito'],
+  ['fil_08_anaxagoras', 'fil_10_protagoras'],
+  ['fil_09_democrito', 'fil_11_socrates'],
+  ['fil_10_protagoras', 'fil_11_socrates']
 ];
 
 export function renderLogosMapSvg(storageObj, selectedChapterId = 'filosofia_cap01_tales') {
@@ -524,7 +531,7 @@ export function renderLogosMapSvg(storageObj, selectedChapterId = 'filosofia_cap
   }).join('');
 
   return `
-    <svg class="logos-map-svg" viewBox="0 0 360 404" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Constelación sagrada del Archivo del Logos">
+    <svg class="logos-map-svg" viewBox="0 0 360 486" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Constelación sagrada del Archivo del Logos">
       <defs>
         <radialGradient id="mapSanctuaryBg" cx="50%" cy="46%" r="64%">
           <stop offset="0%" stop-color="#1A2438"/>
@@ -552,31 +559,31 @@ export function renderLogosMapSvg(storageObj, selectedChapterId = 'filosofia_cap
       </defs>
 
       <!-- Fondo santuario obsidiana-bronce -->
-      <rect width="360" height="404" rx="14" fill="url(#mapSanctuaryBg)"/>
-      <rect width="360" height="404" rx="14" fill="url(#mapHalo)"/>
+      <rect width="360" height="486" rx="14" fill="url(#mapSanctuaryBg)"/>
+      <rect width="360" height="486" rx="14" fill="url(#mapHalo)"/>
 
       <!-- Geometría sagrada y astrolabio griego -->
       <g class="map-astrolabe" fill="none" stroke="#D4AF37" opacity="0.22">
-        <circle cx="180" cy="198" r="154" stroke-width="0.9" stroke-dasharray="3 6"/>
-        <circle cx="180" cy="198" r="120" stroke-width="0.8"/>
-        <circle cx="180" cy="198" r="82" stroke-width="0.7" stroke-dasharray="6 5"/>
-        <circle cx="180" cy="198" r="40" stroke-width="0.7" opacity="0.7"/>
+        <circle cx="180" cy="240" r="158" stroke-width="0.9" stroke-dasharray="3 6"/>
+        <circle cx="180" cy="240" r="122" stroke-width="0.8"/>
+        <circle cx="180" cy="240" r="84" stroke-width="0.7" stroke-dasharray="6 5"/>
+        <circle cx="180" cy="240" r="42" stroke-width="0.7" opacity="0.7"/>
         <!-- Rosa de los vientos de 8 puntas -->
-        <line x1="180" y1="22" x2="180" y2="374" stroke-width="0.65" opacity="0.6"/>
-        <line x1="22" y1="198" x2="338" y2="198" stroke-width="0.65" opacity="0.6"/>
-        <line x1="68" y1="86" x2="292" y2="310" stroke-width="0.55" opacity="0.45"/>
-        <line x1="292" y1="86" x2="68" y2="310" stroke-width="0.55" opacity="0.45"/>
+        <line x1="180" y1="22" x2="180" y2="458" stroke-width="0.65" opacity="0.6"/>
+        <line x1="22" y1="240" x2="338" y2="240" stroke-width="0.65" opacity="0.6"/>
+        <line x1="68" y1="128" x2="292" y2="352" stroke-width="0.55" opacity="0.45"/>
+        <line x1="292" y1="128" x2="68" y2="352" stroke-width="0.55" opacity="0.45"/>
         <!-- Rombo sagrado interior -->
-        <polygon points="180,78 300,198 180,318 60,198" stroke-width="0.65" opacity="0.45"/>
+        <polygon points="180,118 302,240 180,362 58,240" stroke-width="0.65" opacity="0.45"/>
       </g>
 
       <!-- Marco ceremonial de bronce y filigranas de esquina -->
-      <rect x="6" y="6" width="348" height="392" rx="11" fill="none" stroke="url(#mapBronzeFrame)" stroke-width="1"/>
+      <rect x="6" y="6" width="348" height="474" rx="11" fill="none" stroke="url(#mapBronzeFrame)" stroke-width="1"/>
       <g fill="none" stroke="#E8C962" stroke-width="1.2" opacity="0.52">
         <path d="M14 28 V14 H28"/>
         <path d="M332 14 H346 V28"/>
-        <path d="M14 376 V390 H28"/>
-        <path d="M332 390 H346 V376"/>
+        <path d="M14 458 V472 H28"/>
+        <path d="M332 472 H346 V458"/>
       </g>
 
       <!-- Estrellas tenues del firmamento -->
