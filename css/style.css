@@ -14234,3 +14234,82 @@ button:focus-visible {
 .screen-boss #boss-exam-topic[hidden] {
   display: none;
 }
+
+
+/* =====================================================================
+ * FONDOS DE RECOMPENSA LUMINOSOS Y COLORIDOS (SIN VELO NEGRO PESADO)
+ * ===================================================================== */
+
+.cover-editorial-stage--luminous-reward .cover-editorial-stage__img {
+  opacity: 1;
+  filter: saturate(1.1) brightness(1.07) contrast(1.03);
+}
+
+/* Resguardo ligero y transparente: deja brillar el arte completo en cielo y centro */
+.cover-editorial-stage--luminous-reward .cover-editorial-stage__scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(10, 14, 24, 0.22) 0%,
+    rgba(12, 16, 26, 0.04) 26%,
+    rgba(12, 16, 26, 0.02) 56%,
+    rgba(10, 13, 22, 0.34) 84%,
+    rgba(8, 11, 18, 0.56) 100%
+  );
+}
+
+/* Contraste tipográfico localizado únicamente detrás del título y controles */
+#screen-title[data-menu-theme]:not([data-menu-theme="archivo_clasico"]) .title-hero {
+  position: relative;
+}
+
+#screen-title[data-menu-theme]:not([data-menu-theme="archivo_clasico"]) .title-hero::before {
+  content: '';
+  position: absolute;
+  inset: -16px -22px;
+  z-index: -1;
+  border-radius: 28px;
+  background: radial-gradient(ellipse at center, rgba(9, 13, 22, 0.56) 0%, rgba(9, 13, 22, 0.24) 58%, transparent 84%);
+  pointer-events: none;
+}
+
+#screen-title[data-menu-theme]:not([data-menu-theme="archivo_clasico"]) .title-main__prefix {
+  color: #FCE8AE;
+  text-shadow: 0 2px 10px rgba(6, 9, 16, 0.92), 0 1px 3px rgba(6, 9, 16, 0.98);
+}
+
+#screen-title[data-menu-theme]:not([data-menu-theme="archivo_clasico"]) .title-main__wordmark {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #FFF6DA;
+  -webkit-text-fill-color: #FFF6DA;
+  text-shadow: 0 3px 16px rgba(6, 9, 16, 0.9), 0 1px 4px rgba(6, 9, 16, 0.98);
+}
+
+#screen-title[data-menu-theme]:not([data-menu-theme="archivo_clasico"]) .title-top-bar .badge-edition,
+#screen-title[data-menu-theme]:not([data-menu-theme="archivo_clasico"]) .title-top-bar .icon-btn,
+#screen-title[data-menu-theme]:not([data-menu-theme="archivo_clasico"]) .player-name-bar {
+  background: rgba(11, 15, 24, 0.78);
+  border-color: rgba(232, 201, 98, 0.42);
+}
+
+#screen-title[data-menu-theme]:not([data-menu-theme="archivo_clasico"]) .jonia-feature-card,
+#screen-title[data-menu-theme]:not([data-menu-theme="archivo_clasico"]) .menu-tile-btn {
+  background: rgba(12, 16, 26, 0.8);
+  border-color: rgba(232, 201, 98, 0.36);
+}
+
+/* Conserva el botón principal dorado sólido de alto contraste */
+#screen-title[data-menu-theme]:not([data-menu-theme="archivo_clasico"]) .menu-action-primary {
+  box-shadow: 0 10px 28px rgba(6, 9, 16, 0.55);
+}
+
+#screen-title[data-menu-theme]:not([data-menu-theme="archivo_clasico"]) .title-footer {
+  text-shadow: 0 1px 6px rgba(6, 9, 16, 0.88);
+}
+
+/* Vista más viva y luminosa en las miniaturas del selector de Ajustes y Sala de Sellos */
+.menu-theme-tile:not(.is-locked) .menu-theme-tile__preview img,
+.theme-seal-card__thumb:not(.is-locked) img {
+  filter: saturate(1.06) brightness(1.03);
+}

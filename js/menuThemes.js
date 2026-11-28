@@ -25,10 +25,10 @@ export const MENU_THEMES = [
     subjectId: 'filosofia',
     chapterId: 'filosofia_cap01_tales',
     philosopher: 'Tales de Mileto',
-    title: 'Costa Jónica al Atardecer',
-    subtitle: 'Reflejos dorados sobre el mar Egeo y brisa cálida',
+    title: 'Acantilados Luminosos del Egeo',
+    subtitle: 'Mar turquesa radiante, olivos al sol y brisa dorada',
     unlockHint: 'Forja el amuleto de Tales o completa el Cap. I con buena Sintonía',
-    src: 'assets/backgrounds/cap1_tales.jpg',
+    src: 'assets/menu_themes/menu_tales.jpg',
     effectType: 'tales_sea',
     accent: '#59B5D6',
     defaultUnlocked: false
@@ -38,10 +38,10 @@ export const MENU_THEMES = [
     subjectId: 'filosofia',
     chapterId: 'fil_02_heraclito',
     philosopher: 'Heráclito de Éfeso',
-    title: 'Crepúsculo del Templo de Artemisa',
-    subtitle: 'Braseros vivos, pavesas ascendentes y corriente luminosa',
+    title: 'Valle Dorado del Río de Éfeso',
+    subtitle: 'Corriente turquesa-ámbar, braseros vivos y cielo encendido',
     unlockHint: 'Forja el amuleto de Heráclito o completa el Cap. II con buena Sintonía',
-    src: 'assets/backgrounds/cap2_heraclito.jpg',
+    src: 'assets/menu_themes/menu_heraclito.jpg',
     effectType: 'heraclito_fire',
     accent: '#E88346',
     defaultUnlocked: false
@@ -51,10 +51,10 @@ export const MENU_THEMES = [
     subjectId: 'filosofia',
     chapterId: 'fil_03_parmenides',
     philosopher: 'Parménides de Elea',
-    title: 'Acrópolis de Elea',
-    subtitle: 'Haces de luz cenital respirando sobre mármol y nubes altas',
+    title: 'Acrópolis Celestial de Elea',
+    subtitle: 'Mármol al sol sobre nubes perladas y haces cenitales',
     unlockHint: 'Forja el amuleto de Parménides o completa el Cap. III con buena Sintonía',
-    src: 'assets/backgrounds/cap3_parmenides.jpg',
+    src: 'assets/menu_themes/menu_parmenides.jpg',
     effectType: 'parmenides_zenith',
     accent: '#8C9BE0',
     defaultUnlocked: false
@@ -64,10 +64,10 @@ export const MENU_THEMES = [
     subjectId: 'filosofia',
     chapterId: 'fil_04_anaximandro',
     philosopher: 'Anaximandro de Mileto',
-    title: 'Mirador Cósmico del Ápeiron',
-    subtitle: 'Estrellas titilando, horizonte crepuscular y halo celeste',
+    title: 'Horizonte Estelar del Ápeiron',
+    subtitle: 'Crepúsculo oro-violeta, bóveda luminosa y esfera armilar',
     unlockHint: 'Forja el amuleto de Anaximandro o completa el Cap. IV con buena Sintonía',
-    src: 'assets/backgrounds/cap4_anaximandro.jpg',
+    src: 'assets/menu_themes/menu_anaximandro.jpg',
     effectType: 'anaximandro_cosmos',
     accent: '#9E82E8',
     defaultUnlocked: false
@@ -77,10 +77,10 @@ export const MENU_THEMES = [
     subjectId: 'filosofia',
     chapterId: 'fil_05_anaximenes',
     philosopher: 'Anaxímenes de Mileto',
-    title: 'Acantilado de los Vientos',
-    subtitle: 'Corrientes estilizadas de brisa y nubes en desplazamiento suave',
+    title: 'Promontorio Radiante del Aliento',
+    subtitle: 'Cielo turquesa, nubes blancas y corrientes vivas de brisa',
     unlockHint: 'Forja el amuleto de Anaxímenes o completa el Cap. V con buena Sintonía',
-    src: 'assets/backgrounds/cap5_anaximenes.jpg',
+    src: 'assets/menu_themes/menu_anaximenes.jpg',
     effectType: 'anaximenes_wind',
     accent: '#7BC4D4',
     defaultUnlocked: false
@@ -90,10 +90,10 @@ export const MENU_THEMES = [
     subjectId: 'filosofia',
     chapterId: 'fil_06_pitagoras',
     philosopher: 'Pitágoras de Samos',
-    title: 'Peristilo en Hora Dorada',
-    subtitle: 'Rayos oblicuos, polvo luminoso y suave mecer de cipreses',
+    title: 'Santuario Dorado de Samos',
+    subtitle: 'Terrazas al sol, cipreses esmeralda y rayos armónicos',
     unlockHint: 'Forja el amuleto de Pitágoras o completa el Cap. VI con buena Sintonía',
-    src: 'assets/backgrounds/cap6_pitagoras.jpg',
+    src: 'assets/menu_themes/menu_pitagoras.jpg',
     effectType: 'pitagoras_golden',
     accent: '#E5BD59',
     defaultUnlocked: false
@@ -103,10 +103,10 @@ export const MENU_THEMES = [
     subjectId: 'filosofia',
     chapterId: 'fil_07_empedocles',
     philosopher: 'Empédocles de Agrigento',
-    title: 'Templo frente al Etna',
-    subtitle: 'Columna tenue del Etna lejano y brisa turquesa siciliana',
+    title: 'Praderas de Sicilia frente al Etna',
+    subtitle: 'Almendros en flor, mar turquesa y cumbre coral del Etna',
     unlockHint: 'Forja el amuleto de Empédocles o completa el Cap. VII con buena Sintonía',
-    src: 'assets/backgrounds/cap7_empedocles.jpg',
+    src: 'assets/menu_themes/menu_empedocles.jpg',
     effectType: 'empedocles_etna',
     accent: '#DF8262',
     defaultUnlocked: false
@@ -248,8 +248,9 @@ function buildEffectLayersHtml(effectType) {
  */
 export function renderAnimatedMenuThemeMarkup(themeId = 'archivo_clasico') {
   const theme = getMenuThemeById(themeId);
+  const isReward = theme.id !== 'archivo_clasico';
   return `
-    <div class="cover-editorial-stage cover-editorial-stage--${theme.effectType}" data-menu-theme="${theme.id}" style="--menu-theme-accent:${theme.accent};">
+    <div class="cover-editorial-stage cover-editorial-stage--${theme.effectType}${isReward ? ' cover-editorial-stage--luminous-reward' : ''}" data-menu-theme="${theme.id}" data-reward-theme="${isReward}" style="--menu-theme-accent:${theme.accent};">
       <img class="cover-editorial-stage__img cover-editorial-stage__img--living parallax-layer" data-parallax-depth="0.32" src="${theme.src}" alt="" decoding="async" fetchpriority="high" draggable="false"/>
       ${buildEffectLayersHtml(theme.effectType)}
       <div class="cover-editorial-stage__scrim cover-editorial-stage__scrim--${theme.effectType}"></div>
