@@ -214,6 +214,119 @@ export const MENU_THEMES = [
     effectType: 'zenon_stoa',
     accent: '#B26858',
     defaultUnlocked: false
+  },
+  // ==================== FONDOS MAESTROS ANIMADOS POR MATERIA (8 DISCIPLINAS) ====================
+  {
+    id: 'master_filosofia',
+    subjectId: 'filosofia',
+    chapterId: null,
+    isMasterTheme: true,
+    philosopher: 'Fondo Maestro · Filosofía',
+    title: 'El Partenón Eterno del Logos',
+    subtitle: 'Senda de los Sabios: Acrópolis dorada sobre nubes, rayos solares y mar Egeo',
+    unlockHint: 'Completa todos los capítulos de Filosofía (15/15 en cualquier desenlace)',
+    src: 'assets/menu_themes/master_filosofia.jpg',
+    effectType: 'master_filosofia',
+    accent: '#FFE082',
+    defaultUnlocked: false
+  },
+  {
+    id: 'master_historia',
+    subjectId: 'historia_mexico',
+    chapterId: null,
+    isMasterTheme: true,
+    philosopher: 'Fondo Maestro · Historia y Civismo',
+    title: 'Salón de los Siglos',
+    subtitle: 'Calzadas doradas, arquitectura monumental y memoria viva de las épocas',
+    unlockHint: 'Completa todos los capítulos de Historia y Civismo',
+    src: 'assets/covers/title_hero.jpg',
+    effectType: 'master_filosofia',
+    accent: '#D99455',
+    defaultUnlocked: false
+  },
+  {
+    id: 'master_literatura',
+    subjectId: 'literatura',
+    chapterId: null,
+    isMasterTheme: true,
+    philosopher: 'Fondo Maestro · Literatura',
+    title: 'Biblioteca de las Musas',
+    subtitle: 'Pergaminos al alba, luz cálida entre columnas y versos eternos',
+    unlockHint: 'Completa todos los capítulos de Literatura',
+    src: 'assets/covers/title_hero.jpg',
+    effectType: 'master_filosofia',
+    accent: '#C48ED6',
+    defaultUnlocked: false
+  },
+  {
+    id: 'master_matematicas',
+    subjectId: 'matematicas',
+    chapterId: null,
+    isMasterTheme: true,
+    philosopher: 'Fondo Maestro · Matemáticas',
+    title: 'Cúpula de la Proporción Áurea',
+    subtitle: 'Geometría luminosa, espirales doradas y cielo cristalino',
+    unlockHint: 'Completa todos los capítulos de Matemáticas',
+    src: 'assets/covers/title_hero.jpg',
+    effectType: 'master_filosofia',
+    accent: '#E8C962',
+    defaultUnlocked: false
+  },
+  {
+    id: 'master_fisica',
+    subjectId: 'fisica',
+    chapterId: null,
+    isMasterTheme: true,
+    philosopher: 'Fondo Maestro · Física',
+    title: 'Observatorio de las Esferas',
+    subtitle: 'Bóveda celeste luminosa, trayectorias planetarias y luz prismática',
+    unlockHint: 'Completa todos los capítulos de Física',
+    src: 'assets/covers/title_hero.jpg',
+    effectType: 'master_filosofia',
+    accent: '#8EA2EA',
+    defaultUnlocked: false
+  },
+  {
+    id: 'master_quimica',
+    subjectId: 'quimica',
+    chapterId: null,
+    isMasterTheme: true,
+    philosopher: 'Fondo Maestro · Química',
+    title: 'Crisol Luminoso de los Elementos',
+    subtitle: 'Matraces dorados, luz turquesa y destellos de transformación',
+    unlockHint: 'Completa todos los capítulos de Química',
+    src: 'assets/covers/title_hero.jpg',
+    effectType: 'master_filosofia',
+    accent: '#6CC0D9',
+    defaultUnlocked: false
+  },
+  {
+    id: 'master_biologia',
+    subjectId: 'biologia',
+    chapterId: null,
+    isMasterTheme: true,
+    philosopher: 'Fondo Maestro · Biología',
+    title: 'Jardín del Árbol de la Vida',
+    subtitle: 'Bosque luminoso, corrientes claras y biodiversidad radiante',
+    unlockHint: 'Completa todos los capítulos de Biología',
+    src: 'assets/covers/title_hero.jpg',
+    effectType: 'master_filosofia',
+    accent: '#63C498',
+    defaultUnlocked: false
+  },
+  {
+    id: 'master_geografia',
+    subjectId: 'ciencias_sociales',
+    chapterId: null,
+    isMasterTheme: true,
+    philosopher: 'Fondo Maestro · Geografía y Sociedad',
+    title: 'Rosa de los Vientos del Mundo Antiguo',
+    subtitle: 'Cartografía dorada, mares luminosos y rutas del horizonte',
+    unlockHint: 'Completa todos los capítulos de Geografía y Sociedad',
+    src: 'assets/covers/title_hero.jpg',
+    effectType: 'master_filosofia',
+    accent: '#D9A25F',
+    defaultUnlocked: false
   }
 ];
 
@@ -438,6 +551,18 @@ function buildEffectLayersHtml(effectType) {
           <span class="menu-fx-sea-glint menu-fx-sea-glint--2"></span>
           <span class="menu-fx-oblique-beam menu-fx-oblique-beam--1"></span>
           ${buildMotes('sicily')}
+        </div>
+      `;
+    case 'master_filosofia':
+      return `
+        <div class="menu-fx-layer menu-fx-layer--master" aria-hidden="true">
+          ${ambientSweep}
+          <span class="menu-fx-zenith-ray menu-fx-zenith-ray--1"></span>
+          <span class="menu-fx-zenith-ray menu-fx-zenith-ray--2"></span>
+          <span class="menu-fx-zenith-ray menu-fx-zenith-ray--3"></span>
+          <span class="menu-fx-cloud-drift menu-fx-cloud-drift--1"></span>
+          <span class="menu-fx-sea-glint menu-fx-sea-glint--1"></span>
+          ${buildMotes('gold')}
         </div>
       `;
     case 'classic':

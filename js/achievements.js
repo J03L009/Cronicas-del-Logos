@@ -785,6 +785,302 @@ export const PHILOSOPHY_CHAPTER_IDS = [
   'fil_15_zenon'
 ];
 
+/**
+ * Configuración escalable de las 8 Materias:
+ * - 8 Títulos Épicos Supremos (exclusivos al 100% de Finales Reales de la materia)
+ * - 8 Fondos Maestros Animados (al completar el 100% de capítulos en cualquier desenlace)
+ * - 24 Logros de Ruta (3 por materia: Maestría Real, Senda del Lector Casual y Abismo de la Duda)
+ */
+export const SUBJECT_MASTERY_CONFIGS = [
+  {
+    subjectId: 'filosofia',
+    name: 'Filosofía',
+    supremeTitle: 'Soberano del Logos Eterno',
+    casualTitle: 'Lector Casual de Filosofía',
+    shadowTitle: 'Explorador de Sombras de Filosofía',
+    masterThemeId: 'master_filosofia',
+    accent: '#FFE082',
+    waxColor: '#7A2323',
+    defaultChapterIds: PHILOSOPHY_CHAPTER_IDS
+  },
+  {
+    subjectId: 'historia_mexico',
+    name: 'Historia y Civismo',
+    supremeTitle: 'Guardián de la Memoria Inmortal',
+    casualTitle: 'Caminante Equidistante de la Historia',
+    shadowTitle: 'Cronista del Desvío Histórico',
+    masterThemeId: 'master_historia',
+    accent: '#D99455',
+    waxColor: '#75411E',
+    defaultChapterIds: []
+  },
+  {
+    subjectId: 'literatura',
+    name: 'Literatura',
+    supremeTitle: 'Arquitecto de la Palabra Viva',
+    casualTitle: 'Lector Casual de Literatura',
+    shadowTitle: 'Explorador de Sombras Literarias',
+    masterThemeId: 'master_literatura',
+    accent: '#C48ED6',
+    waxColor: '#5B326B',
+    defaultChapterIds: []
+  },
+  {
+    subjectId: 'matematicas',
+    name: 'Matemáticas',
+    supremeTitle: 'Señor del Orden y la Proporción',
+    casualTitle: 'Caminante Equidistante del Número',
+    shadowTitle: 'Cronista del Desvío Geométrico',
+    masterThemeId: 'master_matematicas',
+    accent: '#E8C962',
+    waxColor: '#7A5F1A',
+    defaultChapterIds: []
+  },
+  {
+    subjectId: 'fisica',
+    name: 'Física',
+    supremeTitle: 'Intérprete del Cosmos y la Fuerza',
+    casualTitle: 'Lector Casual de Física',
+    shadowTitle: 'Explorador de Sombras del Cosmos',
+    masterThemeId: 'master_fisica',
+    accent: '#8EA2EA',
+    waxColor: '#31427A',
+    defaultChapterIds: []
+  },
+  {
+    subjectId: 'quimica',
+    name: 'Química',
+    supremeTitle: 'Maestro de la Esencia y la Materia',
+    casualTitle: 'Caminante Equidistante de la Materia',
+    shadowTitle: 'Cronista del Desvío Alquímico',
+    masterThemeId: 'master_quimica',
+    accent: '#6CC0D9',
+    waxColor: '#1E5B6B',
+    defaultChapterIds: []
+  },
+  {
+    subjectId: 'biologia',
+    name: 'Biología',
+    supremeTitle: 'Custodio del Hilo de la Vida',
+    casualTitle: 'Lector Casual de Biología',
+    shadowTitle: 'Explorador de Sombras de lo Vivo',
+    masterThemeId: 'master_biologia',
+    accent: '#63C498',
+    waxColor: '#225E44',
+    defaultChapterIds: []
+  },
+  {
+    subjectId: 'ciencias_sociales',
+    name: 'Geografía y Sociedad',
+    supremeTitle: 'Cartógrafo del Mundo Antiguo',
+    casualTitle: 'Caminante Equidistante del Mundo',
+    shadowTitle: 'Cronista del Desvío Cívico',
+    masterThemeId: 'master_geografia',
+    accent: '#D9A25F',
+    waxColor: '#6E491E',
+    defaultChapterIds: []
+  }
+];
+
+function buildRouteMasterySeals() {
+  const generated = [];
+  SUBJECT_MASTERY_CONFIGS.forEach((cfg) => {
+    // 1. Maestría Real (100% Finales Reales -> Título Épico Supremo exclusivo)
+    generated.push({
+      id: `maestria_real_${cfg.subjectId}`,
+      category: 'rutas_materia',
+      categoryLabel: `Maestría Real · ${cfg.name}`,
+      isRouteMastery: true,
+      routeType: 'real',
+      subjectId: cfg.subjectId,
+      title: `Maestría Real: ${cfg.name}`,
+      description: `Alcanza el Final Real en el 100% de los capítulos de ${cfg.name} para recibir el Título Épico Supremo «${cfg.supremeTitle}».`,
+      hint: `Consigue el Final Real en todos los personajes activos de ${cfg.name}.`,
+      rewardType: 'title',
+      rewardTitle: cfg.supremeTitle,
+      rewardSummary: `Título Épico Supremo: «${cfg.supremeTitle}»`,
+      accent: cfg.accent,
+      waxColor: cfg.waxColor,
+      svg: `
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="24" cy="24" r="20.5" stroke-opacity="0.6"/>
+          <path d="M12 31L15 17l5.5 6L24 13l3.5 10 5.5-6 3 14H12z" fill="currentColor" fill-opacity="0.24"/>
+          <line x1="13" y1="35" x2="35" y2="35"/>
+        </svg>`,
+      getProgress: (ctx) => {
+        const s = ctx.bySubject[cfg.subjectId] || { realCount: 0, total: cfg.defaultChapterIds.length };
+        return { current: s.realCount, total: s.total };
+      },
+      check: (ctx) => {
+        const s = ctx.bySubject[cfg.subjectId];
+        return Boolean(s && s.total > 0 && s.realCount >= s.total);
+      }
+    });
+
+    // 2. Senda del Lector Casual (100% Finales Neutrales)
+    generated.push({
+      id: `senda_casual_${cfg.subjectId}`,
+      category: 'rutas_materia',
+      categoryLabel: `Senda del Lector Casual · ${cfg.name}`,
+      isRouteMastery: true,
+      routeType: 'neutral',
+      subjectId: cfg.subjectId,
+      title: `Senda del Lector Casual: ${cfg.name}`,
+      description: `Consigue el Final Neutral en todos los personajes de ${cfg.name} recorriendo el término medio del diálogo.`,
+      hint: `Obtén el Final Neutral en el 100% de capítulos activos de ${cfg.name}.`,
+      rewardType: 'title',
+      rewardTitle: cfg.casualTitle,
+      rewardSummary: `Título equipable: «${cfg.casualTitle}»`,
+      accent: '#B5C4D8',
+      waxColor: '#3D526E',
+      svg: `
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="24" cy="24" r="20.5" stroke-opacity="0.5"/>
+          <line x1="12" y1="24" x2="36" y2="24"/>
+          <circle cx="24" cy="24" r="7" fill="currentColor" fill-opacity="0.18"/>
+          <circle cx="24" cy="24" r="2.2" fill="currentColor" stroke="none"/>
+        </svg>`,
+      getProgress: (ctx) => {
+        const s = ctx.bySubject[cfg.subjectId] || { neutralCount: 0, total: cfg.defaultChapterIds.length };
+        return { current: s.neutralCount, total: s.total };
+      },
+      check: (ctx) => {
+        const s = ctx.bySubject[cfg.subjectId];
+        return Boolean(s && s.total > 0 && s.neutralCount >= s.total);
+      }
+    });
+
+    // 3. Abismo de la Duda (100% Finales Malos)
+    generated.push({
+      id: `abismo_duda_${cfg.subjectId}`,
+      category: 'rutas_materia',
+      categoryLabel: `Abismo de la Duda · ${cfg.name}`,
+      isRouteMastery: true,
+      routeType: 'malo',
+      subjectId: cfg.subjectId,
+      title: `Abismo de la Duda: ${cfg.name}`,
+      description: `Explora el Final Malo en todos los personajes de ${cfg.name} para conocer también los desvíos del razonamiento.`,
+      hint: `Obtén el Final Malo en el 100% de capítulos activos de ${cfg.name}.`,
+      rewardType: 'title',
+      rewardTitle: cfg.shadowTitle,
+      rewardSummary: `Título equipable: «${cfg.shadowTitle}»`,
+      accent: '#C97B6E',
+      waxColor: '#5C2424',
+      svg: `
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="24" cy="24" r="20.5" stroke-opacity="0.5" stroke-dasharray="3 3"/>
+          <path d="M16 16 L32 32 M32 16 L16 32" stroke-opacity="0.75"/>
+          <polygon points="24,11 35,24 24,37 13,24" fill="currentColor" fill-opacity="0.14"/>
+        </svg>`,
+      getProgress: (ctx) => {
+        const s = ctx.bySubject[cfg.subjectId] || { badCount: 0, total: cfg.defaultChapterIds.length };
+        return { current: s.badCount, total: s.total };
+      },
+      check: (ctx) => {
+        const s = ctx.bySubject[cfg.subjectId];
+        return Boolean(s && s.total > 0 && s.badCount >= s.total);
+      }
+    });
+  });
+  return generated;
+}
+
+ARCHIVE_SEALS.push(...buildRouteMasterySeals());
+
+/**
+ * Fórmula exacta de Progreso de Maestría (0% a 150%):
+ * - 0% -> 100%: (finalesRealesObtenidos / totalPersonajes) * 100
+ * - 100% -> 150%: (jefesFinalesVencidos / totalPersonajes) * 50
+ */
+export function computeMastery150(storage, chapterIds = PHILOSOPHY_CHAPTER_IDS) {
+  const ids = Array.isArray(chapterIds) ? chapterIds.filter(Boolean) : [];
+  const total = ids.length;
+  if (total === 0) {
+    return {
+      total: 0,
+      realCount: 0,
+      neutralCount: 0,
+      badCount: 0,
+      completedCount: 0,
+      bossCount: 0,
+      realPct: 0,
+      bossPct: 0,
+      totalPct: 0
+    };
+  }
+
+  let realCount = 0;
+  let neutralCount = 0;
+  let badCount = 0;
+  let completedCount = 0;
+  let bossCount = 0;
+
+  ids.forEach((id) => {
+    const rec = storage.getChapter(id);
+    if (rec.endingsUnlocked && rec.endingsUnlocked.real) realCount += 1;
+    if (rec.endingsUnlocked && rec.endingsUnlocked.neutral) neutralCount += 1;
+    if (rec.endingsUnlocked && rec.endingsUnlocked.malo) badCount += 1;
+    if (
+      (rec.completedCount || 0) > 0
+      || (rec.endingsUnlocked && (rec.endingsUnlocked.real || rec.endingsUnlocked.neutral || rec.endingsUnlocked.malo))
+    ) {
+      completedCount += 1;
+    }
+    const bossWon = Boolean(
+      rec.bossMastered100
+      || (rec.relicTier && rec.relicTier !== 'none')
+      || (rec.bossBestScore && rec.bossBestScore.total > 0 && rec.bossBestScore.score > 0)
+    );
+    if (bossWon) bossCount += 1;
+  });
+
+  const realPct = Math.round((realCount / total) * 100);
+  const bossPct = Math.round((bossCount / total) * 50);
+  const totalPct = Math.min(150, realPct + bossPct);
+
+  return {
+    total,
+    realCount,
+    neutralCount,
+    badCount,
+    completedCount,
+    bossCount,
+    realPct,
+    bossPct,
+    totalPct
+  };
+}
+
+/**
+ * Renderiza la Barra de Progreso de Maestría 0%–150% con marca visible en el 100%
+ * (tramo dorado 0%–100% para Finales Reales + extensión luminosa 100%–150% para Jefes Finales).
+ */
+export function renderMastery150BarHtml(stats, { label = 'Maestría del Archivo', compact = false } = {}) {
+  const s = stats || { total: 0, realCount: 0, bossCount: 0, realPct: 0, bossPct: 0, totalPct: 0 };
+  const realWidthPct = ((Math.min(100, s.realPct) / 150) * 100).toFixed(2);
+  const bossWidthPct = ((Math.min(50, s.bossPct) / 150) * 100).toFixed(2);
+  const isOver100 = s.totalPct > 100;
+  const isMax150 = s.totalPct >= 150;
+
+  return `
+    <div class="mastery150${compact ? ' mastery150--compact' : ''}${isOver100 ? ' is-overdrive' : ''}${isMax150 ? ' is-max' : ''}" aria-label="${label}: ${s.totalPct}% de 150%">
+      <div class="mastery150__head">
+        <span class="mastery150__label">${label}</span>
+        <span class="mastery150__pct"><strong>${s.totalPct}%</strong> <span class="mastery150__cap">/ 150%</span></span>
+      </div>
+      <div class="mastery150__track" role="progressbar" aria-valuemin="0" aria-valuemax="150" aria-valuenow="${s.totalPct}">
+        <div class="mastery150__fill-real" style="width:${realWidthPct}%"></div>
+        <div class="mastery150__fill-boss" style="left:${realWidthPct}%;width:${bossWidthPct}%"></div>
+        <span class="mastery150__mark100" title="100% · Finales Reales completos"></span>
+      </div>
+      <div class="mastery150__meta">
+        <span>Finales Reales <strong>${s.realCount}/${s.total}</strong></span>
+        <span>Jefes Finales <strong>${s.bossCount}/${s.total}</strong></span>
+      </div>
+    </div>
+  `;
+}
+
 export function getSealById(sealId) {
   return ARCHIVE_SEALS.find((s) => s.id === sealId) || null;
 }
@@ -793,7 +1089,7 @@ export function getBossMasterySealForChapter(chapterId) {
   return ARCHIVE_SEALS.find((s) => s.isBoss100 && s.chapterId === chapterId) || null;
 }
 
-export function buildAchievementEvalContext(storage) {
+export function buildAchievementEvalContext(storage, subjectChapterMap = null) {
   const ach = storage.getAchievements();
   const stats = ach.stats || {};
   let totalDiscoveredTerms = 0;
@@ -820,9 +1116,18 @@ export function buildAchievementEvalContext(storage) {
     if (isChapterBossMastered100(id)) masteredPhilosophyBosses100 += 1;
   });
 
+  const bySubject = {};
+  SUBJECT_MASTERY_CONFIGS.forEach((cfg) => {
+    const ids = (subjectChapterMap && Array.isArray(subjectChapterMap[cfg.subjectId]) && subjectChapterMap[cfg.subjectId].length > 0)
+      ? subjectChapterMap[cfg.subjectId]
+      : cfg.defaultChapterIds;
+    bySubject[cfg.subjectId] = computeMastery150(storage, ids);
+  });
+
   return {
     getChapter: (id) => storage.getChapter(id),
     isChapterBossMastered100,
+    bySubject,
     termsConsulted: Number(stats.termsConsulted || 0),
     mapOpened: Boolean(stats.mapOpened),
     totalDiscoveredTerms,
@@ -835,10 +1140,10 @@ export function buildAchievementEvalContext(storage) {
 
 /**
  * Evalúa todos los logros y desbloquea los recién cumplidos en storage v4.
- * Devuelve el arreglo de objetos ARCHIVE_SEALS recién desbloqueados.
+ * También desbloquea automáticamente el Fondo Maestro Animado de cualquier materia completada al 100%.
  */
-export function evaluateAndUnlockSeals(storage) {
-  const ctx = buildAchievementEvalContext(storage);
+export function evaluateAndUnlockSeals(storage, subjectChapterMap = null) {
+  const ctx = buildAchievementEvalContext(storage, subjectChapterMap);
   const current = storage.getAchievements();
   const unlockedMap = current.unlocked || {};
   const newlyUnlocked = [];
@@ -854,6 +1159,15 @@ export function evaluateAndUnlockSeals(storage) {
       // Ignora fallo individual de condición
     }
   }
+
+  // Desbloqueo automático de Fondos Maestros Animados por materia (100% de capítulos completados)
+  SUBJECT_MASTERY_CONFIGS.forEach((cfg) => {
+    const subStats = ctx.bySubject[cfg.subjectId];
+    if (subStats && subStats.total > 0 && subStats.completedCount >= subStats.total) {
+      storage.unlockMenuTheme(cfg.masterThemeId);
+    }
+  });
+
   return newlyUnlocked;
 }
 

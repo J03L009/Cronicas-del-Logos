@@ -639,11 +639,13 @@ class LogosStorage {
   recordEnding(chapterId, endingType, finalSintonia) {
     const rec = this._ensureChapter(chapterId);
     const cleanSintonia = Math.max(0, Math.min(100, Math.round(finalSintonia)));
+    const normalizedType = endingType === 'bad' ? 'malo' : endingType;
 
-    if (endingType === 'malo' || endingType === 'neutral' || endingType === 'real') {
-      rec.endingsUnlocked[endingType] = true;
+    // Acumulación independiente en localStorage v4: jamás sobrescribe otros finales ya obtenidos
+    if (normalizedType === 'malo' || normalizedType === 'neutral' || normalizedType === 'real') {
+      rec.endingsUnlocked[normalizedType] = true;
     }
-    if (endingType === 'real') {
+    if (normalizedType === 'real') {
       rec.extraScenesUnlocked = true;
       rec.cgUnlocked = true;
     }
@@ -653,6 +655,20 @@ class LogosStorage {
     rec.completedCount = (rec.completedCount || 0) + 1;
     rec.currentNodeId = null;
     rec.lastPlayedAt = new Date().toISOString();
+
+    // Desbloqueo automático del Fondo Maestro de Filosofía al completar los 15/15 capítulos en cualquier desenlace
+    const philosophyIds = Object.keys(CHAPTER_THEME_MAP);
+    const allPhilosophyDone = philosophyIds.length > 0 && philosophyIds.every((id) => {
+      const ch = this.data.chapters[id];
+      return Boolean(ch && ((ch.completedCount || 0) > 0 || ch.endingsUnlocked?.real || ch.endingsUnlocked?.neutral || ch.endingsUnlocked?.malo));
+    });
+    if (allPhilosophyDone) {
+      if (!this.data.achievements) this.data.achievements = createDefaultState().achievements;
+      if (!this.data.achievements.menuThemes) this.data.achievements.menuThemes = { archivo_clasico: true };
+      if (!this.data.achievements.menuThemes.master_filosofia) {
+        this.data.achievements.menuThemes.master_filosofia = new Date().toISOString();
+      }
+    }
     this._save();
     return this.getChapter(chapterId);
   }

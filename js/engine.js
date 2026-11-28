@@ -37,9 +37,11 @@ import { getChapterLoaderTheme } from './chapterLoaders.js';
 import {
   ARCHIVE_SEALS,
   buildAchievementEvalContext,
+  computeMastery150,
   evaluateAndUnlockSeals,
   getBossMasterySealForChapter,
   getSealById,
+  renderMastery150BarHtml,
   renderParchmentQuoteHtml
 } from './achievements.js';
 import {
@@ -3305,13 +3307,26 @@ class LogosEngine {
       : '--';
 
     if (this.dom.joniaEraPill && this.allChapters.length > 0) {
-      this.dom.joniaEraPill.textContent = `${this.allChapters.length} capítulos · Siglos VI–V a. C.`;
+      this.dom.joniaEraPill.textContent = `${this.allChapters.length} capítulos · Siglos VI–III a. C.`;
     }
     if (this.dom.joniaCardTitle && this.allChapters.length >= 3) {
       this.dom.joniaCardTitle.textContent = 'Jonia, Magna Grecia y Atenas';
     }
     if (this.dom.joniaCardSub && this.allChapters.length >= 2) {
       this.dom.joniaCardSub.textContent = 'De Tales de Mileto a Zenón de Citio';
+    }
+
+    // Barra de Maestría Global 0%–150% (0–100% Finales Reales + 100–150% Jefes Finales)
+    const masterySlot = document.getElementById('title-mastery150-slot');
+    if (masterySlot) {
+      const playableIds = this.allChapters
+        .filter((c) => c && (c.carpetaCsv || c.estado === 'disponible' || c.id))
+        .map((c) => c.id);
+      const globalMastery = computeMastery150(storage, playableIds.length > 0 ? playableIds : undefined);
+      masterySlot.innerHTML = renderMastery150BarHtml(globalMastery, {
+        label: 'Maestría Global',
+        compact: true
+      });
     }
 
     // Botón principal protagonista: "Continuar" si existe avance guardado, o "Comenzar" si es nuevo
@@ -3640,13 +3655,10 @@ class LogosEngine {
           </svg>
           <p class="subject-card__sub">${mat.subtitulo}</p>
           ${isLive ? `
-            <div class="subject-progress" aria-label="Progreso de ${mat.nombre}">
-              <div class="subject-progress__meta">
-                <span>${completedChapters} / ${availableCount} completados</span>
-                <span><span class="icon-slot icon-slot--xs">${getIcon('crown')}</span> ${realEndings}/${availableCount} Real</span>
-              </div>
-              <div class="subject-progress__bar"><span style="width:${progressPct}%"></span></div>
-            </div>
+            ${renderMastery150BarHtml(
+              computeMastery150(storage, availableChapters.map((c) => c.id)),
+              { label: `Maestría · ${mat.nombre}`, compact: true }
+            )}
           ` : `
             <div class="subject-seal-note">
               <span class="icon-slot icon-slot--xs">${getIcon('lock')}</span>
