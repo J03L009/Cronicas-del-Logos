@@ -97,6 +97,19 @@ export const CHAPTER_NARRATIVE_THREADS = {
       explicacionOk: 'Conciliación precisa: las cuatro raíces permanecen eternas, mientras Amor y Odio explican la variedad mediante mezcla y separación.',
       explicacionErr: 'Empédocles concilia permanencia y cambio mediante las cuatro raíces imperecederas combinadas y separadas por Amor y Odio.'
     }
+  },
+  fil_08_anaxagoras: {
+    bridgeIn: 'El pensamiento jonio viaja desde Clazomenai hasta Atenas: tras las cuatro raíces de Empédocles, Anaxágoras introduce las semillas presentes en todo y el Nous ordenador.',
+    bridgeOut: 'Con el Nous y las semillas de Anaxágoras, la filosofía natural llega al corazón de Atenas y abre paso a una nueva era del pensamiento clásico.',
+    rebuttalPartial: 'Atiende a ambos polos: las semillas explican la mezcla material, pero solo el Nous separado aporta el orden y el impulso inicial.',
+    rebuttalWrong: 'No confundas las semillas con una creación desde la nada ni mezcles el Nous con la materia que gobierna.',
+    contraste: {
+      paradoja: 'Un ciudadano en el patio de Atenas pregunta: «Si todo está mezclado con todo en diminutas semillas, ¿qué impide que el universo sea una masa confusa e inmóvil y quién pone orden en el giro del cielo?».',
+      conceptoCorrectoId: 'nous',
+      conceptoCorrectoLabel: 'Nous (Mente Ordenadora)',
+      explicacionOk: 'Respuesta precisa: el Nous es la inteligencia pura y separada que inicia el movimiento y ordena las semillas sin mezclarse con ellas.',
+      explicacionErr: 'En Anaxágoras, el principio que inicia el giro y ordena las semillas sin mezclarse con la materia es el Nous (Mente Ordenadora).'
+    }
   }
 };
 
@@ -367,19 +380,47 @@ export const CHAPTER_CG_META = {
         <!-- Silueta del acantilado y templo de Agrigento -->
         <path d="M0 398 Q120 378 240 394 Q306 402 360 390 L360 460 L0 460 Z" fill="#141118"/>
       </svg>`
+  },
+  fil_08_anaxagoras: {
+    id: 'cg_anaxagoras',
+    title: 'Claridad del Nous sobre Atenas',
+    subtitle: 'Anaxágoras de Clazomenai · Final Real',
+    caption: 'En todo hay una parte de todo, excepto del Nous: la inteligencia pura que ordena el movimiento del cielo.',
+    accent: '#5B7FC7',
+    renderSvg: () => `
+      <svg viewBox="0 0 360 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración CG: El Nous y las semillas sobre Atenas">
+        <defs>
+          <radialGradient id="cgAnaxgGlow" cx="50%" cy="44%" r="58%">
+            <stop offset="0%" stop-color="#7CA3EB" stop-opacity="0.42"/>
+            <stop offset="56%" stop-color="#1B2A47" stop-opacity="0.72"/>
+            <stop offset="100%" stop-color="#0A0E18"/>
+          </radialGradient>
+        </defs>
+        <rect width="360" height="460" fill="url(#cgAnaxgGlow)"/>
+        <circle cx="180" cy="206" r="118" fill="none" stroke="#7CA3EB" stroke-opacity="0.38" stroke-width="1.4" stroke-dasharray="6 5"/>
+        <circle cx="180" cy="206" r="76" fill="none" stroke="#F5DA8A" stroke-opacity="0.62" stroke-width="1.8"/>
+        <path d="M180 144 C208 176, 208 236, 180 268 C152 236, 152 176, 180 144 Z" fill="#F5DA8A" fill-opacity="0.22" stroke="#FFF2C4" stroke-width="1.8"/>
+        <circle cx="180" cy="206" r="9" fill="#FFF7D6"/>
+        <circle cx="180" cy="88" r="5" fill="#F5DA8A"/>
+        <circle cx="298" cy="206" r="5" fill="#8CD6F2"/>
+        <circle cx="180" cy="324" r="5" fill="#F5DA8A"/>
+        <circle cx="62" cy="206" r="5" fill="#8CD6F2"/>
+        <path d="M0 398 L72 384 L126 392 L234 382 L288 394 L360 386 L360 460 L0 460 Z" fill="#101522"/>
+      </svg>`
   }
 };
 
 /* ==================== MAPA VISUAL DEL LOGOS (CONSTELACIÓN SVG INTERACTIVA) ==================== */
 
 const MAP_NODES = [
-  { id: 'filosofia_cap01_tales', short: 'Tales', x: 180, y: 54, accent: '#4E9BB8', era: 's. VI a. C.' },
-  { id: 'fil_04_anaximandro', short: 'Anaximandro', x: 96, y: 124, accent: '#3A9D8F', era: 'c. 610 a. C.' },
-  { id: 'fil_02_heraclito', short: 'Heráclito', x: 266, y: 132, accent: '#E06D2B', era: 'c. 535 a. C.' },
-  { id: 'fil_05_anaximenes', short: 'Anaxímenes', x: 88, y: 210, accent: '#5FA8D3', era: 'c. 585 a. C.' },
-  { id: 'fil_03_parmenides', short: 'Parménides', x: 270, y: 222, accent: '#6D7BB8', era: 'c. 515 a. C.' },
-  { id: 'fil_06_pitagoras', short: 'Pitágoras', x: 122, y: 298, accent: '#C99A2E', era: 'c. 570 a. C.' },
-  { id: 'fil_07_empedocles', short: 'Empédocles', x: 244, y: 312, accent: '#C86D51', era: 'c. 495 a. C.' }
+  { id: 'filosofia_cap01_tales', short: 'Tales', x: 180, y: 48, accent: '#4E9BB8', era: 's. VI a. C.' },
+  { id: 'fil_04_anaximandro', short: 'Anaximandro', x: 96, y: 112, accent: '#3A9D8F', era: 'c. 610 a. C.' },
+  { id: 'fil_02_heraclito', short: 'Heráclito', x: 266, y: 120, accent: '#E06D2B', era: 'c. 535 a. C.' },
+  { id: 'fil_05_anaximenes', short: 'Anaxímenes', x: 88, y: 192, accent: '#5FA8D3', era: 'c. 585 a. C.' },
+  { id: 'fil_03_parmenides', short: 'Parménides', x: 270, y: 202, accent: '#6D7BB8', era: 'c. 515 a. C.' },
+  { id: 'fil_06_pitagoras', short: 'Pitágoras', x: 116, y: 274, accent: '#C99A2E', era: 'c. 570 a. C.' },
+  { id: 'fil_07_empedocles', short: 'Empédocles', x: 248, y: 282, accent: '#C86D51', era: 'c. 495 a. C.' },
+  { id: 'fil_08_anaxagoras', short: 'Anaxágoras', x: 180, y: 344, accent: '#5B7FC7', era: 'c. 500 a. C.' }
 ];
 
 const MAP_LINKS = [
@@ -390,7 +431,9 @@ const MAP_LINKS = [
   ['fil_05_anaximenes', 'fil_06_pitagoras'],
   ['fil_03_parmenides', 'fil_07_empedocles'],
   ['fil_02_heraclito', 'fil_07_empedocles'],
-  ['fil_06_pitagoras', 'fil_07_empedocles']
+  ['fil_06_pitagoras', 'fil_07_empedocles'],
+  ['fil_07_empedocles', 'fil_08_anaxagoras'],
+  ['fil_05_anaximenes', 'fil_08_anaxagoras']
 ];
 
 export function renderLogosMapSvg(storageObj, selectedChapterId = 'filosofia_cap01_tales') {

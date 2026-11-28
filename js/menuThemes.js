@@ -110,6 +110,19 @@ export const MENU_THEMES = [
     effectType: 'empedocles_etna',
     accent: '#DF8262',
     defaultUnlocked: false
+  },
+  {
+    id: 'menu_anaxagoras',
+    subjectId: 'filosofia',
+    chapterId: 'fil_08_anaxagoras',
+    philosopher: 'Anaxágoras de Clazomenai',
+    title: 'Amanecer Dorado sobre Atenas',
+    subtitle: 'Acrópolis al alba, rayos solares y semillas de luz',
+    unlockHint: 'Forja el amuleto de Anaxágoras o completa el Cap. VIII con buena Sintonía',
+    src: 'assets/menu_themes/menu_anaxagoras.jpg',
+    effectType: 'anaxagoras_dawn',
+    accent: '#7CA3EB',
+    defaultUnlocked: false
   }
 ];
 
@@ -125,7 +138,8 @@ export const PROFILE_AVATARS = [
   { id: 'anaximandro', label: 'Anaximandro de Mileto', src: 'assets/portraits/anaximandro.jpg' },
   { id: 'anaximenes', label: 'Anaxímenes de Mileto', src: 'assets/portraits/anaximenes.jpg' },
   { id: 'pitagoras', label: 'Pitágoras de Samos', src: 'assets/portraits/pitagoras.jpg' },
-  { id: 'empedocles', label: 'Empédocles de Agrigento', src: 'assets/portraits/empedocles.jpg' }
+  { id: 'empedocles', label: 'Empédocles de Agrigento', src: 'assets/portraits/empedocles.jpg' },
+  { id: 'anaxagoras', label: 'Anaxágoras de Clazomenai', src: 'assets/portraits/anaxagoras.jpg' }
 ];
 
 export function getMenuThemeById(themeId) {
@@ -231,6 +245,15 @@ function buildEffectLayersHtml(effectType) {
           <span class="menu-fx-etna-plume menu-fx-etna-plume--3"></span>
           <span class="menu-fx-sea-glint menu-fx-sea-glint--2"></span>
           ${buildMotes('sicily')}
+        </div>
+      `;
+    case 'anaxagoras_dawn':
+      return `
+        <div class="menu-fx-layer menu-fx-layer--anaxagoras" aria-hidden="true">
+          <span class="menu-fx-oblique-beam menu-fx-oblique-beam--1"></span>
+          <span class="menu-fx-zenith-ray menu-fx-zenith-ray--2"></span>
+          <span class="menu-fx-breeze-ribbon menu-fx-breeze-ribbon--1"></span>
+          ${buildMotes('gold')}
         </div>
       `;
     case 'classic':

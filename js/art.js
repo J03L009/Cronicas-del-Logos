@@ -3742,6 +3742,16 @@ const PORTRAIT_ASSETS = {
     beardBase: '#4D332B',
     lipTone: '#855442',
     svgBuilder: buildEmpedoclesSvg
+  },
+  anaxagoras: {
+    src: 'assets/portraits/anaxagoras.jpg',
+    label: 'Retrato vivo de Anaxágoras de Clazomenai',
+    accent: '#5B7FC7',
+    skinLid: '#C89876',
+    lidStroke: '#2D221B',
+    beardBase: '#666B75',
+    lipTone: '#905B47',
+    svgBuilder: buildParmenidesSvg
   }
 };
 

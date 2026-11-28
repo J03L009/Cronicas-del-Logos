@@ -151,6 +151,29 @@ export const CHAPTER_LOADER_THEMES = {
         </g>
         <polygon points="90,48 102,60 90,72 78,60" fill="#F7D788" fill-opacity="0.24" stroke="#FFE7A6" stroke-width="1.6"/>
       </svg>`
+  },
+  fil_08_anaxagoras: {
+    id: 'anaxagoras',
+    kicker: 'CAPÍTULO VIII',
+    title: 'Anaxágoras de Clazomenai',
+    origin: 'Atenas · Siglo V a. C. (Origen: Clazomenai)',
+    phrase: 'Las semillas y la mente ordenadora',
+    accent: '#7CA3EB',
+    grad: 'linear-gradient(155deg, #0B1930 0%, #1C355A 52%, #594420 100%)',
+    coverSrc: 'assets/covers/cap08_anaxagoras.jpg',
+    motifSvg: `
+      <svg class="loader-motif-svg loader-motif-svg--anaxagoras" viewBox="0 0 180 120" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <g class="lm-orbit-slow">
+          <circle cx="90" cy="60" r="42" stroke="#7CA3EB" stroke-width="1.4" stroke-dasharray="10 7" stroke-opacity="0.65"/>
+          <circle cx="90" cy="18" r="3.4" fill="#F7D788"/>
+          <circle cx="132" cy="60" r="3.4" fill="#8CD6F2"/>
+          <circle cx="90" cy="102" r="3.4" fill="#F7D788"/>
+          <circle cx="48" cy="60" r="3.4" fill="#8CD6F2"/>
+        </g>
+        <circle cx="90" cy="60" r="24" fill="#7CA3EB" fill-opacity="0.14" stroke="#F7DF9A" stroke-width="1.8"/>
+        <path d="M90 42 C99 52, 99 68, 90 78 C81 68, 81 52, 90 42 Z" fill="#FFE69A" fill-opacity="0.28" stroke="#FFF2C4" stroke-width="1.6"/>
+        <circle cx="90" cy="60" r="3.2" fill="#FFFFFF"/>
+      </svg>`
   }
 };
 

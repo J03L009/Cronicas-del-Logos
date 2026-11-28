@@ -167,6 +167,28 @@ export const BOSS_ARENA_CONFIGS = {
     particleKind: 'sicily',
     geometry: 'fourroots',
     masterySealId: 'dominio_100_agrigento'
+  },
+  fil_08_anaxagoras: {
+    chapterId: 'fil_08_anaxagoras',
+    philosopher: 'Anaxágoras de Clazomenai',
+    kicker: 'PRUEBA FINAL · CAPÍTULO VIII',
+    trialTitle: 'EL JUICIO DE ATENAS',
+    subtitle: 'Patio de Atenas · Anaxágoras de Clazomenai',
+    sealTitle: 'Sello del Nous',
+    relicName: 'Amuleto del Nous y la Semilla',
+    amuletId: 'amuleto_anaxagoras_nous_semilla',
+    amuletName: 'Amuleto del Nous y la Semilla',
+    amuletIdea: 'En cada cosa habita una semilla de todo, pero solo el Nous puro impulsa y ordena el cosmos.',
+    obstacleName: 'Meteorito de Piedra Ateniense',
+    breakVerb: 'Roca cincelada',
+    breakStageType: 'nous_meteor',
+    menuThemeId: 'menu_anaxagoras',
+    dustColor: '#B5C2D6',
+    shardColor: '#4E5C75',
+    accent: '#7CA3EB',
+    particleKind: 'glints',
+    geometry: 'nous',
+    masterySealId: 'dominio_100_atenas'
   }
 };
 
@@ -338,6 +360,12 @@ function buildRealisticDefsSvg(uid) {
         <stop offset="80%" stop-color="#482F27" stop-opacity="1"/>
         <stop offset="100%" stop-color="#291A15" stop-opacity="1"/>
       </linearGradient>
+      <linearGradient id="${uid}_meteor" x1="14%" y1="10%" x2="86%" y2="90%">
+        <stop offset="0%" stop-color="#8A99B5" stop-opacity="1"/>
+        <stop offset="46%" stop-color="#566580" stop-opacity="1"/>
+        <stop offset="80%" stop-color="#333E52" stop-opacity="1"/>
+        <stop offset="100%" stop-color="#1C2330" stop-opacity="1"/>
+      </linearGradient>
       <!-- Piedra fría / fracturada para tramos fallados o derrota (100% opaca) -->
       <linearGradient id="${uid}_cracked" x1="14%" y1="10%" x2="86%" y2="90%">
         <stop offset="0%" stop-color="#5E5B62" stop-opacity="1"/>
@@ -368,6 +396,7 @@ function getStoneGradKey(breakStageType) {
     case 'wind_rock': return 'wind';
     case 'harmonic_lattice': return 'lattice';
     case 'four_root_locks': return 'roots';
+    case 'nous_meteor': return 'meteor';
     case 'coastal_limestone':
     default: return 'limestone';
   }
@@ -447,6 +476,23 @@ function getAmuletArtworkSvg(breakStageType, uid) {
         <circle cx="52" cy="56" r="2.7" class="amulet-gem"/>
         <circle cx="68" cy="56" r="2.7" class="amulet-gem"/>
         <circle cx="60" cy="71" r="3.5" class="amulet-gem"/>
+      `;
+    case 'nous_meteor':
+      // 8. Anaxágoras — Amuleto del Nous y la Semilla (anillo celeste ordenador + semilla central + 6 semillas orbitales)
+      return `
+        <circle cx="60" cy="60" r="44" class="amulet-rim"/>
+        <circle cx="60" cy="60" r="35" class="amulet-silver-band" ${silverStroke} stroke-dasharray="5 3"/>
+        <ellipse cx="60" cy="60" rx="40" ry="18" transform="rotate(-30 60 60)" class="amulet-accent-line"/>
+        <ellipse cx="60" cy="60" rx="40" ry="18" transform="rotate(30 60 60)" class="amulet-silver-band" ${silverStroke}/>
+        <path d="M60 31 C72 45, 72 75, 60 89 C48 75, 48 45, 60 31 Z" class="amulet-core-fill"/>
+        <line x1="60" y1="36" x2="60" y2="84" class="amulet-core-stroke"/>
+        <circle cx="60" cy="24" r="3.1" class="amulet-gem"/>
+        <circle cx="91" cy="42" r="2.8" class="amulet-gem"/>
+        <circle cx="91" cy="78" r="2.8" class="amulet-gem"/>
+        <circle cx="60" cy="96" r="3.1" class="amulet-gem"/>
+        <circle cx="29" cy="78" r="2.8" class="amulet-gem"/>
+        <circle cx="29" cy="42" r="2.8" class="amulet-gem"/>
+        <circle cx="60" cy="60" r="4.5" class="amulet-gem"/>
       `;
     case 'four_root_locks':
     default:
@@ -630,7 +676,8 @@ function buildRoughStoneShellSvg(breakStageType, uid) {
     celestial_rings: 'M60 5 L93 15 L113 44 L113 76 L93 105 L60 115 L27 105 L7 76 L7 44 L27 15 Z',
     wind_rock: 'M14 12 L104 9 L114 42 L108 79 L97 109 L22 111 L7 80 L10 42 Z',
     harmonic_lattice: 'M60 5 L110 33 L110 87 L60 115 L10 87 L10 33 Z',
-    four_root_locks: 'M60 4 L99 21 L116 60 L99 99 L60 116 L21 99 L4 60 L21 21 Z'
+    four_root_locks: 'M60 4 L99 21 L116 60 L99 99 L60 116 L21 99 L4 60 L21 21 Z',
+    nous_meteor: 'M60 4 L94 16 L114 48 L110 84 L82 112 L42 114 L12 88 L6 52 L26 18 Z'
   };
   const d = roughSilhouettes[breakStageType] || roughSilhouettes.coastal_limestone;
   const gradKey = getStoneGradKey(breakStageType);

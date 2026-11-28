@@ -70,6 +70,15 @@ export const CHAPTER_BACKGROUNDS = {
     questionFocus: '50% 33%',
     particleKind: 'sicily',
     atmosphereClass: 'vn-bg-atmo--empedocles'
+  },
+  fil_08_anaxagoras: {
+    id: 'cap8_anaxagoras',
+    src: 'assets/backgrounds/cap8_anaxagoras.jpg',
+    alt: 'Patio clásico de piedra en Atenas bajo luz mediterránea clara',
+    focus: '50% 44%',
+    questionFocus: '50% 33%',
+    particleKind: 'sundust',
+    atmosphereClass: 'vn-bg-atmo--parmenides'
   }
 };
 
@@ -85,7 +94,8 @@ const SCENE_FALLBACK_TO_CHAPTER = {
   agora_mileto: 'fil_05_anaximenes',
   samos_puerto: 'fil_06_pitagoras',
   crotona_patio: 'fil_06_pitagoras',
-  agrigento_acantilado: 'fil_07_empedocles'
+  agrigento_acantilado: 'fil_07_empedocles',
+  atenas_patio: 'fil_08_anaxagoras'
 };
 
 // 12 partículas exactas (dentro del límite estricto de 10-14) con posiciones
@@ -299,7 +309,8 @@ export const CHAPTER_COVERS = {
   fil_04_anaximandro: { id: 'cover_cap04_anaximandro', src: 'assets/covers/cap04_anaximandro.jpg', alt: 'Portada · Anaximandro de Mileto' },
   fil_05_anaximenes: { id: 'cover_cap05_anaximenes', src: 'assets/covers/cap05_anaximenes.jpg', alt: 'Portada · Anaxímenes de Mileto' },
   fil_06_pitagoras: { id: 'cover_cap06_pitagoras', src: 'assets/covers/cap06_pitagoras.jpg', alt: 'Portada · Pitágoras de Samos' },
-  fil_07_empedocles: { id: 'cover_cap07_empedocles', src: 'assets/covers/cap07_empedocles.jpg', alt: 'Portada · Empédocles de Agrigento' }
+  fil_07_empedocles: { id: 'cover_cap07_empedocles', src: 'assets/covers/cap07_empedocles.jpg', alt: 'Portada · Empédocles de Agrigento' },
+  fil_08_anaxagoras: { id: 'cover_cap08_anaxagoras', src: 'assets/covers/cap08_anaxagoras.jpg', alt: 'Portada · Anaxágoras de Clazomenai' }
 };
 
 export function resolveChapterCover(chapterId) {

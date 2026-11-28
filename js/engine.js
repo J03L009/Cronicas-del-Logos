@@ -1753,7 +1753,8 @@ class LogosEngine {
       fil_04_anaximandro: 'MILETO',
       fil_05_anaximenes: 'JONIA',
       fil_06_pitagoras: 'SAMOS',
-      fil_07_empedocles: 'SICILIA'
+      fil_07_empedocles: 'SICILIA',
+      fil_08_anaxagoras: 'ATENAS'
     };
     return map[chapterId] || 'LOGOS';
   }

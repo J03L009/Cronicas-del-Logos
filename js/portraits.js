@@ -243,6 +243,35 @@ export const CHAPTER_VISUAL_THEMES = {
           <circle cx="61" cy="300" r="17" fill="#CF944A" fill-opacity="0.34" stroke="#F6DBA6"/>
         </g>
       </svg>`
+  },
+  fil_08_anaxagoras: {
+    id: 'anaxagoras',
+    epigraph: 'Atenas · Siglo V a. C. (Origen: Clazomenai)',
+    kicker: 'CAPÍTULO VIII · LAS SEMILLAS Y EL NOUS',
+    title: 'Anaxágoras de Clazomenai',
+    tagline: 'Todo está en todo y el Nous ordena el cosmos',
+    accent: '#7CA3EB',
+    secondary: '#F5DA8A',
+    surfaceDeep: '#101B2E',
+    surfaceMid: '#1E3150',
+    stageTint: 'radial-gradient(ellipse at 32% 22%, rgba(250, 224, 152, 0.28), rgba(124, 163, 235, 0.16) 50%, transparent 78%), linear-gradient(180deg, rgba(245, 218, 138, 0.08) 0%, transparent 56%)',
+    introGrad: 'linear-gradient(155deg, #0E1B33 0%, #24406E 46%, #5C6B85 76%, #BD9B56 100%)',
+    renderMotif: () => `
+      <svg viewBox="0 0 430 844" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <radialGradient id="mtAnaxgGlow" cx="50%" cy="28%" r="58%">
+            <stop offset="0%" stop-color="#FFE7A2" stop-opacity="0.44"/>
+            <stop offset="56%" stop-color="#7CA3EB" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#0E1B33" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="430" height="844" fill="url(#mtAnaxgGlow)"/>
+        <g fill="none">
+          <circle cx="215" cy="294" r="154" stroke="#7CA3EB" stroke-opacity="0.34" stroke-width="1.3" stroke-dasharray="6 6"/>
+          <circle cx="215" cy="294" r="96" stroke="#F5DA8A" stroke-opacity="0.4" stroke-width="1.5"/>
+          <path d="M215 224 C245 256, 245 332, 215 364 C185 332, 185 256, 215 224 Z" fill="#F5DA8A" fill-opacity="0.16" stroke="#FFF2C4" stroke-width="1.4"/>
+        </g>
+      </svg>`
   }
 };
 
@@ -542,6 +571,48 @@ const PAINTERLY_THINKER_SPECS = {
     broochStyle: 'four_roots',
     propStyle: 'poem_scroll',
     ageLines: false
+  },
+  anaxagoras: {
+    label: 'Anaxágoras de Clazomenai',
+    accent: '#7CA3EB',
+    keyLight: '#FFF0C6',
+    rimLight: '#BFD8FF',
+    rimCool: '#8FB4F2',
+    ink: '#2D221B',
+    lashInk: '#1F1612',
+    skinBright: '#F9DFC2',
+    skinLight: '#EFC6A0',
+    skinMid: '#D8A47C',
+    skinShade: '#A97353',
+    skinDeep: '#7C4E37',
+    skinLid: '#C89876',
+    sssWarm: '#DC7A5E',
+    irisDark: '#2E3B52',
+    irisMid: '#59749E',
+    irisGlow: '#DCE9FF',
+    hairLight: '#A8ABB2',
+    hairMid: '#6E737D',
+    hairDark: '#444850',
+    hairDeep: '#262930',
+    beardLight: '#9FA4AC',
+    beardMid: '#666B75',
+    beardDark: '#3E424A',
+    lipTop: '#905B47',
+    lipBot: '#AE725C',
+    tunicLight: '#EFE6D2',
+    tunicMain: '#D8CCB4',
+    tunicShade: '#A79982',
+    mantleLight: '#586D96',
+    mantleMid: '#3B4D70',
+    mantleShade: '#212D45',
+    trimColor: '#E5BD59',
+    faceContour: 'M113 108 C111 72 131 54 160 54 C189 54 209 72 207 108 C207 125 209 138 204 155 C198 176 187 194 174 206 C167 211 164 214 160 214 C156 214 153 211 146 206 C133 194 122 176 116 155 C111 138 113 125 113 108 Z',
+    hairStyle: 'swept_sage',
+    beardStyle: 'sculpted_poet',
+    headAccessory: 'none',
+    broochStyle: 'four_roots',
+    propStyle: 'poem_scroll',
+    ageLines: true
   }
 };
 
@@ -1096,7 +1167,8 @@ export const CHARACTER_SPRITE_META = {
   anaximandro: { src: 'assets/characters/anaximandro.png', label: 'Anaximandro de Mileto', thumbPos: '50% 10%' },
   anaximenes: { src: 'assets/characters/anaximenes.png', label: 'Anaxímenes de Mileto', thumbPos: '50% 10%' },
   pitagoras: { src: 'assets/characters/pitagoras.png', label: 'Pitágoras de Samos', thumbPos: '50% 9%' },
-  empedocles: { src: 'assets/characters/empedocles.png', label: 'Empédocles de Agrigento', thumbPos: '50% 9%' }
+  empedocles: { src: 'assets/characters/empedocles.png', label: 'Empédocles de Agrigento', thumbPos: '50% 9%' },
+  anaxagoras: { src: 'assets/characters/anaxagoras.png', label: 'Anaxágoras de Clazomenai', thumbPos: '50% 9%' }
 };
 
 const PRELOADED_CHARACTERS = new Map();

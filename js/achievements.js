@@ -494,26 +494,56 @@ export const ARCHIVE_SEALS = [
     check: (ctx) => ctx.isChapterBossMastered100('fil_07_empedocles')
   },
   {
+    id: 'dominio_100_atenas',
+    category: 'jefes100',
+    categoryLabel: 'Maestría 100% · Jefe Final',
+    isBoss100: true,
+    chapterId: 'fil_08_anaxagoras',
+    title: 'Dominio Absoluto: Atenas (100%)',
+    description: 'Superaste el Juicio de Atenas ante Anaxágoras con 100% de precisión, forjando el Amuleto del Nous y la Semilla en Oro.',
+    hint: 'Supera el Juicio de Atenas acertando los 7 desafíos y la pregunta final decisiva (Oro 100%).',
+    rewardType: 'both',
+    rewardTitle: 'Testigo del Nous',
+    rewardSummary: 'Amuleto de Oro en Cap. VIII + Título «Testigo del Nous» + Pergamino Secreto',
+    accent: '#7CA3EB',
+    waxColor: '#2D487A',
+    parchment: {
+      quote: 'Lo que aparece ante nuestros ojos es una ventana hacia lo invisible.',
+      author: 'Anaxágoras de Clazomenai',
+      era: 'Atenas · Maestría 100%',
+      sealMark: 'ATENAS 100%',
+      commentary: 'Sostener sin fallos el duelo en Atenas confirma la claridad del Nous: la observación paciente de lo cotidiano revela el orden invisible de las semillas y del cielo.'
+    },
+    svg: `
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="24" cy="24" r="20.5" stroke-opacity="0.55"/>
+        <circle cx="24" cy="24" r="14" stroke-dasharray="3 2.5"/>
+        <path d="M24 12 C30 18, 30 30, 24 36 C18 30, 18 18, 24 12 Z" fill="currentColor" fill-opacity="0.22"/>
+        <circle cx="24" cy="24" r="2.4" fill="currentColor" stroke="none"/>
+      </svg>`,
+    check: (ctx) => ctx.isChapterBossMastered100('fil_08_anaxagoras')
+  },
+  {
     id: 'soberano_filosofia',
     category: 'jefes100',
     categoryLabel: 'Logro Supremo · Filosofía',
     isSubjectSupreme: true,
     subjectId: 'filosofia',
-    targetCount: 7,
+    targetCount: 8,
     title: 'Soberano de la Filosofía',
-    description: 'Forjaste las 7 Reliquias de Oro Puro al superar todos los Jefes Finales de Filosofía al 100%.',
-    hint: 'Alcanza el 100% en las 7 Pruebas Finales de Filosofía (de Mileto a Agrigento).',
+    description: 'Forjaste los 8 Amuletos de Oro al superar todos los Jefes Finales de Filosofía al 100%.',
+    hint: 'Alcanza el 100% en las 8 Pruebas Finales de Filosofía (de Mileto a Atenas).',
     rewardType: 'both',
     rewardTitle: 'Soberano del Logos',
     rewardSummary: 'Título Supremo «Soberano del Logos» + Pergamino del Archivo Helénico',
     accent: '#FFE58F',
     waxColor: '#8B2323',
     parchment: {
-      quote: 'Del agua de Mileto a las cuatro raíces de Sicilia, la pregunta humana encendió una luz que ningún siglo apaga.',
+      quote: 'Del agua de Mileto al Nous en Atenas, la pregunta humana encendió una luz que ningún siglo apaga.',
       author: 'Archivo del Logos',
       era: 'Crónica Completa · Filosofía 100%',
       sealMark: 'SOBERANO',
-      commentary: 'Has demostrado dominio total ante los siete pilares presocráticos: observación natural, devenir, ser, infinito, aliento, proporción y mezcla elemental.'
+      commentary: 'Has demostrado dominio total ante los ocho pilares presocráticos: observación natural, devenir, ser, infinito, aliento, proporción, mezcla elemental e inteligencia ordenadora.'
     },
     svg: `
       <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -525,8 +555,8 @@ export const ARCHIVE_SEALS = [
         <circle cx="14.5" cy="13.2" r="1.4" fill="currentColor" stroke="none"/>
         <circle cx="33.5" cy="13.2" r="1.4" fill="currentColor" stroke="none"/>
       </svg>`,
-    getProgress: (ctx) => ({ current: ctx.masteredPhilosophyBosses100, total: 7 }),
-    check: (ctx) => ctx.masteredPhilosophyBosses100 >= 7
+    getProgress: (ctx) => ({ current: ctx.masteredPhilosophyBosses100, total: 8 }),
+    check: (ctx) => ctx.masteredPhilosophyBosses100 >= 8
   }
 ];
 
@@ -537,7 +567,8 @@ export const PHILOSOPHY_CHAPTER_IDS = [
   'fil_04_anaximandro',
   'fil_05_anaximenes',
   'fil_06_pitagoras',
-  'fil_07_empedocles'
+  'fil_07_empedocles',
+  'fil_08_anaxagoras'
 ];
 
 export function getSealById(sealId) {

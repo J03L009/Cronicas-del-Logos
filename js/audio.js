@@ -146,7 +146,8 @@ const CHAPTER_SOUND_TINTS = {
   fil_04_anaximandro: { semitones: 3, cutoffMult: 1.04, waveOverride: 'sine', envBed: 'breeze' },
   fil_05_anaximenes: { semitones: 5, cutoffMult: 1.12, waveOverride: 'sine', envBed: 'breeze' },
   fil_06_pitagoras: { semitones: -3, cutoffMult: 1.06, waveOverride: 'triangle', envBed: 'sea' },
-  fil_07_empedocles: { semitones: -4, cutoffMult: 1.02, waveOverride: 'triangle', envBed: 'hearth' }
+  fil_07_empedocles: { semitones: -4, cutoffMult: 1.02, waveOverride: 'triangle', envBed: 'hearth' },
+  fil_08_anaxagoras: { semitones: -1, cutoffMult: 1.08, waveOverride: 'triangle', envBed: 'breeze' }
 };
 
 const INDIE_VOICE_SIGNATURES = {
@@ -157,6 +158,7 @@ const INDIE_VOICE_SIGNATURES = {
   anaximenes: { baseHz: 232, variance: 28, wave: 'sine', dur: 0.072, vol: 0.16, filterHz: 1320, minGapMs: 62 },
   pitagoras: { baseHz: 210, variance: 26, wave: 'triangle', dur: 0.076, vol: 0.155, filterHz: 1100, minGapMs: 64 },
   empedocles: { baseHz: 190, variance: 30, wave: 'triangle', dur: 0.08, vol: 0.16, filterHz: 1140, minGapMs: 62 },
+  anaxagoras: { baseHz: 176, variance: 22, wave: 'triangle', dur: 0.08, vol: 0.16, filterHz: 1050, minGapMs: 64 },
   narrador: { baseHz: 252, variance: 18, wave: 'sine', dur: 0.062, vol: 0.115, filterHz: 940, minGapMs: 74 }
 };
 
@@ -176,6 +178,7 @@ function normalizeSpeakerRole(role) {
   if (clean.includes('anaximenes')) return 'anaximenes';
   if (clean.includes('pitagoras')) return 'pitagoras';
   if (clean.includes('empedocles')) return 'empedocles';
+  if (clean.includes('anaxagoras')) return 'anaxagoras';
   return clean;
 }
 
@@ -188,7 +191,7 @@ function isPlayerSpeakerRole(role, playerName = '') {
     // Nunca silenciar si el jugador se puso el nombre de un filósofo o "narrador" y es el rol del personaje
     const knownPhilosophers = new Set([
       'narrador', 'tales', 'heraclito', 'parmenides',
-      'anaximandro', 'anaximenes', 'pitagoras', 'empedocles'
+      'anaximandro', 'anaximenes', 'pitagoras', 'empedocles', 'anaxagoras'
     ]);
     if (!knownPhilosophers.has(normalizeSpeakerRole(raw))) return true;
   }
@@ -288,6 +291,7 @@ const CHARACTER_VOICE_PROFILES = {
   anaximenes: { pitch: 0.91, rate: 0.96, preferGender: 'male', slot: 4 },
   pitagoras: { pitch: 0.82, rate: 0.92, preferGender: 'male', slot: 5 },
   empedocles: { pitch: 0.95, rate: 1.01, preferGender: 'male', slot: 6 },
+  anaxagoras: { pitch: 0.85, rate: 0.93, preferGender: 'male', slot: 7 },
   anciano: { pitch: 0.82, rate: 0.91, preferGender: 'male', slot: 0 },
   hombre: { pitch: 0.9, rate: 0.97, preferGender: 'male', slot: 1 },
   mujer: { pitch: 1.07, rate: 0.98, preferGender: 'female', slot: 2 },
@@ -1701,7 +1705,8 @@ class LogosAudio {
       celestial_rings: { base: [293.66, 440, 659.25], wave: 'sine', cutoff: 2450, crackHz: 215, noiseHz: 1750 },
       wind_rock: { base: [349.23, 523.25, 698.46], wave: 'sine', cutoff: 2350, crackHz: 260, noiseHz: 1850 },
       harmonic_lattice: { base: [329.63, 493.88, 659.25], wave: 'triangle', cutoff: 2600, crackHz: 230, noiseHz: 1950 },
-      four_root_locks: { base: [261.63, 392.0, 587.33], wave: 'triangle', cutoff: 2050, crackHz: 175, noiseHz: 1400 }
+      four_root_locks: { base: [261.63, 392.0, 587.33], wave: 'triangle', cutoff: 2050, crackHz: 175, noiseHz: 1400 },
+      nous_meteor: { base: [293.66, 440.0, 659.25], wave: 'triangle', cutoff: 2250, crackHz: 210, noiseHz: 1700 }
     };
 
     const prof = materialProfiles[breakStageType] || materialProfiles.coastal_limestone;

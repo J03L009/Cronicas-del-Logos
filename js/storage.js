@@ -20,7 +20,8 @@ const CHAPTER_THEME_MAP = {
   fil_04_anaximandro: 'menu_anaximandro',
   fil_05_anaximenes: 'menu_anaximenes',
   fil_06_pitagoras: 'menu_pitagoras',
-  fil_07_empedocles: 'menu_empedocles'
+  fil_07_empedocles: 'menu_empedocles',
+  fil_08_anaxagoras: 'menu_anaxagoras'
 };
 
 function clampUnit(val, fallback) {
