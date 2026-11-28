@@ -5684,7 +5684,11 @@ class LogosEngine {
     const cgMeta = CHAPTER_CG_META[this.activeChapter.id];
     if (this.dom.endingCgReward) {
       if ((endingType === 'real' || rec.cgUnlocked) && cgMeta) {
-        this.dom.endingCgArt.innerHTML = cgMeta.renderSvg();
+        const rewardTheme = getMenuThemeForChapter(this.activeChapter.id);
+        const rewardArtSrc = rewardTheme && rewardTheme.src ? rewardTheme.src : null;
+        this.dom.endingCgArt.innerHTML = rewardArtSrc
+          ? `<img class="ending-cg-reward__img" src="${rewardArtSrc}" alt="Ilustración de ${cgMeta.title}" decoding="async" draggable="false"/>`
+          : cgMeta.renderSvg();
         this.dom.endingCgTitle.textContent = cgMeta.title;
         this.dom.endingCgReward.hidden = false;
       } else {

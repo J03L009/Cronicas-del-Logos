@@ -1107,16 +1107,6 @@ export function buildAnimeThinkerSvg(characterId, activeExpression = 'serio') {
   return `
     <svg class="portrait-idle portrait-anime-svg" viewBox="0 0 320 395" xmlns="http://www.w3.org/2000/svg" data-character="${characterId}" role="img" aria-label="Retrato ilustrado de ${spec.label}">
       <defs>
-        <filter id="${uid}BlurXs" x="-25%" y="-25%" width="150%" height="150%">
-          <feGaussianBlur stdDeviation="1.6"/>
-        </filter>
-        <filter id="${uid}BlurSm" x="-30%" y="-30%" width="160%" height="160%">
-          <feGaussianBlur stdDeviation="3.2"/>
-        </filter>
-        <filter id="${uid}BlurMd" x="-35%" y="-35%" width="170%" height="170%">
-          <feGaussianBlur stdDeviation="5.6"/>
-        </filter>
-
         <radialGradient id="${uid}Skin" cx="34%" cy="30%" r="68%">
           <stop offset="0%" stop-color="${spec.skinBright}"/>
           <stop offset="44%" stop-color="${spec.skinLight}"/>

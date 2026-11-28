@@ -2089,13 +2089,10 @@ function injectWarmPainterlyAtmosphere(svgMarkup, sceneId) {
           <stop offset="68%" stop-color="${g.rayColor}" stop-opacity="0.06"/>
           <stop offset="100%" stop-color="${g.rayColor}" stop-opacity="0"/>
         </linearGradient>
-        <filter id="${uid}Soft" x="-12%" y="-12%" width="124%" height="124%">
-          <feGaussianBlur stdDeviation="4.2"/>
-        </filter>
       </defs>
       <g class="scene-warm-glaze" pointer-events="none">
         <!-- Nubes voluminosas pintadas con cresta crema-ámbar y base suave -->
-        <g class="svg-cloud-slow" fill="url(#${uid}CloudLit)" filter="url(#${uid}Soft)">
+        <g class="svg-cloud-slow" fill="url(#${uid}CloudLit)" opacity="0.9">
           <path d="M-28 84 Q18 52 72 68 Q112 42 162 66 Q198 62 222 86 Q168 98 82 96 Q24 98 -28 84 Z"/>
           <path d="M242 96 Q286 64 338 78 Q376 56 426 76 Q452 82 446 104 Q376 112 242 96 Z" opacity="0.88"/>
         </g>
