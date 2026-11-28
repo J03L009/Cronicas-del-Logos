@@ -162,6 +162,58 @@ export const MENU_THEMES = [
     effectType: 'socrates_grove',
     accent: '#C9A449',
     defaultUnlocked: false
+  },
+  {
+    id: 'menu_platon',
+    subjectId: 'filosofia',
+    chapterId: 'fil_12_platon',
+    philosopher: 'Platón',
+    title: 'Acrópolis Celestial de la Academia',
+    subtitle: 'Cielo zafiro luminoso, nubes doradas y geometría serena',
+    unlockHint: 'Forja el amuleto de Platón o completa el Cap. XII con buena Sintonía',
+    src: 'assets/menu_themes/menu_platon.jpg',
+    effectType: 'platon_academy',
+    accent: '#768AD6',
+    defaultUnlocked: false
+  },
+  {
+    id: 'menu_aristoteles',
+    subjectId: 'filosofia',
+    chapterId: 'fil_13_aristoteles',
+    philosopher: 'Aristóteles de Estagira',
+    title: 'Valle Soleado del Liceo',
+    subtitle: 'Colinas doradas, senderos de mármol y luz mediterránea clara',
+    unlockHint: 'Forja el amuleto de Aristóteles o completa el Cap. XIII con buena Sintonía',
+    src: 'assets/menu_themes/menu_aristoteles.jpg',
+    effectType: 'aristoteles_lyceum',
+    accent: '#CE924A',
+    defaultUnlocked: false
+  },
+  {
+    id: 'menu_epicuro',
+    subjectId: 'filosofia',
+    chapterId: 'fil_14_epicuro',
+    philosopher: 'Epicuro',
+    title: 'Jardín en Flor de Primavera',
+    subtitle: 'Pradera luminosa, flores silvestres y brisa serena de Samos',
+    unlockHint: 'Forja el amuleto de Epicuro o completa el Cap. XIV con buena Sintonía',
+    src: 'assets/menu_themes/menu_epicuro.jpg',
+    effectType: 'epicuro_garden',
+    accent: '#6AA878',
+    defaultUnlocked: false
+  },
+  {
+    id: 'menu_zenon',
+    subjectId: 'filosofia',
+    chapterId: 'fil_15_zenon',
+    philosopher: 'Zenón de Citio',
+    title: 'Horizonte Dorado de la Stoa',
+    subtitle: 'Columnas al sol, mar despejado de Chipre y calma firme',
+    unlockHint: 'Forja el amuleto de Zenón o completa el Cap. XV con buena Sintonía',
+    src: 'assets/menu_themes/menu_zenon.jpg',
+    effectType: 'zenon_stoa',
+    accent: '#B26858',
+    defaultUnlocked: false
   }
 ];
 
@@ -181,7 +233,11 @@ export const PROFILE_AVATARS = [
   { id: 'anaxagoras', label: 'Anaxágoras de Clazomenai', src: 'assets/portraits/anaxagoras.jpg' },
   { id: 'democrito', label: 'Demócrito de Abdera', src: 'assets/portraits/democrito.jpg' },
   { id: 'protagoras', label: 'Protágoras de Abdera', src: 'assets/portraits/protagoras.jpg' },
-  { id: 'socrates', label: 'Sócrates', src: 'assets/portraits/socrates.jpg' }
+  { id: 'socrates', label: 'Sócrates', src: 'assets/portraits/socrates.jpg' },
+  { id: 'platon', label: 'Platón', src: 'assets/portraits/platon.jpg' },
+  { id: 'aristoteles', label: 'Aristóteles de Estagira', src: 'assets/portraits/aristoteles.jpg' },
+  { id: 'epicuro', label: 'Epicuro', src: 'assets/portraits/epicuro.jpg' },
+  { id: 'zenon', label: 'Zenón de Citio', src: 'assets/portraits/zenon.jpg' }
 ];
 
 export function getMenuThemeById(themeId) {
@@ -343,6 +399,45 @@ function buildEffectLayersHtml(effectType) {
           <span class="menu-fx-zenith-ray menu-fx-zenith-ray--2"></span>
           <span class="menu-fx-breeze-ribbon menu-fx-breeze-ribbon--1"></span>
           ${buildMotes('gold')}
+        </div>
+      `;
+    case 'platon_academy':
+      return `
+        <div class="menu-fx-layer menu-fx-layer--platon" aria-hidden="true">
+          ${ambientSweep}
+          <span class="menu-fx-zenith-ray menu-fx-zenith-ray--1"></span>
+          <span class="menu-fx-zenith-ray menu-fx-zenith-ray--2"></span>
+          <span class="menu-fx-cloud-drift menu-fx-cloud-drift--1"></span>
+          ${buildMotes('silver')}
+        </div>
+      `;
+    case 'aristoteles_lyceum':
+      return `
+        <div class="menu-fx-layer menu-fx-layer--aristoteles" aria-hidden="true">
+          ${ambientSweep}
+          <span class="menu-fx-oblique-beam menu-fx-oblique-beam--1"></span>
+          <span class="menu-fx-oblique-beam menu-fx-oblique-beam--2"></span>
+          <span class="menu-fx-breeze-ribbon menu-fx-breeze-ribbon--1"></span>
+          ${buildMotes('gold')}
+        </div>
+      `;
+    case 'epicuro_garden':
+      return `
+        <div class="menu-fx-layer menu-fx-layer--epicuro" aria-hidden="true">
+          ${ambientSweep}
+          <span class="menu-fx-breeze-ribbon menu-fx-breeze-ribbon--1"></span>
+          <span class="menu-fx-cloud-drift menu-fx-cloud-drift--1"></span>
+          ${buildMotes('breeze')}
+        </div>
+      `;
+    case 'zenon_stoa':
+      return `
+        <div class="menu-fx-layer menu-fx-layer--zenon" aria-hidden="true">
+          ${ambientSweep}
+          <span class="menu-fx-sea-glint menu-fx-sea-glint--1"></span>
+          <span class="menu-fx-sea-glint menu-fx-sea-glint--2"></span>
+          <span class="menu-fx-oblique-beam menu-fx-oblique-beam--1"></span>
+          ${buildMotes('sicily')}
         </div>
       `;
     case 'classic':

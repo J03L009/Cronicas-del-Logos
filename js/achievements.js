@@ -614,26 +614,143 @@ export const ARCHIVE_SEALS = [
     check: (ctx) => ctx.isChapterBossMastered100('fil_11_socrates')
   },
   {
+    id: 'dominio_100_academia',
+    category: 'jefes100',
+    categoryLabel: 'Maestría 100% · Jefe Final',
+    isBoss100: true,
+    chapterId: 'fil_12_platon',
+    title: 'Dominio Absoluto: La Academia (100%)',
+    description: 'Superaste el Juicio de la Academia ante Platón con 100% de precisión, forjando el Amuleto del Compás y la Idea en Oro.',
+    hint: 'Supera el Juicio de la Academia acertando los 7 desafíos y la pregunta final decisiva (Oro 100%).',
+    rewardType: 'both',
+    rewardTitle: 'Geómetra de la Idea',
+    rewardSummary: 'Amuleto de Oro en Cap. XII + Título «Geómetra de la Idea» + Pergamino Secreto',
+    accent: '#768AD6',
+    waxColor: '#31427A',
+    parchment: {
+      quote: 'La justicia es la armonía que nace cuando cada parte cumple su medida bajo la guía de la razón.',
+      author: 'Platón',
+      era: 'Atenas · Maestría 100%',
+      sealMark: 'ACADEMIA 100%',
+      commentary: 'Responder sin fisuras en la Academia confirma que el pensamiento educado distingue las sombras pasajeras de los modelos estables.'
+    },
+    svg: `
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="24" cy="24" r="20.5" stroke-opacity="0.55"/>
+        <polygon points="24,11 36,33 12,33" fill="currentColor" fill-opacity="0.2"/>
+        <circle cx="24" cy="25" r="5"/>
+      </svg>`,
+    check: (ctx) => ctx.isChapterBossMastered100('fil_12_platon')
+  },
+  {
+    id: 'dominio_100_liceo',
+    category: 'jefes100',
+    categoryLabel: 'Maestría 100% · Jefe Final',
+    isBoss100: true,
+    chapterId: 'fil_13_aristoteles',
+    title: 'Dominio Absoluto: El Liceo (100%)',
+    description: 'Superaste el Juicio del Liceo ante Aristóteles con 100% de precisión, forjando el Amuleto del Eje y el Justo Medio en Oro.',
+    hint: 'Supera el Juicio del Liceo acertando los 7 desafíos y la pregunta final decisiva (Oro 100%).',
+    rewardType: 'both',
+    rewardTitle: 'Maestro del Justo Medio',
+    rewardSummary: 'Amuleto de Oro en Cap. XIII + Título «Maestro del Justo Medio» + Pergamino Secreto',
+    accent: '#CE924A',
+    waxColor: '#7A4F1E',
+    parchment: {
+      quote: 'Somos lo que hacemos repetidamente; la excelencia no es un acto aislado, sino un hábito.',
+      author: 'Aristóteles de Estagira',
+      era: 'Liceo · Maestría 100%',
+      sealMark: 'LICEO 100%',
+      commentary: 'Unir observación rigurosa, prudencia práctica y hábitos constantes forja un criterio firme en la vida cotidiana.'
+    },
+    svg: `
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="24" cy="24" r="20.5" stroke-opacity="0.55"/>
+        <line x1="10" y1="24" x2="38" y2="24"/>
+        <line x1="24" y1="10" x2="24" y2="38"/>
+        <circle cx="24" cy="24" r="6" fill="currentColor" fill-opacity="0.22"/>
+      </svg>`,
+    check: (ctx) => ctx.isChapterBossMastered100('fil_13_aristoteles')
+  },
+  {
+    id: 'dominio_100_jardin',
+    category: 'jefes100',
+    categoryLabel: 'Maestría 100% · Jefe Final',
+    isBoss100: true,
+    chapterId: 'fil_14_epicuro',
+    title: 'Dominio Absoluto: El Jardín (100%)',
+    description: 'Superaste el Juicio del Jardín ante Epicuro con 100% de precisión, forjando el Amuleto del Jardín y la Calma en Oro.',
+    hint: 'Supera el Juicio del Jardín acertando los 7 desafíos y la pregunta final decisiva (Oro 100%).',
+    rewardType: 'both',
+    rewardTitle: 'Amigo de la Calma',
+    rewardSummary: 'Amuleto de Oro en Cap. XIV + Título «Amigo de la Calma» + Pergamino Secreto',
+    accent: '#6AA878',
+    waxColor: '#2B5E3A',
+    parchment: {
+      quote: 'De todos los bienes que ofrece la sabiduría para una vida dichosa, el mayor es la amistad.',
+      author: 'Epicuro',
+      era: 'El Jardín · Maestría 100%',
+      sealMark: 'JARDÍN 100%',
+      commentary: 'Distinguir lo necesario de lo vano y disipar el miedo infundado abre el refugio sereno de la ataraxia y la amistad.'
+    },
+    svg: `
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="24" cy="24" r="20.5" stroke-opacity="0.55"/>
+        <path d="M14 28 C18 16, 30 16, 34 28 C28 32, 20 32, 14 28 Z" fill="currentColor" fill-opacity="0.22"/>
+        <line x1="24" y1="16" x2="24" y2="35"/>
+      </svg>`,
+    check: (ctx) => ctx.isChapterBossMastered100('fil_14_epicuro')
+  },
+  {
+    id: 'dominio_100_stoa',
+    category: 'jefes100',
+    categoryLabel: 'Maestría 100% · Jefe Final',
+    isBoss100: true,
+    chapterId: 'fil_15_zenon',
+    title: 'Dominio Absoluto: La Stoa (100%)',
+    description: 'Superaste el Juicio de la Stoa ante Zenón de Citio con 100% de precisión, forjando el Amuleto del Pórtico y el Freno en Oro.',
+    hint: 'Supera el Juicio de la Stoa acertando los 7 desafíos y la pregunta final decisiva (Oro 100%).',
+    rewardType: 'both',
+    rewardTitle: 'Timonel del Pórtico',
+    rewardSummary: 'Amuleto de Oro en Cap. XV + Título «Timonel del Pórtico» + Pergamino Secreto',
+    accent: '#B26858',
+    waxColor: '#6B2F26',
+    parchment: {
+      quote: 'El bien no consiste en controlar la fortuna externa, sino en gobernar nuestros juicios y obrar con rectitud.',
+      author: 'Zenón de Citio',
+      era: 'Stoa Poikile · Maestría 100%',
+      sealMark: 'STOA 100%',
+      commentary: 'Mantener el freno interior y distinguir lo que depende de nosotros convierte incluso la adversidad en fortaleza serena.'
+    },
+    svg: `
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="24" cy="24" r="20.5" stroke-opacity="0.55"/>
+        <rect x="14" y="14" width="20" height="20" fill="currentColor" fill-opacity="0.2"/>
+        <circle cx="24" cy="24" r="4"/>
+      </svg>`,
+    check: (ctx) => ctx.isChapterBossMastered100('fil_15_zenon')
+  },
+  {
     id: 'soberano_filosofia',
     category: 'jefes100',
     categoryLabel: 'Logro Supremo · Filosofía',
     isSubjectSupreme: true,
     subjectId: 'filosofia',
-    targetCount: 11,
+    targetCount: 15,
     title: 'Soberano de la Filosofía',
-    description: 'Forjaste los 11 Amuletos de Oro al superar todos los Jefes Finales de Filosofía al 100%.',
-    hint: 'Alcanza el 100% en las 11 Pruebas Finales de Filosofía (de Mileto al Ágora de Atenas).',
+    description: 'Forjaste los 15 Amuletos de Oro al superar todos los Jefes Finales de Filosofía al 100%.',
+    hint: 'Alcanza el 100% en las 15 Pruebas Finales de Filosofía (de Mileto a la Stoa Poikile).',
     rewardType: 'both',
     rewardTitle: 'Soberano del Logos',
     rewardSummary: 'Título Supremo «Soberano del Logos» + Pergamino del Archivo Helénico',
     accent: '#FFE58F',
     waxColor: '#8B2323',
     parchment: {
-      quote: 'Del agua de Mileto al Ágora de Atenas, la pregunta humana encendió una luz que ningún siglo apaga.',
+      quote: 'Del agua de Mileto a la Stoa Poikile de Atenas, la pregunta humana encendió una luz que ningún siglo apaga.',
       author: 'Archivo del Logos',
       era: 'Crónica Completa · Filosofía 100%',
       sealMark: 'SOBERANO',
-      commentary: 'Has demostrado dominio total ante los once pilares clásicos: de los físicos de Jonia y Magna Grecia hasta los átomos de Abdera, la medida cívica y el examen socrático.'
+      commentary: 'Has demostrado dominio total ante los quince pilares de la filosofía antigua: de Jonia y Magna Grecia hasta la Academia, el Liceo, el Jardín y el Pórtico Pintado.'
     },
     svg: `
       <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -645,8 +762,8 @@ export const ARCHIVE_SEALS = [
         <circle cx="14.5" cy="13.2" r="1.4" fill="currentColor" stroke="none"/>
         <circle cx="33.5" cy="13.2" r="1.4" fill="currentColor" stroke="none"/>
       </svg>`,
-    getProgress: (ctx) => ({ current: ctx.masteredPhilosophyBosses100, total: 11 }),
-    check: (ctx) => ctx.masteredPhilosophyBosses100 >= 11
+    getProgress: (ctx) => ({ current: ctx.masteredPhilosophyBosses100, total: 15 }),
+    check: (ctx) => ctx.masteredPhilosophyBosses100 >= 15
   }
 ];
 
@@ -661,7 +778,11 @@ export const PHILOSOPHY_CHAPTER_IDS = [
   'fil_08_anaxagoras',
   'fil_09_democrito',
   'fil_10_protagoras',
-  'fil_11_socrates'
+  'fil_11_socrates',
+  'fil_12_platon',
+  'fil_13_aristoteles',
+  'fil_14_epicuro',
+  'fil_15_zenon'
 ];
 
 export function getSealById(sealId) {

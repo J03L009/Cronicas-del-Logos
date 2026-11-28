@@ -334,6 +334,87 @@ export const CHAPTER_VISUAL_THEMES = {
           <polygon points="215,174 236,272 335,294 236,316 215,414 194,316 95,294 194,272" fill="#E8C962" fill-opacity="0.14" stroke="#FFF2C4" stroke-opacity="0.4" stroke-width="1.4"/>
         </g>
       </svg>`
+  },
+  fil_12_platon: {
+    id: 'platon',
+    epigraph: 'Atenas · Siglo IV a. C. (Academia)',
+    kicker: 'CAPÍTULO XII · EL COMPÁS Y LA IDEA',
+    title: 'Platón',
+    tagline: 'Ideas estables, diálogo racional y armonía del alma',
+    accent: '#768AD6',
+    secondary: '#F5DA8A',
+    surfaceDeep: '#101830',
+    surfaceMid: '#23345E',
+    stageTint: 'radial-gradient(ellipse at 36% 24%, rgba(164, 188, 252, 0.24), rgba(245, 218, 138, 0.14) 52%, transparent 78%)',
+    introGrad: 'linear-gradient(155deg, #0D1730 0%, #243866 48%, #54668E 78%, #C4A862 100%)',
+    renderMotif: () => `
+      <svg viewBox="0 0 430 844" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g fill="none">
+          <circle cx="215" cy="294" r="146" stroke="#768AD6" stroke-opacity="0.34" stroke-width="1.3"/>
+          <polygon points="215,176 318,354 112,354" fill="#768AD6" fill-opacity="0.14" stroke="#FFF0BE" stroke-opacity="0.4" stroke-width="1.4"/>
+        </g>
+      </svg>`
+  },
+  fil_13_aristoteles: {
+    id: 'aristoteles',
+    epigraph: 'Atenas · Siglo IV a. C. (Liceo · Origen: Estagira)',
+    kicker: 'CAPÍTULO XIII · EL EJE Y EL JUSTO MEDIO',
+    title: 'Aristóteles de Estagira',
+    tagline: 'Observación de la naturaleza, causas reales y hábitos de virtud',
+    accent: '#CE924A',
+    secondary: '#F5DA8A',
+    surfaceDeep: '#22170E',
+    surfaceMid: '#4C331A',
+    stageTint: 'radial-gradient(ellipse at 36% 24%, rgba(242, 190, 118, 0.24), rgba(245, 218, 138, 0.14) 52%, transparent 78%)',
+    introGrad: 'linear-gradient(155deg, #24180D 0%, #5B3C1E 48%, #88653A 78%, #D6AE68 100%)',
+    renderMotif: () => `
+      <svg viewBox="0 0 430 844" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g fill="none" stroke="#F5DA8A" stroke-opacity="0.34">
+          <circle cx="215" cy="294" r="144" stroke-width="1.3"/>
+          <line x1="86" y1="294" x2="344" y2="294" stroke-width="1.6"/>
+          <line x1="215" y1="166" x2="215" y2="422" stroke-width="1.4"/>
+        </g>
+      </svg>`
+  },
+  fil_14_epicuro: {
+    id: 'epicuro',
+    epigraph: 'Atenas · Siglos IV–III a. C. (El Jardín · Origen: Samos)',
+    kicker: 'CAPÍTULO XIV · EL JARDÍN Y LA CALMA',
+    title: 'Epicuro',
+    tagline: 'Deseos naturales, amistad y serenidad del ánimo',
+    accent: '#6AA878',
+    secondary: '#F5DA8A',
+    surfaceDeep: '#0E2017',
+    surfaceMid: '#214933',
+    stageTint: 'radial-gradient(ellipse at 36% 24%, rgba(146, 212, 162, 0.24), rgba(245, 218, 138, 0.14) 52%, transparent 78%)',
+    introGrad: 'linear-gradient(155deg, #0E2218 0%, #245238 48%, #4F7D56 78%, #C4B464 100%)',
+    renderMotif: () => `
+      <svg viewBox="0 0 430 844" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g fill="none">
+          <circle cx="215" cy="294" r="146" stroke="#6AA878" stroke-opacity="0.34" stroke-width="1.3"/>
+          <path d="M215 186 C268 238, 268 350, 215 402 C162 350, 162 238, 215 186 Z" fill="#6AA878" fill-opacity="0.16" stroke="#FFF0BE" stroke-opacity="0.38" stroke-width="1.4"/>
+        </g>
+      </svg>`
+  },
+  fil_15_zenon: {
+    id: 'zenon',
+    epigraph: 'Atenas · Siglos IV–III a. C. (Stoa Poikile · Origen: Citio)',
+    kicker: 'CAPÍTULO XV · EL PÓRTICO Y EL FRENO',
+    title: 'Zenón de Citio',
+    tagline: 'Razón, dominio del juicio y firmeza serena en la Stoa',
+    accent: '#B26858',
+    secondary: '#F5DA8A',
+    surfaceDeep: '#221214',
+    surfaceMid: '#4C2623',
+    stageTint: 'radial-gradient(ellipse at 36% 24%, rgba(226, 148, 124, 0.24), rgba(245, 218, 138, 0.14) 52%, transparent 78%)',
+    introGrad: 'linear-gradient(155deg, #241214 0%, #592A26 48%, #854E42 78%, #C99D62 100%)',
+    renderMotif: () => `
+      <svg viewBox="0 0 430 844" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g fill="none">
+          <rect x="105" y="184" width="220" height="220" stroke="#B26858" stroke-opacity="0.34" stroke-width="1.4"/>
+          <polygon points="215,164 345,294 215,424 85,294" fill="#B26858" fill-opacity="0.14" stroke="#FFF0BE" stroke-opacity="0.38" stroke-width="1.4"/>
+        </g>
+      </svg>`
   }
 };
 
@@ -1233,7 +1314,11 @@ export const CHARACTER_SPRITE_META = {
   anaxagoras: { src: 'assets/characters/anaxagoras.png', label: 'Anaxágoras de Clazomenai', thumbPos: '50% 9%' },
   democrito: { src: 'assets/characters/democrito.png', label: 'Demócrito de Abdera', thumbPos: '50% 6%' },
   protagoras: { src: 'assets/characters/protagoras.png', label: 'Protágoras de Abdera', thumbPos: '50% 6%' },
-  socrates: { src: 'assets/characters/socrates.png', label: 'Sócrates', thumbPos: '50% 6%' }
+  socrates: { src: 'assets/characters/socrates.png', label: 'Sócrates', thumbPos: '50% 6%' },
+  platon: { src: 'assets/characters/platon.png', label: 'Platón', thumbPos: '50% 6%' },
+  aristoteles: { src: 'assets/characters/aristoteles.png', label: 'Aristóteles de Estagira', thumbPos: '50% 6%' },
+  epicuro: { src: 'assets/characters/epicuro.png', label: 'Epicuro', thumbPos: '50% 6%' },
+  zenon: { src: 'assets/characters/zenon.png', label: 'Zenón de Citio', thumbPos: '50% 6%' }
 };
 
 const PRELOADED_CHARACTERS = new Map();

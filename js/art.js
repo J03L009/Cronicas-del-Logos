@@ -3782,6 +3782,46 @@ const PORTRAIT_ASSETS = {
     beardBase: '#7A7D82',
     lipTone: '#8E5947',
     svgBuilder: buildParmenidesSvg
+  },
+  platon: {
+    src: 'assets/portraits/platon.jpg',
+    label: 'Retrato vivo de Platón',
+    accent: '#768AD6',
+    skinLid: '#CA9A78',
+    lidStroke: '#2D221B',
+    beardBase: '#80848E',
+    lipTone: '#8E5947',
+    svgBuilder: buildParmenidesSvg
+  },
+  aristoteles: {
+    src: 'assets/portraits/aristoteles.jpg',
+    label: 'Retrato vivo de Aristóteles de Estagira',
+    accent: '#CE924A',
+    skinLid: '#C89874',
+    lidStroke: '#2D221B',
+    beardBase: '#5C4638',
+    lipTone: '#8E5947',
+    svgBuilder: buildParmenidesSvg
+  },
+  epicuro: {
+    src: 'assets/portraits/epicuro.jpg',
+    label: 'Retrato vivo de Epicuro',
+    accent: '#6AA878',
+    skinLid: '#CC9C7A',
+    lidStroke: '#2D221B',
+    beardBase: '#70665E',
+    lipTone: '#915C4A',
+    svgBuilder: buildParmenidesSvg
+  },
+  zenon: {
+    src: 'assets/portraits/zenon.jpg',
+    label: 'Retrato vivo de Zenón de Citio',
+    accent: '#B26858',
+    skinLid: '#C29270',
+    lidStroke: '#2D221B',
+    beardBase: '#625E5C',
+    lipTone: '#8A5645',
+    svgBuilder: buildParmenidesSvg
   }
 };
 

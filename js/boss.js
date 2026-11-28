@@ -255,6 +255,94 @@ export const BOSS_ARENA_CONFIGS = {
     particleKind: 'glints',
     geometry: 'compass',
     masterySealId: 'dominio_100_agora'
+  },
+  fil_12_platon: {
+    chapterId: 'fil_12_platon',
+    philosopher: 'Platón',
+    kicker: 'PRUEBA FINAL · CAPÍTULO XII',
+    trialTitle: 'EL JUICIO DE LA ACADEMIA',
+    subtitle: 'Jardines de la Academia · Platón',
+    sealTitle: 'Sello de la Idea',
+    relicName: 'Amuleto del Compás y la Idea',
+    amuletId: 'amuleto_platon_compas_idea',
+    amuletName: 'Amuleto del Compás y la Idea',
+    amuletIdea: 'Las Ideas estables orientan el pensamiento más allá de las sombras y armonizan el alma justa.',
+    obstacleName: 'Mármol Pentélico de la Academia',
+    breakVerb: 'Mármol cincelado',
+    breakStageType: 'academy_marble',
+    menuThemeId: 'menu_platon',
+    dustColor: '#C4D0EB',
+    shardColor: '#4E5F94',
+    accent: '#768AD6',
+    particleKind: 'glints',
+    geometry: 'idea',
+    masterySealId: 'dominio_100_academia'
+  },
+  fil_13_aristoteles: {
+    chapterId: 'fil_13_aristoteles',
+    philosopher: 'Aristóteles de Estagira',
+    kicker: 'PRUEBA FINAL · CAPÍTULO XIII',
+    trialTitle: 'EL JUICIO DEL LICEO',
+    subtitle: 'Columnatas del Liceo · Aristóteles de Estagira',
+    sealTitle: 'Sello del Justo Medio',
+    relicName: 'Amuleto del Eje y el Justo Medio',
+    amuletId: 'amuleto_aristoteles_eje_medio',
+    amuletName: 'Amuleto del Eje y el Justo Medio',
+    amuletIdea: 'La observación paciente, los hábitos constantes y el justo medio prudente sostienen la excelencia.',
+    obstacleName: 'Piedra Áurea del Liceo',
+    breakVerb: 'Piedra cincelada',
+    breakStageType: 'lyceum_axis',
+    menuThemeId: 'menu_aristoteles',
+    dustColor: '#E5CFA8',
+    shardColor: '#8B6234',
+    accent: '#CE924A',
+    particleKind: 'glints',
+    geometry: 'axis',
+    masterySealId: 'dominio_100_liceo'
+  },
+  fil_14_epicuro: {
+    chapterId: 'fil_14_epicuro',
+    philosopher: 'Epicuro',
+    kicker: 'PRUEBA FINAL · CAPÍTULO XIV',
+    trialTitle: 'EL JUICIO DEL JARDÍN',
+    subtitle: 'El Jardín de Atenas · Epicuro',
+    sealTitle: 'Sello de la Calma',
+    relicName: 'Amuleto del Jardín y la Calma',
+    amuletId: 'amuleto_epicuro_jardin_calma',
+    amuletName: 'Amuleto del Jardín y la Calma',
+    amuletIdea: 'La sencillez en los deseos, la amistad sincera y la ausencia de miedos vanos fundan la paz interior.',
+    obstacleName: 'Caliza Serena del Jardín',
+    breakVerb: 'Caliza cincelada',
+    breakStageType: 'garden_limestone',
+    menuThemeId: 'menu_epicuro',
+    dustColor: '#C0DEC6',
+    shardColor: '#487A54',
+    accent: '#6AA878',
+    particleKind: 'glints',
+    geometry: 'garden',
+    masterySealId: 'dominio_100_jardin'
+  },
+  fil_15_zenon: {
+    chapterId: 'fil_15_zenon',
+    philosopher: 'Zenón de Citio',
+    kicker: 'PRUEBA FINAL · CAPÍTULO XV',
+    trialTitle: 'EL JUICIO DE LA STOA',
+    subtitle: 'Stoa Poikile de Atenas · Zenón de Citio',
+    sealTitle: 'Sello del Pórtico',
+    relicName: 'Amuleto del Pórtico y el Freno',
+    amuletId: 'amuleto_zenon_portico_freno',
+    amuletName: 'Amuleto del Pórtico y el Freno',
+    amuletIdea: 'Distinguir lo que depende de nosotros y sostener el freno racional otorga firmeza serena.',
+    obstacleName: 'Granito Firme de la Stoa',
+    breakVerb: 'Granito cincelado',
+    breakStageType: 'stoa_granite',
+    menuThemeId: 'menu_zenon',
+    dustColor: '#DFC0B6',
+    shardColor: '#7A453B',
+    accent: '#B26858',
+    particleKind: 'glints',
+    geometry: 'stoa',
+    masterySealId: 'dominio_100_stoa'
   }
 };
 
@@ -450,6 +538,30 @@ function buildRealisticDefsSvg(uid) {
         <stop offset="80%" stop-color="#4F4531" stop-opacity="1"/>
         <stop offset="100%" stop-color="#2B251A" stop-opacity="1"/>
       </linearGradient>
+      <linearGradient id="${uid}_academy" x1="14%" y1="10%" x2="86%" y2="90%">
+        <stop offset="0%" stop-color="#9BA7C7" stop-opacity="1"/>
+        <stop offset="46%" stop-color="#61709C" stop-opacity="1"/>
+        <stop offset="80%" stop-color="#3A4463" stop-opacity="1"/>
+        <stop offset="100%" stop-color="#20263A" stop-opacity="1"/>
+      </linearGradient>
+      <linearGradient id="${uid}_lyceum" x1="14%" y1="10%" x2="86%" y2="90%">
+        <stop offset="0%" stop-color="#C4A478" stop-opacity="1"/>
+        <stop offset="46%" stop-color="#8F6E45" stop-opacity="1"/>
+        <stop offset="80%" stop-color="#594227" stop-opacity="1"/>
+        <stop offset="100%" stop-color="#302315" stop-opacity="1"/>
+      </linearGradient>
+      <linearGradient id="${uid}_garden" x1="14%" y1="10%" x2="86%" y2="90%">
+        <stop offset="0%" stop-color="#8CB596" stop-opacity="1"/>
+        <stop offset="46%" stop-color="#537D5E" stop-opacity="1"/>
+        <stop offset="80%" stop-color="#314F3A" stop-opacity="1"/>
+        <stop offset="100%" stop-color="#1A2C20" stop-opacity="1"/>
+      </linearGradient>
+      <linearGradient id="${uid}_stoa" x1="14%" y1="10%" x2="86%" y2="90%">
+        <stop offset="0%" stop-color="#B3897E" stop-opacity="1"/>
+        <stop offset="46%" stop-color="#7D5248" stop-opacity="1"/>
+        <stop offset="80%" stop-color="#4D302A" stop-opacity="1"/>
+        <stop offset="100%" stop-color="#291916" stop-opacity="1"/>
+      </linearGradient>
       <!-- Piedra fría / fracturada para tramos fallados o derrota (100% opaca) -->
       <linearGradient id="${uid}_cracked" x1="14%" y1="10%" x2="86%" y2="90%">
         <stop offset="0%" stop-color="#5E5B62" stop-opacity="1"/>
@@ -484,6 +596,10 @@ function getStoneGradKey(breakStageType) {
     case 'atom_marble': return 'atom';
     case 'portico_scale': return 'portico';
     case 'agora_compass': return 'agora';
+    case 'academy_marble': return 'academy';
+    case 'lyceum_axis': return 'lyceum';
+    case 'garden_limestone': return 'garden';
+    case 'stoa_granite': return 'stoa';
     case 'coastal_limestone':
     default: return 'limestone';
   }
@@ -623,6 +739,54 @@ function getAmuletArtworkSvg(breakStageType, uid) {
         <circle cx="102" cy="60" r="2.8" class="amulet-gem"/>
         <circle cx="60" cy="102" r="2.8" class="amulet-gem"/>
         <circle cx="18" cy="60" r="2.8" class="amulet-gem"/>
+      `;
+    case 'academy_marble':
+      // 12. Platón — Amuleto del Compás y la Idea (triángulo equilátero + círculo perfecto + compás)
+      return `
+        <circle cx="60" cy="60" r="44" class="amulet-rim"/>
+        <circle cx="60" cy="60" r="35" class="amulet-silver-band" ${silverStroke}/>
+        <polygon points="60,22 93,80 27,80" class="amulet-core-fill"/>
+        <circle cx="60" cy="61" r="17" class="amulet-accent-line"/>
+        <line x1="60" y1="22" x2="42" y2="86" class="amulet-core-stroke"/>
+        <line x1="60" y1="22" x2="78" y2="86" class="amulet-core-stroke"/>
+        <circle cx="60" cy="22" r="3.6" class="amulet-gem"/>
+        <circle cx="60" cy="61" r="4.2" class="amulet-gem"/>
+      `;
+    case 'lyceum_axis':
+      // 13. Aristóteles — Amuleto del Eje y el Justo Medio (ejes cardinales + disco central equilibrado)
+      return `
+        <circle cx="60" cy="60" r="44" class="amulet-rim"/>
+        <circle cx="60" cy="60" r="35" class="amulet-silver-band" ${silverStroke} stroke-dasharray="6 3"/>
+        <line x1="22" y1="60" x2="98" y2="60" class="amulet-core-stroke"/>
+        <line x1="60" y1="22" x2="60" y2="98" class="amulet-core-stroke"/>
+        <circle cx="60" cy="60" r="18" class="amulet-core-fill"/>
+        <circle cx="60" cy="60" r="26" class="amulet-accent-line"/>
+        <circle cx="26" cy="60" r="3.2" class="amulet-gem"/>
+        <circle cx="94" cy="60" r="3.2" class="amulet-gem"/>
+        <circle cx="60" cy="60" r="4.4" class="amulet-gem"/>
+      `;
+    case 'garden_limestone':
+      // 14. Epicuro — Amuleto del Jardín y la Calma (corona serena de hojas de olivo + gota de calma)
+      return `
+        <circle cx="60" cy="60" r="44" class="amulet-rim"/>
+        <circle cx="60" cy="60" r="35" class="amulet-silver-band" ${silverStroke}/>
+        <path d="M60 28 C78 44, 78 76, 60 92 C42 76, 42 44, 60 28 Z" class="amulet-core-fill"/>
+        <path d="M28 60 C44 42, 76 42, 92 60 C76 78, 44 78, 28 60 Z" class="amulet-accent-line"/>
+        <line x1="60" y1="30" x2="60" y2="90" class="amulet-core-stroke"/>
+        <circle cx="60" cy="60" r="4.6" class="amulet-gem"/>
+        <circle cx="60" cy="24" r="2.8" class="amulet-gem"/>
+        <circle cx="60" cy="96" r="2.8" class="amulet-gem"/>
+      `;
+    case 'stoa_granite':
+      // 15. Zenón — Amuleto del Pórtico y el Freno (escudo cuadrado + rombo racional + timón central)
+      return `
+        <circle cx="60" cy="60" r="44" class="amulet-rim"/>
+        <rect x="30" y="30" width="60" height="60" rx="4" class="amulet-silver-band" ${silverStroke}/>
+        <polygon points="60,20 100,60 60,100 20,60" class="amulet-core-fill"/>
+        <circle cx="60" cy="60" r="16" class="amulet-accent-line"/>
+        <line x1="60" y1="38" x2="60" y2="82" class="amulet-core-stroke"/>
+        <line x1="38" y1="60" x2="82" y2="60" class="amulet-core-stroke"/>
+        <circle cx="60" cy="60" r="4.4" class="amulet-gem"/>
       `;
     case 'four_root_locks':
     default:
@@ -810,7 +974,11 @@ function buildRoughStoneShellSvg(breakStageType, uid) {
     nous_meteor: 'M60 4 L94 16 L114 48 L110 84 L82 112 L42 114 L12 88 L6 52 L26 18 Z',
     atom_marble: 'M60 5 L103 24 L115 62 L98 102 L58 115 L18 98 L6 58 L24 20 Z',
     portico_scale: 'M18 10 L102 10 L114 44 L108 86 L92 112 L28 112 L12 86 L6 44 Z',
-    agora_compass: 'M60 4 L98 18 L115 58 L100 98 L60 116 L20 98 L5 58 L22 18 Z'
+    agora_compass: 'M60 4 L98 18 L115 58 L100 98 L60 116 L20 98 L5 58 L22 18 Z',
+    academy_marble: 'M60 4 L106 28 L112 82 L60 116 L8 82 L14 28 Z',
+    lyceum_axis: 'M24 8 L96 8 L115 48 L102 102 L60 116 L18 102 L5 48 Z',
+    garden_limestone: 'M60 6 L96 18 L114 54 L104 94 L60 114 L16 94 L6 54 L24 18 Z',
+    stoa_granite: 'M14 12 L106 12 L114 60 L104 108 L16 108 L6 60 Z'
   };
   const d = roughSilhouettes[breakStageType] || roughSilhouettes.coastal_limestone;
   const gradKey = getStoneGradKey(breakStageType);

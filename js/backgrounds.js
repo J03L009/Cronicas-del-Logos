@@ -106,6 +106,42 @@ export const CHAPTER_BACKGROUNDS = {
     questionFocus: '50% 34%',
     particleKind: 'sundust',
     atmosphereClass: 'vn-bg-atmo--pitagoras'
+  },
+  fil_12_platon: {
+    id: 'cap12_platon',
+    src: 'assets/backgrounds/cap12_platon.jpg',
+    alt: 'Jardines sombreados de olivos y pórtico de la Academia en Atenas',
+    focus: '50% 44%',
+    questionFocus: '50% 34%',
+    particleKind: 'sundust',
+    atmosphereClass: 'vn-bg-atmo--parmenides'
+  },
+  fil_13_aristoteles: {
+    id: 'cap13_aristoteles',
+    src: 'assets/backgrounds/cap13_aristoteles.jpg',
+    alt: 'Columnatas soleadas y senderos de paseo del Liceo en Atenas',
+    focus: '50% 44%',
+    questionFocus: '50% 34%',
+    particleKind: 'sundust',
+    atmosphereClass: 'vn-bg-atmo--pitagoras'
+  },
+  fil_14_epicuro: {
+    id: 'cap14_epicuro',
+    src: 'assets/backgrounds/cap14_epicuro.jpg',
+    alt: 'Patio sereno y emparrado del Jardín de Epicuro en Atenas',
+    focus: '50% 44%',
+    questionFocus: '50% 34%',
+    particleKind: 'sundust',
+    atmosphereClass: 'vn-bg-atmo--tales'
+  },
+  fil_15_zenon: {
+    id: 'cap15_zenon',
+    src: 'assets/backgrounds/cap15_zenon.jpg',
+    alt: 'Columnas monumentales y frisos de la Stoa Poikile en Atenas',
+    focus: '50% 44%',
+    questionFocus: '50% 34%',
+    particleKind: 'sundust',
+    atmosphereClass: 'vn-bg-atmo--empedocles'
   }
 };
 
@@ -125,7 +161,11 @@ const SCENE_FALLBACK_TO_CHAPTER = {
   atenas_patio: 'fil_08_anaxagoras',
   abdera_taller: 'fil_09_democrito',
   atenas_portico: 'fil_10_protagoras',
-  atenas_agora: 'fil_11_socrates'
+  atenas_agora: 'fil_11_socrates',
+  atenas_academia: 'fil_12_platon',
+  atenas_liceo: 'fil_13_aristoteles',
+  atenas_jardin: 'fil_14_epicuro',
+  atenas_stoa: 'fil_15_zenon'
 };
 
 // 12 partículas exactas (dentro del límite estricto de 10-14) con posiciones
@@ -343,7 +383,11 @@ export const CHAPTER_COVERS = {
   fil_08_anaxagoras: { id: 'cover_cap08_anaxagoras', src: 'assets/covers/cap08_anaxagoras.jpg', alt: 'Portada · Anaxágoras de Clazomenai' },
   fil_09_democrito: { id: 'cover_cap09_democrito', src: 'assets/covers/cap09_democrito.jpg', alt: 'Portada · Demócrito de Abdera' },
   fil_10_protagoras: { id: 'cover_cap10_protagoras', src: 'assets/covers/cap10_protagoras.jpg', alt: 'Portada · Protágoras de Abdera' },
-  fil_11_socrates: { id: 'cover_cap11_socrates', src: 'assets/covers/cap11_socrates.jpg', alt: 'Portada · Sócrates' }
+  fil_11_socrates: { id: 'cover_cap11_socrates', src: 'assets/covers/cap11_socrates.jpg', alt: 'Portada · Sócrates' },
+  fil_12_platon: { id: 'cover_cap12_platon', src: 'assets/covers/cap12_platon.jpg', alt: 'Portada · Platón' },
+  fil_13_aristoteles: { id: 'cover_cap13_aristoteles', src: 'assets/covers/cap13_aristoteles.jpg', alt: 'Portada · Aristóteles de Estagira' },
+  fil_14_epicuro: { id: 'cover_cap14_epicuro', src: 'assets/covers/cap14_epicuro.jpg', alt: 'Portada · Epicuro' },
+  fil_15_zenon: { id: 'cover_cap15_zenon', src: 'assets/covers/cap15_zenon.jpg', alt: 'Portada · Zenón de Citio' }
 };
 
 export function resolveChapterCover(chapterId) {

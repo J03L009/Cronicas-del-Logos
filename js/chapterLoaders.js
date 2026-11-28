@@ -233,6 +233,77 @@ export const CHAPTER_LOADER_THEMES = {
         <circle cx="90" cy="60" r="6" fill="#182420" stroke="#F5DA8A" stroke-width="1.6"/>
         <circle cx="90" cy="60" r="2.6" fill="#FFFFFF"/>
       </svg>`
+  },
+  fil_12_platon: {
+    id: 'platon',
+    kicker: 'CAPÍTULO XII',
+    title: 'Platón',
+    origin: 'Atenas · Siglo IV a. C. (Academia)',
+    phrase: 'El compás, las Ideas y la armonía del alma',
+    accent: '#768AD6',
+    grad: 'linear-gradient(155deg, #0D1730 0%, #243866 52%, #594B2A 100%)',
+    coverSrc: 'assets/covers/cap12_platon.jpg',
+    motifSvg: `
+      <svg class="loader-motif-svg loader-motif-svg--platon" viewBox="0 0 180 120" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <g class="lm-orbit-slow">
+          <circle cx="90" cy="60" r="42" stroke="#768AD6" stroke-width="1.3" stroke-dasharray="6 5" stroke-opacity="0.65"/>
+        </g>
+        <polygon points="90,22 124,82 56,82" fill="#768AD6" fill-opacity="0.2" stroke="#FFF0BE" stroke-width="1.6"/>
+        <circle cx="90" cy="62" r="14" stroke="#F5DA8A" stroke-width="1.4"/>
+        <circle cx="90" cy="62" r="3" fill="#FFFFFF"/>
+      </svg>`
+  },
+  fil_13_aristoteles: {
+    id: 'aristoteles',
+    kicker: 'CAPÍTULO XIII',
+    title: 'Aristóteles de Estagira',
+    origin: 'Atenas · Siglo IV a. C. (Liceo · Origen: Estagira)',
+    phrase: 'Observación, causas reales y el justo medio',
+    accent: '#CE924A',
+    grad: 'linear-gradient(155deg, #24180D 0%, #5B3C1E 52%, #7D6234 100%)',
+    coverSrc: 'assets/covers/cap13_aristoteles.jpg',
+    motifSvg: `
+      <svg class="loader-motif-svg loader-motif-svg--aristoteles" viewBox="0 0 180 120" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="90" cy="60" r="40" stroke="#CE924A" stroke-width="1.3" stroke-dasharray="5 4" stroke-opacity="0.68"/>
+        <line x1="48" y1="60" x2="132" y2="60" stroke="#FFF0BE" stroke-width="1.7"/>
+        <line x1="90" y1="22" x2="90" y2="98" stroke="#F5DA8A" stroke-width="1.4"/>
+        <circle cx="90" cy="60" r="16" fill="#CE924A" fill-opacity="0.22" stroke="#FFF0BE" stroke-width="1.6"/>
+        <circle cx="90" cy="60" r="3.4" fill="#FFFFFF"/>
+      </svg>`
+  },
+  fil_14_epicuro: {
+    id: 'epicuro',
+    kicker: 'CAPÍTULO XIV',
+    title: 'Epicuro',
+    origin: 'Atenas · Siglos IV–III a. C. (El Jardín · Origen: Samos)',
+    phrase: 'El Jardín, la sencillez y la serenidad del ánimo',
+    accent: '#6AA878',
+    grad: 'linear-gradient(155deg, #0E2218 0%, #245238 52%, #5C6432 100%)',
+    coverSrc: 'assets/covers/cap14_epicuro.jpg',
+    motifSvg: `
+      <svg class="loader-motif-svg loader-motif-svg--epicuro" viewBox="0 0 180 120" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="90" cy="60" r="42" stroke="#6AA878" stroke-width="1.3" stroke-opacity="0.6"/>
+        <path d="M90 26 C110 44, 110 76, 90 94 C70 76, 70 44, 90 26 Z" fill="#6AA878" fill-opacity="0.24" stroke="#FFF0BE" stroke-width="1.5"/>
+        <line x1="90" y1="30" x2="90" y2="90" stroke="#F5DA8A" stroke-width="1.4"/>
+        <circle cx="90" cy="60" r="3.2" fill="#FFFFFF"/>
+      </svg>`
+  },
+  fil_15_zenon: {
+    id: 'zenon',
+    kicker: 'CAPÍTULO XV',
+    title: 'Zenón de Citio',
+    origin: 'Atenas · Siglos IV–III a. C. (Stoa Poikile · Origen: Citio)',
+    phrase: 'El Pórtico Pintado, la razón y la firmeza serena',
+    accent: '#B26858',
+    grad: 'linear-gradient(155deg, #241214 0%, #592A26 52%, #755632 100%)',
+    coverSrc: 'assets/covers/cap15_zenon.jpg',
+    motifSvg: `
+      <svg class="loader-motif-svg loader-motif-svg--zenon" viewBox="0 0 180 120" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="56" y="26" width="68" height="68" stroke="#B26858" stroke-width="1.4" stroke-opacity="0.65"/>
+        <polygon points="90,18 132,60 90,102 48,60" fill="#B26858" fill-opacity="0.22" stroke="#FFF0BE" stroke-width="1.6"/>
+        <circle cx="90" cy="60" r="10" stroke="#F5DA8A" stroke-width="1.5"/>
+        <circle cx="90" cy="60" r="3" fill="#FFFFFF"/>
+      </svg>`
   }
 };
 

@@ -150,7 +150,11 @@ const CHAPTER_SOUND_TINTS = {
   fil_08_anaxagoras: { semitones: -1, cutoffMult: 1.08, waveOverride: 'triangle', envBed: 'breeze' },
   fil_09_democrito: { semitones: 2, cutoffMult: 1.1, waveOverride: 'sine', envBed: 'sea' },
   fil_10_protagoras: { semitones: 0, cutoffMult: 1.05, waveOverride: 'triangle', envBed: 'breeze' },
-  fil_11_socrates: { semitones: -2, cutoffMult: 1.04, waveOverride: 'triangle', envBed: 'breeze' }
+  fil_11_socrates: { semitones: -2, cutoffMult: 1.04, waveOverride: 'triangle', envBed: 'breeze' },
+  fil_12_platon: { semitones: -1, cutoffMult: 1.06, waveOverride: 'sine', envBed: 'temple' },
+  fil_13_aristoteles: { semitones: 1, cutoffMult: 1.08, waveOverride: 'triangle', envBed: 'breeze' },
+  fil_14_epicuro: { semitones: 3, cutoffMult: 1.12, waveOverride: 'sine', envBed: 'breeze' },
+  fil_15_zenon: { semitones: -3, cutoffMult: 1.0, waveOverride: 'triangle', envBed: 'temple' }
 };
 
 const INDIE_VOICE_SIGNATURES = {
@@ -165,6 +169,10 @@ const INDIE_VOICE_SIGNATURES = {
   democrito: { baseHz: 204, variance: 30, wave: 'sine', dur: 0.075, vol: 0.16, filterHz: 1220, minGapMs: 60 },
   protagoras: { baseHz: 188, variance: 26, wave: 'triangle', dur: 0.078, vol: 0.16, filterHz: 1120, minGapMs: 62 },
   socrates: { baseHz: 170, variance: 24, wave: 'triangle', dur: 0.084, vol: 0.165, filterHz: 1010, minGapMs: 64 },
+  platon: { baseHz: 166, variance: 22, wave: 'triangle', dur: 0.084, vol: 0.16, filterHz: 1020, minGapMs: 66 },
+  aristoteles: { baseHz: 186, variance: 24, wave: 'triangle', dur: 0.078, vol: 0.16, filterHz: 1140, minGapMs: 62 },
+  epicuro: { baseHz: 202, variance: 24, wave: 'sine', dur: 0.076, vol: 0.155, filterHz: 1190, minGapMs: 64 },
+  zenon: { baseHz: 156, variance: 18, wave: 'triangle', dur: 0.086, vol: 0.165, filterHz: 940, minGapMs: 68 },
   narrador: { baseHz: 252, variance: 18, wave: 'sine', dur: 0.062, vol: 0.115, filterHz: 940, minGapMs: 74 }
 };
 
@@ -188,6 +196,10 @@ function normalizeSpeakerRole(role) {
   if (clean.includes('democrito')) return 'democrito';
   if (clean.includes('protagoras')) return 'protagoras';
   if (clean.includes('socrates')) return 'socrates';
+  if (clean.includes('platon')) return 'platon';
+  if (clean.includes('aristoteles')) return 'aristoteles';
+  if (clean.includes('epicuro')) return 'epicuro';
+  if (clean.includes('zenon')) return 'zenon';
   return clean;
 }
 
@@ -201,7 +213,8 @@ function isPlayerSpeakerRole(role, playerName = '') {
     const knownPhilosophers = new Set([
       'narrador', 'tales', 'heraclito', 'parmenides',
       'anaximandro', 'anaximenes', 'pitagoras', 'empedocles', 'anaxagoras',
-      'democrito', 'protagoras', 'socrates'
+      'democrito', 'protagoras', 'socrates',
+      'platon', 'aristoteles', 'epicuro', 'zenon'
     ]);
     if (!knownPhilosophers.has(normalizeSpeakerRole(raw))) return true;
   }
@@ -305,6 +318,10 @@ const CHARACTER_VOICE_PROFILES = {
   democrito: { pitch: 0.93, rate: 0.97, preferGender: 'male', slot: 8 },
   protagoras: { pitch: 0.88, rate: 0.96, preferGender: 'male', slot: 9 },
   socrates: { pitch: 0.8, rate: 0.91, preferGender: 'male', slot: 10 },
+  platon: { pitch: 0.83, rate: 0.92, preferGender: 'male', slot: 11 },
+  aristoteles: { pitch: 0.89, rate: 0.95, preferGender: 'male', slot: 12 },
+  epicuro: { pitch: 0.92, rate: 0.94, preferGender: 'male', slot: 13 },
+  zenon: { pitch: 0.79, rate: 0.9, preferGender: 'male', slot: 14 },
   anciano: { pitch: 0.82, rate: 0.91, preferGender: 'male', slot: 0 },
   hombre: { pitch: 0.9, rate: 0.97, preferGender: 'male', slot: 1 },
   mujer: { pitch: 1.07, rate: 0.98, preferGender: 'female', slot: 2 },
@@ -1722,7 +1739,11 @@ class LogosAudio {
       nous_meteor: { base: [293.66, 440.0, 659.25], wave: 'triangle', cutoff: 2250, crackHz: 210, noiseHz: 1700 },
       atom_marble: { base: [329.63, 493.88, 659.25], wave: 'sine', cutoff: 2450, crackHz: 240, noiseHz: 1900 },
       portico_scale: { base: [277.18, 415.3, 622.25], wave: 'triangle', cutoff: 2150, crackHz: 195, noiseHz: 1550 },
-      agora_compass: { base: [293.66, 440.0, 587.33], wave: 'triangle', cutoff: 2300, crackHz: 205, noiseHz: 1650 }
+      agora_compass: { base: [293.66, 440.0, 587.33], wave: 'triangle', cutoff: 2300, crackHz: 205, noiseHz: 1650 },
+      academy_marble: { base: [261.63, 392.0, 523.25], wave: 'sine', cutoff: 2400, crackHz: 210, noiseHz: 1750 },
+      lyceum_axis: { base: [293.66, 440.0, 659.25], wave: 'triangle', cutoff: 2250, crackHz: 200, noiseHz: 1620 },
+      garden_limestone: { base: [329.63, 493.88, 659.25], wave: 'sine', cutoff: 2350, crackHz: 230, noiseHz: 1800 },
+      stoa_granite: { base: [246.94, 369.99, 554.37], wave: 'triangle', cutoff: 1980, crackHz: 180, noiseHz: 1450 }
     };
 
     const prof = materialProfiles[breakStageType] || materialProfiles.coastal_limestone;

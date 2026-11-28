@@ -423,7 +423,11 @@ const MAP_NODES = [
   { id: 'fil_08_anaxagoras', short: 'Anaxágoras', x: 180, y: 306, accent: '#5B7FC7', era: 'c. 500 a. C.' },
   { id: 'fil_09_democrito', short: 'Demócrito', x: 96, y: 368, accent: '#42A8B8', era: 'c. 460 a. C.' },
   { id: 'fil_10_protagoras', short: 'Protágoras', x: 264, y: 372, accent: '#D47C52', era: 'c. 490 a. C.' },
-  { id: 'fil_11_socrates', short: 'Sócrates', x: 180, y: 428, accent: '#C9A449', era: 'c. 470 a. C.' }
+  { id: 'fil_11_socrates', short: 'Sócrates', x: 180, y: 428, accent: '#C9A449', era: 'c. 470 a. C.' },
+  { id: 'fil_12_platon', short: 'Platón', x: 102, y: 486, accent: '#768AD6', era: 'c. 427 a. C.' },
+  { id: 'fil_13_aristoteles', short: 'Aristóteles', x: 258, y: 492, accent: '#CE924A', era: 'c. 384 a. C.' },
+  { id: 'fil_14_epicuro', short: 'Epicuro', x: 102, y: 554, accent: '#6AA878', era: 'c. 341 a. C.' },
+  { id: 'fil_15_zenon', short: 'Zenón', x: 258, y: 558, accent: '#B26858', era: 'c. 334 a. C.' }
 ];
 
 const MAP_LINKS = [
@@ -440,7 +444,13 @@ const MAP_LINKS = [
   ['fil_08_anaxagoras', 'fil_09_democrito'],
   ['fil_08_anaxagoras', 'fil_10_protagoras'],
   ['fil_09_democrito', 'fil_11_socrates'],
-  ['fil_10_protagoras', 'fil_11_socrates']
+  ['fil_10_protagoras', 'fil_11_socrates'],
+  ['fil_11_socrates', 'fil_12_platon'],
+  ['fil_12_platon', 'fil_13_aristoteles'],
+  ['fil_09_democrito', 'fil_14_epicuro'],
+  ['fil_12_platon', 'fil_14_epicuro'],
+  ['fil_13_aristoteles', 'fil_15_zenon'],
+  ['fil_11_socrates', 'fil_15_zenon']
 ];
 
 export function renderLogosMapSvg(storageObj, selectedChapterId = 'filosofia_cap01_tales') {
@@ -531,7 +541,7 @@ export function renderLogosMapSvg(storageObj, selectedChapterId = 'filosofia_cap
   }).join('');
 
   return `
-    <svg class="logos-map-svg" viewBox="0 0 360 486" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Constelación sagrada del Archivo del Logos">
+    <svg class="logos-map-svg" viewBox="0 0 360 618" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Constelación sagrada del Archivo del Logos">
       <defs>
         <radialGradient id="mapSanctuaryBg" cx="50%" cy="46%" r="64%">
           <stop offset="0%" stop-color="#1A2438"/>
@@ -559,31 +569,31 @@ export function renderLogosMapSvg(storageObj, selectedChapterId = 'filosofia_cap
       </defs>
 
       <!-- Fondo santuario obsidiana-bronce -->
-      <rect width="360" height="486" rx="14" fill="url(#mapSanctuaryBg)"/>
-      <rect width="360" height="486" rx="14" fill="url(#mapHalo)"/>
+      <rect width="360" height="618" rx="14" fill="url(#mapSanctuaryBg)"/>
+      <rect width="360" height="618" rx="14" fill="url(#mapHalo)"/>
 
       <!-- Geometría sagrada y astrolabio griego -->
       <g class="map-astrolabe" fill="none" stroke="#D4AF37" opacity="0.22">
-        <circle cx="180" cy="240" r="158" stroke-width="0.9" stroke-dasharray="3 6"/>
-        <circle cx="180" cy="240" r="122" stroke-width="0.8"/>
-        <circle cx="180" cy="240" r="84" stroke-width="0.7" stroke-dasharray="6 5"/>
-        <circle cx="180" cy="240" r="42" stroke-width="0.7" opacity="0.7"/>
+        <circle cx="180" cy="304" r="160" stroke-width="0.9" stroke-dasharray="3 6"/>
+        <circle cx="180" cy="304" r="122" stroke-width="0.8"/>
+        <circle cx="180" cy="304" r="84" stroke-width="0.7" stroke-dasharray="6 5"/>
+        <circle cx="180" cy="304" r="42" stroke-width="0.7" opacity="0.7"/>
         <!-- Rosa de los vientos de 8 puntas -->
-        <line x1="180" y1="22" x2="180" y2="458" stroke-width="0.65" opacity="0.6"/>
-        <line x1="22" y1="240" x2="338" y2="240" stroke-width="0.65" opacity="0.6"/>
-        <line x1="68" y1="128" x2="292" y2="352" stroke-width="0.55" opacity="0.45"/>
-        <line x1="292" y1="128" x2="68" y2="352" stroke-width="0.55" opacity="0.45"/>
+        <line x1="180" y1="22" x2="180" y2="594" stroke-width="0.65" opacity="0.6"/>
+        <line x1="22" y1="304" x2="338" y2="304" stroke-width="0.65" opacity="0.6"/>
+        <line x1="68" y1="192" x2="292" y2="416" stroke-width="0.55" opacity="0.45"/>
+        <line x1="292" y1="192" x2="68" y2="416" stroke-width="0.55" opacity="0.45"/>
         <!-- Rombo sagrado interior -->
-        <polygon points="180,118 302,240 180,362 58,240" stroke-width="0.65" opacity="0.45"/>
+        <polygon points="180,182 302,304 180,426 58,304" stroke-width="0.65" opacity="0.45"/>
       </g>
 
       <!-- Marco ceremonial de bronce y filigranas de esquina -->
-      <rect x="6" y="6" width="348" height="474" rx="11" fill="none" stroke="url(#mapBronzeFrame)" stroke-width="1"/>
+      <rect x="6" y="6" width="348" height="606" rx="11" fill="none" stroke="url(#mapBronzeFrame)" stroke-width="1"/>
       <g fill="none" stroke="#E8C962" stroke-width="1.2" opacity="0.52">
         <path d="M14 28 V14 H28"/>
         <path d="M332 14 H346 V28"/>
-        <path d="M14 458 V472 H28"/>
-        <path d="M332 472 H346 V458"/>
+        <path d="M14 590 V604 H28"/>
+        <path d="M332 604 H346 V590"/>
       </g>
 
       <!-- Estrellas tenues del firmamento -->

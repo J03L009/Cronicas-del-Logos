@@ -1757,7 +1757,11 @@ class LogosEngine {
       fil_08_anaxagoras: 'ATENAS',
       fil_09_democrito: 'ABDERA',
       fil_10_protagoras: 'ATENAS',
-      fil_11_socrates: 'ÁGORA'
+      fil_11_socrates: 'ÁGORA',
+      fil_12_platon: 'ACADEMIA',
+      fil_13_aristoteles: 'LICEO',
+      fil_14_epicuro: 'JARDÍN',
+      fil_15_zenon: 'STOA'
     };
     return map[chapterId] || 'LOGOS';
   }
@@ -3306,7 +3310,7 @@ class LogosEngine {
       this.dom.joniaCardTitle.textContent = 'Jonia, Magna Grecia y Atenas';
     }
     if (this.dom.joniaCardSub && this.allChapters.length >= 2) {
-      this.dom.joniaCardSub.textContent = 'De Tales de Mileto a Sócrates';
+      this.dom.joniaCardSub.textContent = 'De Tales de Mileto a Zenón de Citio';
     }
 
     // Botón principal protagonista: "Continuar" si existe avance guardado, o "Comenzar" si es nuevo
