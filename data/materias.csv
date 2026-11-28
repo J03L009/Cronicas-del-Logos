@@ -1,0 +1,10 @@
+id,orden,nombre,colorAcento,subtitulo,descripcion
+filosofia,1,Filosofía,#4E9BB8,Del asombro mítico a la mirada crítica,Acompaña en orden cronológico a quienes se atrevieron a preguntar cómo funciona el mundo cuando bastaba señalar al cielo para callar cualquier duda.
+historia_mexico,2,Historia de México,#C97D45,"Raíces, cruces culturales y transformaciones",Recorre las grandes etapas de México desde el mundo mesoamericano hasta la consolidación de la república moderna.
+historia_universal,3,Historia Universal,#B8934A,"Imperios, rutas, revoluciones y cambios de época",Explora los giros históricos que transformaron continentes enteros a través de testimonios cotidianos.
+biologia,4,Biología,#4DA67E,"Células, evolución y el tejido de lo vivo","Descubre cómo la observación paciente reveló la estructura celular, la herencia y el origen de las especies."
+quimica,5,Química,#63A9C4,"Materia, reacciones y la arquitectura invisible",Pasa de los viejos crisoles alquímicos a la tabla periódica y a la conservación de la masa.
+fisica,6,Física,#7F91D6,"Movimiento, luz, fuerzas y leyes del cosmos","Conversa con quienes midieron la caída de los cuerpos, descompusieron la luz y unieron cielo y tierra bajo las mismas leyes."
+matematicas,7,Matemáticas,#D4AF37,"Geometría, número, demostración y simetría",Acompaña el nacimiento de las demostraciones que permiten medir lo inalcanzable con pura claridad lógica.
+ciencias_sociales,8,Ciencias Sociales,#C98E4B,"Sociedad, economía, derecho y vida cívica","Comprende cómo se construyen las instituciones, los pactos colectivos y el análisis crítico de la vida en comunidad."
+literatura,9,Literatura,#A676B8,"Escritores, obras, corrientes literarias y poesía","Recorre las voces, poemas y corrientes literarias que dieron forma a la memoria humana: desde la épica oral y la lírica antigua hasta las grandes novelas modernas."

@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0A0D15">
+  <title>Crónicas del Logos — Novela Visual RPG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="desktop-backdrop" aria-hidden="true"></div>
+
+  <main id="app-shell" class="app-shell" role="application" aria-label="Crónicas del Logos">
+
+    <!-- ==================== PANTALLA DE BIENVENIDA (AVISO IA + NOMBRE) ==================== -->
+    <section id="screen-welcome" class="screen" aria-labelledby="welcome-heading">
+      <div class="title-bg" id="welcome-bg-art" aria-hidden="true"></div>
+      <div class="welcome-overlay">
+        <header class="title-top-bar">
+          <span class="badge-edition">CRÓNICAS DEL LOGOS</span>
+          <div class="welcome-steps-indicator" aria-label="Progreso de bienvenida">
+            <span class="welcome-dot welcome-dot--active" id="welcome-dot-1"></span>
+            <span class="welcome-dot" id="welcome-dot-2"></span>
+            <span class="welcome-step-pill" id="welcome-step-pill">Paso 1 de 2</span>
+          </div>
+        </header>
+
+        <!-- Paso 1: Aviso de creación con apoyo de IA -->
+        <div class="welcome-card" id="welcome-step-ai">
+          <div class="welcome-icon" aria-hidden="true">
+            <span class="icon-slot icon-slot--lg" data-icon="logos-crest"></span>
+          </div>
+          <p class="welcome-kicker">AVISO TRANSPARENTE</p>
+          <h1 id="welcome-heading" class="welcome-title">Creado con apoyo de Inteligencia Artificial</h1>
+          <p class="welcome-text">
+            <strong>Crónicas del Logos</strong> es una novela visual RPG elaborada con apoyo de Inteligencia Artificial en su desarrollo interactivo, narrativa y arte vectorial.
+          </p>
+          <p class="welcome-text welcome-text--muted">
+            Cada capítulo ha sido diseñado como una conversación cercana para leer sin prisa, escuchar a los pensadores en su propio tiempo y contrastar ideas con rigor histórico.
+          </p>
+          <button type="button" class="btn btn--gold-solid btn--lg btn--full" id="btn-accept-ai">
+            <span>Entendido, continuar</span>
+            <span class="icon-slot icon-slot--xs" data-icon="chevron-right"></span>
+          </button>
+        </div>
+
+        <!-- Paso 2: Nombre del jugador -->
+        <form class="welcome-card" id="welcome-step-name" hidden novalidate>
+          <div class="welcome-icon" aria-hidden="true">
+            <span class="icon-slot icon-slot--lg" data-icon="user"></span>
+          </div>
+          <p class="welcome-kicker">TU PRESENCIA EN LA HISTORIA</p>
+          <h2 class="welcome-title">¿Cómo quieres que te llamen?</h2>
+          <p class="welcome-text">
+            Los personajes usarán tu nombre de manera natural y moderada al conversar contigo. Podrás cambiarlo cuando quieras desde Ajustes.
+          </p>
+          <div class="input-group">
+            <label for="input-player-name" class="input-label">Tu nombre o apodo</label>
+            <input
+              type="text"
+              id="input-player-name"
+              class="text-input"
+              maxlength="24"
+              autocomplete="given-name"
+              placeholder="Ej. Valeria, Mateo, Alex..."
+              required
+            >
+            <p class="input-error" id="welcome-name-error" hidden>Escribe al menos 2 letras para continuar.</p>
+          </div>
+          <button type="submit" class="btn btn--gold-solid btn--lg btn--full" id="btn-save-welcome-name">
+            <span class="icon-slot" data-icon="compass"></span>
+            <span>Comenzar Crónica</span>
+          </button>
+        </form>
+
+        <footer class="title-footer">
+          <span>Tu nombre y avance se guardan solo en este dispositivo</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA INICIAL DE AUDÍFONOS (DESBLOQUEO DE AUDIO) ==================== -->
+    <div id="headphones-gate" class="headphones-gate" role="dialog" aria-modal="true" aria-labelledby="headphones-heading" hidden>
+      <div class="headphones-gate__backdrop" aria-hidden="true">
+        <img src="assets/backgrounds/cap1_tales.jpg" alt="" class="headphones-gate__bg-img" decoding="async" draggable="false">
+      </div>
+      <div class="headphones-gate__card archive-plaque">
+        <svg class="archive-corners" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M2 14 V2 H14 M86 2 H98 V14 M98 86 V98 H86 M14 98 H2 V86" fill="none" stroke="currentColor" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <div class="headphones-gate__icon" aria-hidden="true">
+          <span class="headphones-gate__ring"></span>
+          <span class="icon-slot icon-slot--xl" data-icon="headphones"></span>
+        </div>
+        <p class="headphones-gate__kicker">ARCHIVO DEL LOGOS</p>
+        <svg class="editorial-divider" viewBox="0 0 180 12" aria-hidden="true">
+          <line x1="0" y1="6" x2="78" y2="6" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"/>
+          <polygon points="90,1.5 94.5,6 90,10.5 85.5,6" fill="currentColor"/>
+          <line x1="102" y1="6" x2="180" y2="6" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"/>
+        </svg>
+        <h2 id="headphones-heading" class="headphones-gate__title">Se recomienda jugar con audífonos para disfrutar las voces y la atmósfera sonora.</h2>
+        <button type="button" class="btn btn--gold-solid btn--lg btn--full" id="btn-accept-headphones">
+          <span>Entrar al Archivo</span>
+          <span class="icon-slot icon-slot--xs" data-icon="chevron-right"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== PANTALLA DE TÍTULO ==================== -->
+    <section id="screen-title" class="screen screen--active" aria-labelledby="title-heading">
+      <div class="title-bg title-bg--cover" id="title-bg-art" aria-hidden="true"></div>
+      <div class="title-overlay">
+        <header class="title-top-bar">
+          <div class="title-top-left-pills">
+            <button type="button" class="badge-edition badge-edition--btn" id="btn-title-tutorial" aria-label="Abrir guía y tutorial interactivo">
+              <span class="icon-slot icon-slot--xs" data-icon="help"></span>
+              <span>Guía</span>
+            </button>
+            <button type="button" class="badge-edition badge-edition--btn badge-seals-btn" id="btn-title-seals" aria-label="Abrir Sala de Sellos y Logros">
+              <span class="icon-slot icon-slot--xs" data-icon="crown"></span>
+              <span>Sellos</span>
+              <strong id="stat-seals-count">0/10</strong>
+            </button>
+          </div>
+          <div class="audio-controls-group">
+            <button type="button" class="icon-btn icon-btn--compact" id="btn-title-settings" aria-label="Ajustes y nombre" title="Ajustes">
+              <span class="icon-slot" data-icon="settings"></span>
+            </button>
+            <button type="button" class="icon-btn icon-btn--compact" data-action="toggle-mute" aria-label="Silenciar o activar todo el audio" title="Silencio rápido">
+              <span class="icon-slot" data-icon="mute-off"></span>
+            </button>
+            <button type="button" class="icon-btn icon-btn--compact" data-action="toggle-music" aria-label="Alternar música ambiental" title="Música">
+              <span class="icon-slot" data-icon="music-on"></span>
+            </button>
+            <button type="button" class="icon-btn icon-btn--compact" data-action="toggle-voice" aria-label="Alternar narración por voz" title="Voz">
+              <span class="icon-slot" data-icon="voice-on"></span>
+            </button>
+          </div>
+        </header>
+
+        <div class="title-hero">
+          <div class="title-emblem" aria-hidden="true">
+            <span class="title-emblem__ring"></span>
+            <span class="icon-slot icon-slot--xl" data-icon="logos-crest"></span>
+          </div>
+          <h1 id="title-heading" class="title-main">
+            <span class="title-main__prefix">Crónicas del</span>
+            <span class="title-main__wordmark">Logos</span>
+          </h1>
+          <svg class="editorial-divider editorial-divider--hero" viewBox="0 0 220 14" aria-hidden="true">
+            <line x1="0" y1="7" x2="94" y2="7" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"/>
+            <polygon points="110,2 115,7 110,12 105,7" fill="currentColor"/>
+            <circle cx="99" cy="7" r="1.4" fill="currentColor" fill-opacity="0.7"/>
+            <circle cx="121" cy="7" r="1.4" fill="currentColor" fill-opacity="0.7"/>
+            <line x1="126" y1="7" x2="220" y2="7" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"/>
+          </svg>
+          <div class="player-name-bar" id="player-name-bar" hidden>
+            <span class="player-name-bar__info">
+              <span class="icon-slot icon-slot--xs" data-icon="user"></span>
+              <span class="player-name-bar__label">Viajero</span>
+              <strong id="title-player-name"></strong>
+              <span class="player-name-bar__title-badge" id="title-player-honorific" hidden></span>
+            </span>
+            <button type="button" class="player-name-bar__edit" id="btn-edit-name-inline" aria-label="Cambiar nombre del jugador" title="Editar nombre">
+              <span class="icon-slot icon-slot--xs" data-icon="edit"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Franja Destacada de Archivo Activo: Filosofía -->
+        <article class="jonia-feature-card archive-plaque" id="jonia-feature-card" role="button" tabindex="0" aria-label="Abrir Filosofía: Jonia y Magna Grecia">
+          <div class="jonia-feature-card__art" id="jonia-banner-art" aria-hidden="true"></div>
+          <div class="jonia-feature-card__content">
+            <div class="jonia-feature-card__top">
+              <span class="jonia-pill">
+                <span class="icon-slot icon-slot--xs" data-icon="spark"></span>
+                <span>FILOSOFÍA</span>
+              </span>
+              <span class="jonia-era-pill" id="jonia-era-pill">7 capítulos</span>
+            </div>
+            <div class="jonia-feature-card__headline">
+              <h2 class="jonia-feature-card__title" id="jonia-card-title">Jonia y Magna Grecia</h2>
+              <p class="jonia-feature-card__sub" id="jonia-card-sub">Tales a Empédocles</p>
+            </div>
+            <div class="jonia-feature-card__footer">
+              <div class="jonia-mini-stats" aria-label="Resumen de progreso">
+                <span class="jonia-mini-stat">Finales <strong id="stat-total-endings">0 / 21</strong></span>
+                <span class="jonia-mini-stat">Sintonía <strong id="stat-best-sintonia">--%</strong></span>
+                <span class="jonia-mini-stat">Duelo <strong id="stat-best-exam">--</strong></span>
+              </div>
+              <span class="jonia-open-cue">
+                <span>Abrir</span>
+                <span class="icon-slot icon-slot--xs" data-icon="chevron-right"></span>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <nav class="title-actions" aria-label="Acciones principales">
+          <button type="button" class="menu-action-primary" id="btn-enter-selector">
+            <span class="menu-action-primary__icon">
+              <span class="icon-slot" data-icon="compass"></span>
+            </span>
+            <span class="menu-action-primary__body">
+              <span class="menu-action-primary__title" id="btn-enter-selector-title">Comenzar</span>
+              <span class="menu-action-primary__sub" id="btn-enter-selector-sub">Explorar Archivo y disciplinas</span>
+            </span>
+            <span class="menu-action-primary__arrow">
+              <span class="icon-slot icon-slot--xs" data-icon="chevron-right"></span>
+            </span>
+          </button>
+
+          <div class="menu-action-grid">
+            <button type="button" class="menu-tile-btn" id="btn-title-map">
+              <span class="menu-tile-btn__icon">
+                <span class="icon-slot" data-icon="map"></span>
+              </span>
+              <span class="menu-tile-btn__title">Mapa del Logos</span>
+            </button>
+            <button type="button" class="menu-tile-btn" id="btn-title-gallery">
+              <span class="menu-tile-btn__icon">
+                <span class="icon-slot" data-icon="gallery"></span>
+              </span>
+              <span class="menu-tile-btn__title">Galería</span>
+            </button>
+            <button type="button" class="menu-tile-btn" id="btn-title-codice">
+              <span class="menu-tile-btn__icon">
+                <span class="icon-slot" data-icon="codice"></span>
+              </span>
+              <span class="menu-tile-btn__title">Códice</span>
+            </button>
+            <button type="button" class="menu-tile-btn" id="btn-title-settings-tile">
+              <span class="menu-tile-btn__icon">
+                <span class="icon-slot" data-icon="settings"></span>
+              </span>
+              <span class="menu-tile-btn__title">Ajustes</span>
+            </button>
+          </div>
+        </nav>
+
+        <footer class="title-footer">
+          <span>Archivo local · Guardado automático</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ==================== SELECTOR DE MATERIA / CAPÍTULO ==================== -->
+    <section id="screen-selector" class="screen" aria-labelledby="selector-heading">
+      <div class="selector-backdrop" id="selector-backdrop" aria-hidden="true">
+        <div class="selector-backdrop__media" id="selector-backdrop-media"></div>
+        <div class="selector-backdrop__aura" id="selector-backdrop-aura"></div>
+        <div class="selector-backdrop__scrim"></div>
+        <span class="selector-tap-ripple" id="selector-tap-ripple"></span>
+      </div>
+
+      <header class="app-header app-header--editorial">
+        <button type="button" class="icon-btn" id="btn-selector-back" aria-label="Volver">
+          <span class="icon-slot" data-icon="arrow-left"></span>
+        </button>
+        <div class="app-header__title-wrap">
+          <h2 id="selector-heading" class="app-header__title">Archivo de Disciplinas</h2>
+          <p class="app-header__subtitle" id="selector-subtitle">Desliza para elegir materia</p>
+        </div>
+        <div class="audio-controls-group">
+          <button type="button" class="icon-btn" id="btn-selector-map" aria-label="Abrir Mapa del Logos" title="Mapa del Logos">
+            <span class="icon-slot" data-icon="map"></span>
+          </button>
+          <button type="button" class="icon-btn" id="btn-selector-settings" aria-label="Ajustes y nombre" title="Ajustes">
+            <span class="icon-slot" data-icon="settings"></span>
+          </button>
+          <button type="button" class="icon-btn" data-action="toggle-music" aria-label="Alternar música ambiental">
+            <span class="icon-slot" data-icon="music-off"></span>
+          </button>
+          <button type="button" class="icon-btn" data-action="toggle-voice" aria-label="Alternar narración por voz">
+            <span class="icon-slot" data-icon="voice-on"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Paso 1: Carrusel Horizontal Interactivo de Materias -->
+      <div class="selector-body selector-body--carousel" id="selector-subjects-view">
+        <div class="selector-list-header">
+          <span class="selector-list-header__label">Disciplinas</span>
+          <div class="selector-header-right">
+            <span class="carousel-counter" id="subjects-counter">1 / 9</span>
+            <span class="testmode-pill" id="subjects-testmode-pill" hidden>Modo de prueba</span>
+          </div>
+        </div>
+        <div class="carousel-shell carousel-shell--subjects">
+          <div class="carousel-track carousel-track--subjects" id="subjects-grid" role="list" aria-label="Materias disponibles" tabindex="0"></div>
+          <div class="carousel-controls" aria-label="Controles del carrusel de materias">
+            <button type="button" class="carousel-nav-btn" id="btn-subjects-prev" aria-label="Disciplina anterior">
+              <span class="icon-slot icon-slot--xs" data-icon="chevron-left"></span>
+            </button>
+            <div class="carousel-dots" id="subjects-dots" role="tablist" aria-label="Posición de disciplina"></div>
+            <button type="button" class="carousel-nav-btn" id="btn-subjects-next" aria-label="Siguiente disciplina">
+              <span class="icon-slot icon-slot--xs" data-icon="chevron-right"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paso 2: Carrusel Horizontal Interactivo de Capítulos -->
+      <div class="selector-body selector-body--carousel selector-body--chapters" id="selector-chapters-view" hidden>
+        <div id="chapters-subject-banner" hidden></div>
+        <div class="selector-list-header">
+          <span class="selector-list-header__label" id="chapters-era-label">Orden cronológico</span>
+          <div class="selector-header-right">
+            <span class="carousel-counter" id="chapters-counter">1 / 7</span>
+            <span class="testmode-pill" id="chapters-testmode-pill" hidden>Modo de prueba</span>
+          </div>
+        </div>
+        <div class="carousel-shell carousel-shell--chapters">
+          <div class="carousel-track carousel-track--chapters" id="chapter-list" role="list" aria-label="Capítulos de la materia" tabindex="0"></div>
+          <div class="carousel-controls" aria-label="Controles del carrusel de capítulos">
+            <button type="button" class="carousel-nav-btn" id="btn-chapters-prev" aria-label="Capítulo anterior">
+              <span class="icon-slot icon-slot--xs" data-icon="chevron-left"></span>
+            </button>
+            <div class="carousel-dots" id="chapters-dots" role="tablist" aria-label="Posición de capítulo"></div>
+            <button type="button" class="carousel-nav-btn" id="btn-chapters-next" aria-label="Siguiente capítulo">
+              <span class="icon-slot icon-slot--xs" data-icon="chevron-right"></span>
+            </button>
+          </div>
+          <p class="selector-bg-cue" id="selector-bg-cue" aria-hidden="true">
+            <span class="selector-bg-cue__dot"></span>
+            <span>Toca el fondo para comenzar</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA DE NOVELA VISUAL ==================== -->
+    <section id="screen-vn" class="screen screen--vn" aria-label="Escena narrativa">
+      <header class="vn-hud">
+        <button type="button" class="icon-btn icon-btn--compact" id="btn-vn-menu" aria-label="Volver al selector de capítulos" title="Selector">
+          <span class="icon-slot" data-icon="arrow-left"></span>
+        </button>
+
+        <div class="sintonia-widget" aria-label="Nivel de Sintonía">
+          <div class="sintonia-widget__top">
+            <span class="sintonia-widget__label">
+              <span class="icon-slot icon-slot--xs" data-icon="spark"></span>
+              Sintonía
+            </span>
+            <span class="sintonia-widget__value" id="hud-sintonia-val">60%</span>
+          </div>
+          <div class="sintonia-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" id="hud-sintonia-bar-wrap">
+            <div class="sintonia-bar__fill" id="hud-sintonia-fill" style="width: 60%"></div>
+            <span class="sintonia-bar__mark sintonia-bar__mark--50" title="Umbral 50%"></span>
+            <span class="sintonia-bar__mark sintonia-bar__mark--90" title="Umbral 90%"></span>
+          </div>
+        </div>
+
+        <div class="vn-hud__tools">
+          <button type="button" class="icon-btn icon-btn--compact" id="btn-vn-restart" aria-label="Reiniciar nivel" title="Reiniciar nivel">
+            <span class="icon-slot" data-icon="refresh"></span>
+          </button>
+          <button type="button" class="icon-btn icon-btn--compact" id="btn-vn-codice" aria-label="Abrir Códice" title="Códice">
+            <span class="icon-slot" data-icon="codice"></span>
+            <span class="badge-dot" id="codice-badge-dot" hidden></span>
+          </button>
+          <button type="button" class="icon-btn icon-btn--compact" data-action="toggle-voice" aria-label="Alternar voz" title="Voz">
+            <span class="icon-slot" data-icon="voice-on"></span>
+          </button>
+          <button type="button" class="icon-btn icon-btn--compact" data-action="toggle-music" aria-label="Alternar música" title="Música">
+            <span class="icon-slot" data-icon="music-off"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Escenario Visual + Retrato + Diagrama opcional -->
+      <div class="vn-stage" id="vn-stage">
+        <div class="vn-stage__bg" id="stage-bg" aria-hidden="true"></div>
+        <div class="vn-stage__atmosphere" id="stage-atmosphere" aria-hidden="true"></div>
+        <div class="vn-stage__character" id="stage-character" aria-hidden="true"></div>
+        <div class="vn-stage__diagram" id="stage-diagram" aria-label="Diagrama ilustrativo" hidden></div>
+        <div class="vn-stage__vignette" aria-hidden="true"></div>
+
+        <div class="vn-stage__meta">
+          <span class="scene-tag" id="vn-scene-tag">Puerto de Mileto</span>
+          <div class="vn-stage__badges">
+            <span class="mode-tag" id="vn-mode-tag">Lectura profunda</span>
+            <span class="extra-tag" id="vn-extra-tag" hidden>Escena Extra · Final Real</span>
+          </div>
+        </div>
+
+        <div class="sintonia-toast" id="sintonia-toast" aria-live="polite" hidden></div>
+      </div>
+
+      <!-- Panel Inferior Ergonómico (Pulgar) -->
+      <div class="vn-console" id="vn-console">
+        <div class="speaker-bar">
+          <div class="speaker-pill" id="vn-speaker-pill">
+            <span class="speaker-pill__name" id="vn-speaker-name">Narrador</span>
+            <span class="speaker-pill__expr" id="vn-speaker-expr" hidden></span>
+          </div>
+          <div class="vn-progress-chip" id="vn-node-counter">Prólogo</div>
+        </div>
+
+        <div class="dialogue-card" id="dialogue-card" role="region" aria-live="polite" aria-label="Cuadro de diálogo">
+          <div class="dialogue-scroll" id="dialogue-scroll">
+            <div class="dialogue-eval-note" id="dialogue-eval-note" hidden>
+              <div class="dialogue-eval-note__head">
+                <span class="dialogue-eval-note__badge" id="dialogue-eval-badge">Precisa</span>
+                <span class="dialogue-eval-note__delta" id="dialogue-eval-delta">+10% Sintonía</span>
+              </div>
+              <p class="dialogue-eval-note__text" id="dialogue-eval-text"></p>
+            </div>
+            <p class="dialogue-aside" id="dialogue-aside" hidden></p>
+            <div class="dialogue-quote-banner parchment-quote parchment-quote--scene" id="dialogue-quote-banner" hidden>
+              <div class="parchment-quote__frame" aria-hidden="true"></div>
+              <div class="parchment-quote__inner">
+                <span class="dialogue-quote-banner__tag">
+                  <span class="icon-slot icon-slot--xs" data-icon="quote"></span>
+                  Frase célebre
+                </span>
+                <p class="dialogue-quote-banner__text parchment-quote__text" id="dialogue-quote-text"></p>
+                <div class="parchment-quote__footer">
+                  <span class="parchment-quote__author" id="dialogue-quote-author"></span>
+                  <span class="parchment-quote__seal" id="dialogue-quote-seal" aria-hidden="true">LOGOS</span>
+                </div>
+              </div>
+            </div>
+            <p class="dialogue-text" id="dialogue-text"></p>
+          </div>
+          <div class="dialogue-footer" id="dialogue-footer">
+            <div class="dialogue-footer-left">
+              <button type="button" class="dialogue-prev-btn" id="btn-vn-prev" aria-label="Retroceder a la línea anterior" disabled>
+                <span class="icon-slot icon-slot--xs" data-icon="rewind"></span>
+                <span>Anterior</span>
+              </button>
+              <div class="dialogue-voice-controls" role="group" aria-label="Controles de voz de la línea actual">
+                <button type="button" class="dialogue-ctrl-btn" id="btn-vn-voice-play" aria-label="Reproducir o pausar voz" title="Reproducir / Pausar voz">
+                  <span class="icon-slot icon-slot--xs" data-icon="play"></span>
+                </button>
+                <button type="button" class="dialogue-ctrl-btn" id="btn-vn-voice-repeat" aria-label="Repetir línea en voz alta" title="Repetir línea">
+                  <span class="icon-slot icon-slot--xs" data-icon="repeat"></span>
+                </button>
+                <button type="button" class="dialogue-auto-btn" id="btn-vn-auto-toggle" aria-pressed="false" aria-label="Alternar auto-avance al terminar de hablar" title="Auto-avance">
+                  <span>Auto</span>
+                </button>
+              </div>
+            </div>
+            <div class="dialogue-next-indicator">
+              <span class="dialogue-hint" id="dialogue-hint">Toca para continuar</span>
+              <span class="dialogue-caret" id="dialogue-caret" aria-hidden="true">
+                <span class="icon-slot icon-slot--xs" data-icon="chevron-down"></span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="choices-panel" id="choices-panel" role="group" aria-label="Opciones de diálogo" hidden></div>
+      </div>
+
+      <!-- Pantalla de Carga / Entrada Temática por Capítulo (Espera clic o toque del jugador) -->
+      <div class="vn-chapter-intro vn-chapter-intro--thematic" id="vn-chapter-intro" role="dialog" aria-label="Presentación del capítulo" hidden>
+        <div class="vn-chapter-intro__bg" id="chapter-intro-bg" aria-hidden="true"></div>
+        <div class="vn-chapter-intro__vignette" aria-hidden="true"></div>
+        <div class="vn-chapter-intro__body">
+          <div class="vn-chapter-intro__motif" id="chapter-intro-motif" aria-hidden="true"></div>
+          <div class="vn-chapter-intro__center">
+            <span class="vn-chapter-intro__kicker" id="chapter-intro-kicker">CAPÍTULO I</span>
+            <div class="vn-chapter-intro__ornament" aria-hidden="true">
+              <span class="vn-chapter-intro__line"></span>
+              <span class="vn-chapter-intro__diamond"></span>
+              <span class="vn-chapter-intro__line"></span>
+            </div>
+            <h2 class="vn-chapter-intro__title" id="chapter-intro-title">Tales de Mileto</h2>
+            <span class="vn-chapter-intro__epigraph" id="chapter-intro-epigraph">Mileto · Jonia</span>
+            <p class="vn-chapter-intro__phrase" id="chapter-intro-phrase">El origen líquido y la medida</p>
+            <div class="vn-chapter-intro__status" id="chapter-intro-status">
+              <span class="vn-chapter-intro__status-text" id="chapter-intro-status-text">Preparando archivo…</span>
+              <div class="vn-chapter-intro__bar" aria-hidden="true"><span id="chapter-intro-bar-fill"></span></div>
+            </div>
+          </div>
+          <button type="button" class="vn-chapter-intro__cta" id="btn-skip-chapter-intro" hidden>
+            <span>Toca o haz clic para iniciar</span>
+            <span class="icon-slot icon-slot--xs" data-icon="chevron-right"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA DE FINAL DEL CAPÍTULO ==================== -->
+    <section id="screen-ending" class="screen" aria-labelledby="ending-title">
+      <header class="app-header">
+        <button type="button" class="icon-btn" id="btn-ending-selector" aria-label="Volver al selector">
+          <span class="icon-slot" data-icon="arrow-left"></span>
+        </button>
+        <div class="app-header__title-wrap">
+          <h2 class="app-header__title">Desenlace del Capítulo</h2>
+          <p class="app-header__subtitle" id="ending-chapter-name">Tales de Mileto</p>
+        </div>
+        <button type="button" class="icon-btn" id="btn-ending-codice" aria-label="Abrir Códice">
+          <span class="icon-slot" data-icon="codice"></span>
+        </button>
+      </header>
+
+      <div class="ending-body scroll-area">
+        <div class="ending-seal-card" id="ending-seal-card">
+          <div class="ending-seal-icon" id="ending-seal-icon" aria-hidden="true"></div>
+          <span class="ending-tier-badge" id="ending-tier-badge">FINAL NEUTRAL</span>
+          <h3 id="ending-title" class="ending-title">Un Paso en el Muelle</h3>
+          <p class="ending-summary" id="ending-summary"></p>
+          <div class="ending-parchment-wrap" id="ending-parchment-wrap" hidden></div>
+
+          <div class="ending-metrics">
+            <div class="metric-box">
+              <span class="metric-box__label">Sintonía Final</span>
+              <span class="metric-box__value" id="ending-sintonia-val">75%</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-box__label">Códice</span>
+              <span class="metric-box__value" id="ending-codice-val">0 / 9</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-box__label">Finales</span>
+              <span class="metric-box__value" id="ending-unlocked-val">1 / 3</span>
+            </div>
+          </div>
+
+          <div class="ending-rule-note" id="ending-rule-note"></div>
+          <p class="ending-bridge-note" id="ending-bridge-note" hidden></p>
+          <div class="ending-cg-reward" id="ending-cg-reward" hidden>
+            <div class="ending-cg-reward__art" id="ending-cg-art"></div>
+            <div class="ending-cg-reward__meta">
+              <span class="ending-cg-reward__tag">Escena Recompensa desbloqueada</span>
+              <strong id="ending-cg-title"></strong>
+              <button type="button" class="btn btn--secondary btn--sm" id="btn-ending-open-gallery">
+                <span class="icon-slot icon-slot--xs" data-icon="gallery"></span>
+                <span>Ver en Galería</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ending-actions">
+          <button type="button" class="btn btn--gold-solid btn--lg" id="btn-start-boss">
+            <span class="icon-slot" data-icon="shield"></span>
+            <span>Enfrentar al Jefe Final</span>
+          </button>
+          <button type="button" class="btn btn--secondary" id="btn-play-extras" hidden>
+            <span class="icon-slot" data-icon="crown"></span>
+            <span>Leer Escena Extra (Final Real)</span>
+          </button>
+          <button type="button" class="btn btn--ghost" id="btn-replay-chapter">
+            <span class="icon-slot" data-icon="refresh"></span>
+            <span>Reiniciar nivel</span>
+          </button>
+          <button type="button" class="btn btn--ghost" id="btn-return-selector">
+            <span class="icon-slot" data-icon="list"></span>
+            <span>Volver al Archivo</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA DE JEFE FINAL (DUELO DIALÉCTICO) ==================== -->
+    <section id="screen-boss" class="screen screen-boss" aria-labelledby="boss-heading">
+      <!-- Atmósfera pictórica + marco ornamental en bronce encendido + partículas ligeras -->
+      <div class="boss-arena-backdrop" id="boss-arena-backdrop" aria-hidden="true">
+        <img class="boss-arena-backdrop__img" id="boss-arena-bg-img" src="" alt="" decoding="async" draggable="false" />
+        <div class="boss-arena-backdrop__vignette"></div>
+        <div class="boss-arena-frame"></div>
+        <div id="boss-particles-host"></div>
+      </div>
+
+      <header class="app-header app-header--boss">
+        <button type="button" class="icon-btn" id="btn-boss-exit" aria-label="Salir del duelo">
+          <span class="icon-slot" data-icon="arrow-left"></span>
+        </button>
+        <div class="app-header__title-wrap">
+          <h2 id="boss-heading" class="app-header__title">Prueba Final · Duelo del Logos</h2>
+          <p class="app-header__subtitle" id="boss-subtitle">Prueba dialéctica del capítulo</p>
+        </div>
+        <button type="button" class="icon-btn" data-action="toggle-voice" aria-label="Alternar narración">
+          <span class="icon-slot" data-icon="voice-on"></span>
+        </button>
+      </header>
+
+      <div class="boss-body scroll-area" id="boss-body">
+        <!-- Escenario del Gran Sello Central (ocupa 60-70% detrás del filósofo en 3/4) -->
+        <div class="boss-arena-card boss-grand-stage" id="boss-arena-card">
+          <div class="boss-grand-stage__telemetry">
+            <div class="boss-bars">
+              <div class="boss-bar-row">
+                <span class="boss-name" id="boss-name">Tales de Mileto</span>
+                <span class="boss-counter" id="boss-q-counter">1 / 6</span>
+              </div>
+              <div class="boss-mini-bars">
+                <div class="hp-bar" aria-label="Resistencia del Jefe">
+                  <div class="hp-bar__fill hp-bar__fill--boss" id="boss-hp-fill" style="width: 100%"></div>
+                </div>
+                <div class="hp-bar" aria-label="Sintonía de Prueba">
+                  <div class="hp-bar__fill hp-bar__fill--player" id="player-hp-fill" style="width: 100%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="boss-seal-status-chip" aria-label="Progreso del Gran Sello">
+              <span class="boss-seal-status-chip__label" id="boss-seal-title-label">Sello de la Medida</span>
+              <strong class="boss-relic-hud__count" id="boss-relic-count">0 / 6</strong>
+              <span class="player-hp-text" id="player-hp-text">100%</span>
+            </div>
+          </div>
+
+          <div class="boss-grand-stage__theatre" id="boss-relic-hud">
+            <div class="boss-grand-seal-wrap" id="boss-relic-svg-wrap" aria-label="Gran Sello Central en cincelado"></div>
+            <div class="boss-avatar boss-avatar--foreground" id="boss-avatar" aria-hidden="true"></div>
+          </div>
+
+          <div class="boss-forge-pill" id="boss-forge-pill" role="status" aria-live="polite" hidden></div>
+        </div>
+
+        <div class="boss-question-wrap" id="boss-question-wrap">
+          <div class="boss-exam-meta">
+            <span class="exam-tag" id="boss-exam-tag">Dialéctica</span>
+            <span class="exam-topic" id="boss-exam-topic">Arjé y Physis</span>
+          </div>
+          <p class="boss-question-text" id="boss-question-text"></p>
+          <div class="boss-options" id="boss-options"></div>
+          <div class="boss-feedback" id="boss-feedback" hidden>
+            <div class="boss-feedback__header" id="boss-feedback-header"></div>
+            <p class="boss-feedback__body" id="boss-feedback-body"></p>
+            <button type="button" class="btn btn--primary btn--full" id="btn-boss-next">
+              <span>Siguiente Desafío</span>
+              <span class="icon-slot icon-slot--xs" data-icon="chevron-right"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Contraste del Logos: invoca un concepto del Códice para refutar la objeción -->
+        <div class="boss-contraste-card" id="boss-contraste-card" hidden>
+          <div class="boss-exam-meta">
+            <span class="exam-tag">Contraste del Logos</span>
+            <span class="exam-topic">Invoca el Códice</span>
+          </div>
+          <p class="boss-contraste-paradox" id="boss-contraste-paradox"></p>
+          <p class="boss-contraste-prompt">Selecciona el concepto del Códice que sostiene tu respuesta:</p>
+          <div class="boss-contraste-concepts" id="boss-contraste-concepts"></div>
+          <div class="boss-feedback" id="boss-contraste-feedback" hidden>
+            <div class="boss-feedback__header" id="boss-contraste-fb-head"></div>
+            <p class="boss-feedback__body" id="boss-contraste-fb-body"></p>
+            <button type="button" class="btn btn--gold-solid btn--full" id="btn-contraste-finish">
+              <span>Forjar Reliquia Final</span>
+              <span class="icon-slot icon-slot--xs" data-icon="chevron-right"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="boss-result-card" id="boss-result-card" hidden>
+          <div class="boss-result-showcase" id="boss-result-showcase">
+            <div class="boss-result-burst" id="boss-result-burst" aria-hidden="true"></div>
+            <div class="boss-result-relic" id="boss-result-relic" aria-hidden="true"></div>
+          </div>
+          <span class="ending-tier-badge" id="boss-result-badge">DUELO SUPERADO</span>
+          <p class="boss-result-relic-name" id="boss-result-relic-name">Amuleto de la Brújula Solar y la Gota</p>
+          <p class="boss-result-amulet-idea" id="boss-result-amulet-idea"></p>
+          <h3 class="ending-title" id="boss-result-title">Logos Verificado</h3>
+          <p class="ending-summary" id="boss-result-summary"></p>
+          <div class="boss-result-reward" id="boss-result-reward" hidden></div>
+          <div class="ending-metrics">
+            <div class="metric-box">
+              <span class="metric-box__label">Fragmentos</span>
+              <span class="metric-box__value" id="boss-res-score">0 / 6</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-box__label">Precisión</span>
+              <span class="metric-box__value" id="boss-res-pct">0%</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-box__label">Mejor Marca</span>
+              <span class="metric-box__value" id="boss-res-best">0%</span>
+            </div>
+          </div>
+          <div class="ending-actions">
+            <button type="button" class="btn btn--gold-solid" id="btn-boss-open-parchment" hidden>
+              <span class="icon-slot" data-icon="scroll"></span>
+              <span>Abrir Pergamino Secreto</span>
+            </button>
+            <button type="button" class="btn btn--secondary" id="btn-boss-open-amulets" hidden>
+              <span class="icon-slot" data-icon="crown"></span>
+              <span>Ver colección de Amuletos</span>
+            </button>
+            <button type="button" class="btn btn--secondary" id="btn-boss-open-extra" hidden>
+              <span class="icon-slot" data-icon="crown"></span>
+              <span>Leer Escena Extra</span>
+            </button>
+            <button type="button" class="btn btn--primary" id="btn-boss-retry">
+              <span class="icon-slot" data-icon="refresh"></span>
+              <span>Repetir Prueba</span>
+            </button>
+            <button type="button" class="btn btn--secondary" id="btn-boss-codice">
+              <span class="icon-slot" data-icon="codice"></span>
+              <span>Consultar Códice</span>
+            </button>
+            <button type="button" class="btn btn--ghost" id="btn-boss-return">
+              <span class="icon-slot" data-icon="list"></span>
+              <span>Volver al Archivo</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal de Veredicto / Mensaje del Jefe Final (sin arrastre) -->
+      <div class="boss-verdict-modal" id="boss-verdict-modal" role="dialog" aria-modal="true" aria-labelledby="boss-verdict-title" hidden>
+        <div class="boss-verdict-modal__backdrop" id="boss-verdict-backdrop"></div>
+        <div class="boss-verdict-modal__card" id="boss-verdict-card">
+          <div class="boss-verdict-modal__header" id="boss-verdict-header">
+            <span class="icon-slot icon-slot--xs" id="boss-verdict-icon"></span>
+            <span id="boss-verdict-title">Criterio firme</span>
+          </div>
+          <p class="boss-verdict-modal__pill" id="boss-verdict-pill" hidden></p>
+          <p class="boss-verdict-modal__body" id="boss-verdict-body"></p>
+          <button type="button" class="btn btn--gold-solid btn--full boss-verdict-modal__btn" id="btn-boss-verdict-continue">
+            <span>Siguiente Desafío</span>
+            <span class="icon-slot icon-slot--xs" data-icon="chevron-right"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Revelación Gigante Final de la Reliquia / Amuleto (2.2 s, saltable al tocar) -->
+      <div class="boss-final-reveal" id="boss-final-reveal" role="dialog" aria-label="Revelación de la Reliquia Final" hidden>
+        <div class="boss-final-reveal__inner">
+          <span class="boss-final-reveal__badge" id="boss-final-reveal-badge">100% ORO PURO</span>
+          <div class="boss-final-reveal__stage">
+            <div class="boss-final-reveal__burst" aria-hidden="true"></div>
+            <div class="boss-final-reveal__medallion" id="boss-final-reveal-svg" aria-hidden="true"></div>
+          </div>
+          <h2 class="boss-final-reveal__title" id="boss-final-reveal-title">Reliquia de la Brújula Solar y la Gota</h2>
+          <p class="boss-final-reveal__idea" id="boss-final-reveal-idea"></p>
+          <button type="button" class="boss-intro-curtain__skip boss-final-reveal__skip" id="btn-skip-boss-reveal">
+            <span>Toca para ver resumen</span>
+            <span class="icon-slot icon-slot--xs" data-icon="chevron-right"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Cortinilla Cinematográfica de Entrada del Jefe (2.0 s, saltable al tocar) -->
+      <div class="boss-intro-curtain" id="boss-intro-curtain" role="dialog" aria-label="Presentación de la Prueba Final" hidden>
+        <div class="boss-intro-curtain__inner">
+          <div class="boss-intro-curtain__emblem" id="boss-intro-emblem" aria-hidden="true"></div>
+          <span class="boss-intro-curtain__kicker" id="boss-intro-kicker">PRUEBA FINAL · CAPÍTULO I</span>
+          <div class="boss-intro-curtain__rule" aria-hidden="true">
+            <span class="boss-intro-curtain__line"></span>
+            <span class="boss-intro-curtain__diamond"></span>
+            <span class="boss-intro-curtain__line"></span>
+          </div>
+          <h2 class="boss-intro-curtain__title" id="boss-intro-title">EL JUICIO DE MILETO</h2>
+          <p class="boss-intro-curtain__sub" id="boss-intro-sub">Muelle de Jonia · Tales de Mileto</p>
+          <span class="boss-intro-curtain__relic" id="boss-intro-relic">Reliquia en juego · Astrolabio del Agua</span>
+          <div class="boss-intro-curtain__bar" aria-hidden="true"><span></span></div>
+        </div>
+        <button type="button" class="boss-intro-curtain__skip" id="btn-skip-boss-intro">
+          <span>Toca para iniciar</span>
+          <span class="icon-slot icon-slot--xs" data-icon="chevron-right"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== MODAL DEL CÓDICE (CONCEPTOS + FRASES CÉLEBRES) ==================== -->
+    <div id="modal-codice" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="codice-modal-title" hidden>
+      <div class="modal-sheet">
+        <header class="modal-header">
+          <div>
+            <h2 id="codice-modal-title" class="modal-title">Códice del Logos</h2>
+            <p class="modal-subtitle" id="codice-count-label">Hallazgos e ideas del recorrido</p>
+          </div>
+          <button type="button" class="icon-btn" id="btn-close-codice" aria-label="Cerrar Códice">
+            <span class="icon-slot" data-icon="close"></span>
+          </button>
+        </header>
+        <div class="codice-tabs" role="tablist" aria-label="Secciones del Códice">
+          <button type="button" class="codice-tab codice-tab--active" id="tab-codice-terms" role="tab" aria-selected="true">
+            <span class="icon-slot icon-slot--xs" data-icon="codice"></span>
+            <span>Conceptos</span>
+          </button>
+          <button type="button" class="codice-tab" id="tab-codice-quotes" role="tab" aria-selected="false">
+            <span class="icon-slot icon-slot--xs" data-icon="quote"></span>
+            <span>Frases célebres</span>
+          </button>
+        </div>
+        <div class="codice-filter-bar" id="codice-filter-bar" role="group" aria-label="Filtrar por pensador" hidden></div>
+        <div class="modal-body scroll-area" id="codice-list"></div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL DE AJUSTES (4 PESTAÑAS INTERNAS) ==================== -->
+    <div id="modal-settings" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title" hidden>
+      <div class="modal-sheet modal-sheet--settings">
+        <header class="modal-header">
+          <div>
+            <h2 id="settings-modal-title" class="modal-title">Ajustes del Viajero</h2>
+            <p class="modal-subtitle">Audio, lectura, perfil y respaldo del Archivo</p>
+          </div>
+          <button type="button" class="icon-btn" id="btn-close-settings" aria-label="Cerrar Ajustes">
+            <span class="icon-slot" data-icon="close"></span>
+          </button>
+        </header>
+
+        <!-- Barra interna de 4 pestañas (exclusivamente dentro de Ajustes) -->
+        <nav class="settings-tabs" id="settings-tabs" role="tablist" aria-label="Secciones de Ajustes">
+          <button type="button" class="settings-tab-btn is-active" data-settings-tab="audio" role="tab" aria-selected="true" aria-controls="settings-panel-audio">Audio y Voces</button>
+          <button type="button" class="settings-tab-btn" data-settings-tab="reading" role="tab" aria-selected="false" aria-controls="settings-panel-reading">Lectura y Visual</button>
+          <button type="button" class="settings-tab-btn" data-settings-tab="profile" role="tab" aria-selected="false" aria-controls="settings-panel-profile">Perfil</button>
+          <button type="button" class="settings-tab-btn" data-settings-tab="data" role="tab" aria-selected="false" aria-controls="settings-panel-data">Datos y Guía</button>
+        </nav>
+
+        <div class="modal-body scroll-area settings-modal-body" id="settings-modal-body">
+
+          <!-- PESTAÑA 1: AUDIO Y VOCES -->
+          <section class="settings-tab-panel" id="settings-panel-audio" data-settings-panel="audio" role="tabpanel">
+            <div class="settings-card settings-voice-switches">
+              <p class="settings-card__title">Volúmenes</p>
+              <label class="volume-row" for="range-vol-music">
+                <span>Música</span>
+                <input type="range" id="range-vol-music" class="volume-slider" min="0" max="100" value="62">
+                <span class="volume-row__val" id="val-vol-music">62%</span>
+              </label>
+              <label class="volume-row" for="range-vol-sfx">
+                <span>Efectos</span>
+                <input type="range" id="range-vol-sfx" class="volume-slider" min="0" max="100" value="76">
+                <span class="volume-row__val" id="val-vol-sfx">76%</span>
+              </label>
+              <label class="volume-row" for="range-vol-voice">
+                <span>Voces</span>
+                <input type="range" id="range-vol-voice" class="volume-slider" min="0" max="100" value="95">
+                <span class="volume-row__val" id="val-vol-voice">95%</span>
+              </label>
+
+              <div class="settings-sub-toggle">
+                <div>
+                  <p class="settings-sub-toggle__label">Efectos táctiles</p>
+                  <p class="settings-card__desc">Tonos sutiles al avanzar diálogos, elegir opciones y abrir el Códice.</p>
+                </div>
+                <button type="button" class="switch-btn" id="btn-toggle-sfx" role="switch" aria-checked="true" aria-label="Alternar efectos de sonido">
+                  <span class="switch-btn__thumb"></span>
+                </button>
+              </div>
+
+              <div class="settings-sub-toggle">
+                <div>
+                  <p class="settings-sub-toggle__label">Silencio global</p>
+                  <p class="settings-card__desc">Silencia música, efectos y voces de una sola vez.</p>
+                </div>
+                <button type="button" class="switch-btn" id="btn-toggle-mute-all" role="switch" aria-checked="false" aria-label="Alternar silencio global">
+                  <span class="switch-btn__thumb"></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="settings-card settings-voice-card" id="settings-narrator-voice-card">
+              <div class="settings-voice-card__head">
+                <div>
+                  <p class="settings-card__title">Voces y Narrador</p>
+                  <p class="settings-card__desc" id="settings-voice-dual-desc">Tu turno como jugador permanece siempre silencioso en ambos modos.</p>
+                </div>
+              </div>
+
+              <div class="settings-segmented" role="radiogroup" aria-label="Modo de voz">
+                <button type="button" class="settings-seg-btn is-selected" data-voice-mode="speech" aria-pressed="true">Voz Narrada</button>
+                <button type="button" class="settings-seg-btn" data-voice-mode="indie" aria-pressed="false">Modo Indie</button>
+              </div>
+
+              <div class="settings-sub-toggle">
+                <div>
+                  <p class="settings-sub-toggle__label">Lectura automática</p>
+                  <p class="settings-card__desc">Activa la voz del Narrador y filósofos al aparecer cada línea.</p>
+                </div>
+                <button type="button" class="switch-btn" id="btn-toggle-autoread" role="switch" aria-checked="true" aria-label="Alternar lectura automática">
+                  <span class="switch-btn__thumb"></span>
+                </button>
+              </div>
+
+              <div class="settings-sub-toggle">
+                <div>
+                  <p class="settings-sub-toggle__label">Voz del Narrador</p>
+                  <p class="settings-card__desc">Activa o silencia únicamente las líneas narrativas.</p>
+                </div>
+                <button type="button" class="switch-btn" id="btn-toggle-narrator-voice" role="switch" aria-checked="true" aria-label="Alternar voz del Narrador">
+                  <span class="switch-btn__thumb"></span>
+                </button>
+              </div>
+
+              <div class="settings-sub-toggle">
+                <div>
+                  <p class="settings-sub-toggle__label">Voces de Personajes</p>
+                  <p class="settings-card__desc">Cada uno de los 7 filósofos conserva su propio registro vocal.</p>
+                </div>
+                <button type="button" class="switch-btn" id="btn-toggle-character-voice" role="switch" aria-checked="true" aria-label="Alternar voces de personajes">
+                  <span class="switch-btn__thumb"></span>
+                </button>
+              </div>
+
+              <div class="settings-voice-field">
+                <label for="select-narrator-voice" class="settings-sub-toggle__label">Perfil o voz en español (Voz Narrada)</label>
+                <div class="settings-select-wrap">
+                  <select id="select-narrator-voice" class="text-input settings-select" aria-label="Seleccionar voz del Narrador"></select>
+                </div>
+              </div>
+
+              <div class="settings-voice-field">
+                <label for="select-indie-timbre" class="settings-sub-toggle__label">Timbre acústico del Narrador (Modo Indie)</label>
+                <div class="settings-select-wrap">
+                  <select id="select-indie-timbre" class="text-input settings-select" aria-label="Seleccionar timbre acústico Indie del Narrador"></select>
+                </div>
+              </div>
+
+              <div class="settings-voice-test-grid">
+                <button type="button" class="btn btn--secondary btn--sm settings-test-voice-btn" id="btn-test-narrator-voice">
+                  <span class="icon-slot icon-slot--xs" data-icon="voice-on"></span>
+                  <span>Probar voz del Narrador</span>
+                </button>
+                <button type="button" class="btn btn--secondary btn--sm settings-test-voice-btn" id="btn-test-character-voice">
+                  <span class="icon-slot icon-slot--xs" data-icon="voice-on"></span>
+                  <span>Probar voz del personaje</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- PESTAÑA 2: LECTURA Y VISUAL -->
+          <section class="settings-tab-panel" id="settings-panel-reading" data-settings-panel="reading" role="tabpanel" hidden>
+            <div class="settings-card settings-voice-switches">
+              <p class="settings-card__title">Ritmo y legibilidad</p>
+
+              <div class="settings-comfort-group">
+                <span class="settings-sub-toggle__label">Tamaño de texto</span>
+                <div class="settings-segmented" role="radiogroup" aria-label="Tamaño de texto">
+                  <button type="button" class="settings-seg-btn is-selected" data-text-size="normal" aria-pressed="true">Normal</button>
+                  <button type="button" class="settings-seg-btn" data-text-size="large" aria-pressed="false">Grande</button>
+                </div>
+              </div>
+
+              <div class="settings-comfort-group">
+                <span class="settings-sub-toggle__label">Velocidad de escritura</span>
+                <div class="settings-segmented" role="radiogroup" aria-label="Velocidad de escritura">
+                  <button type="button" class="settings-seg-btn" data-type-speed="slow" aria-pressed="false">Pausada</button>
+                  <button type="button" class="settings-seg-btn is-selected" data-type-speed="normal" aria-pressed="true">Normal</button>
+                  <button type="button" class="settings-seg-btn" data-type-speed="instant" aria-pressed="false">Instantánea</button>
+                </div>
+              </div>
+
+              <div class="settings-sub-toggle">
+                <div>
+                  <p class="settings-sub-toggle__label">Auto-avance</p>
+                  <p class="settings-card__desc">Pasa a la siguiente línea al terminar de hablar o tras leer tu turno.</p>
+                </div>
+                <button type="button" class="switch-btn" id="btn-toggle-autoadvance" role="switch" aria-checked="false" aria-label="Alternar auto-avance">
+                  <span class="switch-btn__thumb"></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="settings-card settings-voice-switches">
+              <p class="settings-card__title">Confort visual</p>
+              <div class="settings-sub-toggle">
+                <div>
+                  <p class="settings-sub-toggle__label">Reducir animaciones</p>
+                  <p class="settings-card__desc">Detiene partículas, parallax, sacudidas y movimientos de carga manteniendo el arte intacto.</p>
+                </div>
+                <button type="button" class="switch-btn" id="btn-toggle-reduced-motion" role="switch" aria-checked="false" aria-label="Alternar reducción de animaciones">
+                  <span class="switch-btn__thumb"></span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- PESTAÑA 3: PERFIL -->
+          <section class="settings-tab-panel" id="settings-panel-profile" data-settings-panel="profile" role="tabpanel" hidden>
+            <form class="settings-card" id="form-settings-name" novalidate>
+              <label for="input-settings-name" class="input-label">Tu nombre en la historia</label>
+              <p class="settings-card__desc">Los pensadores se dirigirán a ti con este nombre durante el diálogo.</p>
+              <div class="settings-name-row">
+                <input type="text" id="input-settings-name" class="text-input" maxlength="24" placeholder="Tu nombre">
+                <button type="submit" class="btn btn--primary">Guardar</button>
+              </div>
+              <p class="input-error" id="settings-name-error" hidden>Escribe al menos 2 letras.</p>
+            </form>
+
+            <div class="settings-card settings-profile-titles-card">
+              <div class="settings-voice-card__head">
+                <div>
+                  <p class="settings-card__title">Título honorífico equipado</p>
+                  <p class="settings-card__desc" id="settings-equipped-title-label">Sin título equipado</p>
+                </div>
+                <button type="button" class="btn btn--secondary btn--sm" id="btn-settings-seals">
+                  <span class="icon-slot icon-slot--xs" data-icon="crown"></span>
+                  <span>Sala de Sellos</span>
+                </button>
+              </div>
+              <div class="settings-titles-grid" id="settings-titles-list"></div>
+            </div>
+          </section>
+
+          <!-- PESTAÑA 4: DATOS Y GUÍA -->
+          <section class="settings-tab-panel" id="settings-panel-data" data-settings-panel="data" role="tabpanel" hidden>
+            <div class="settings-card settings-voice-switches">
+              <p class="settings-card__title">Guía y recorrido</p>
+              <div class="settings-sub-toggle">
+                <div>
+                  <p class="settings-sub-toggle__label">Tutorial interactivo</p>
+                  <p class="settings-card__desc">Repasa controles, palabras en naranja y cómo se calculan los 3 finales.</p>
+                </div>
+                <button type="button" class="btn btn--secondary btn--sm" id="btn-settings-tutorial">
+                  <span class="icon-slot icon-slot--xs" data-icon="help"></span>
+                  <span>Ver guía</span>
+                </button>
+              </div>
+
+              <div class="settings-sub-toggle">
+                <div>
+                  <p class="settings-sub-toggle__label">Modo de prueba</p>
+                  <p class="settings-card__desc">Permite abrir capítulos disponibles sin seguir el orden cronológico.</p>
+                </div>
+                <button type="button" class="switch-btn" id="btn-toggle-testmode" role="switch" aria-checked="false" aria-label="Alternar modo de prueba">
+                  <span class="switch-btn__thumb"></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="settings-card settings-backup-card">
+              <p class="settings-card__title">Respaldo de progreso (v4)</p>
+              <p class="settings-card__desc">Exporta o importa tu avance, sellos y reliquias en otro dispositivo.</p>
+              <div class="settings-backup-actions">
+                <button type="button" class="btn btn--secondary btn--sm" id="btn-export-download">
+                  <span class="icon-slot icon-slot--xs" data-icon="download"></span>
+                  <span>Exportar .json</span>
+                </button>
+                <button type="button" class="btn btn--secondary btn--sm" id="btn-export-copy">
+                  <span class="icon-slot icon-slot--xs" data-icon="scroll"></span>
+                  <span>Copiar código</span>
+                </button>
+                <button type="button" class="btn btn--ghost btn--sm" id="btn-import-toggle">
+                  <span class="icon-slot icon-slot--xs" data-icon="upload"></span>
+                  <span>Importar</span>
+                </button>
+              </div>
+              <input type="file" id="input-import-file" accept=".json,application/json" hidden>
+              <div class="settings-import-panel" id="settings-import-panel" hidden>
+                <div class="settings-import-row">
+                  <button type="button" class="btn btn--secondary btn--sm" id="btn-import-pick-file">Elegir archivo .json</button>
+                </div>
+                <textarea id="input-import-code" class="text-input settings-import-textarea" rows="3" placeholder="O pega aquí tu código JSON de respaldo..."></textarea>
+                <button type="button" class="btn btn--primary btn--sm btn--full" id="btn-import-apply">Restaurar progreso</button>
+              </div>
+            </div>
+
+            <div class="settings-card settings-reset-card">
+              <div class="settings-sub-toggle">
+                <div>
+                  <p class="settings-card__title">Reiniciar datos guardados</p>
+                  <p class="settings-card__desc">Borra capítulos completados, sellos y reliquias locales para empezar desde cero.</p>
+                </div>
+                <button type="button" class="btn btn--ghost btn--sm settings-danger-btn" id="btn-reset-progress">Reiniciar</button>
+              </div>
+              <div class="settings-reset-confirm" id="settings-reset-confirm" hidden>
+                <p class="settings-reset-confirm__warn">Esta acción eliminará todo tu progreso local guardado. ¿Deseas continuar?</p>
+                <div class="settings-reset-confirm__actions">
+                  <button type="button" class="btn btn--ghost btn--sm" id="btn-reset-cancel">Cancelar</button>
+                  <button type="button" class="btn btn--sm settings-danger-solid" id="btn-reset-confirm">Confirmar reinicio</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-card">
+              <p class="settings-card__title">Sobre esta obra</p>
+              <p class="settings-card__desc">
+                Crónicas del Logos fue desarrollada con apoyo de Inteligencia Artificial para ofrecer una narrativa conversacional y cuidada de lectura profunda.
+              </p>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL MAPA VISUAL DEL LOGOS ==================== -->
+    <div id="modal-map" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="map-modal-title" hidden>
+      <div class="modal-sheet">
+        <header class="modal-header">
+          <div>
+            <h2 id="map-modal-title" class="modal-title">Mapa del Logos</h2>
+            <p class="modal-subtitle" id="map-progress-label">Constelación de ideas restauradas</p>
+          </div>
+          <button type="button" class="icon-btn" id="btn-close-map" aria-label="Cerrar Mapa del Logos">
+            <span class="icon-slot" data-icon="close"></span>
+          </button>
+        </header>
+        <div class="modal-body scroll-area">
+          <div class="map-canvas-wrap" id="logos-map-canvas"></div>
+          <div class="map-detail-card" id="logos-map-detail"></div>
+          <div class="map-disciplines-strip" id="logos-map-disciplines" aria-label="Estado de disciplinas"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL GALERÍA DEL ARCHIVO (CGs SVG) ==================== -->
+    <div id="modal-gallery" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="gallery-modal-title" hidden>
+      <div class="modal-sheet">
+        <header class="modal-header">
+          <div>
+            <h2 id="gallery-modal-title" class="modal-title">Galería del Archivo</h2>
+            <p class="modal-subtitle" id="gallery-count-label">Escenas Recompensa de Lectura profunda</p>
+          </div>
+          <button type="button" class="icon-btn" id="btn-close-gallery" aria-label="Cerrar Galería">
+            <span class="icon-slot" data-icon="close"></span>
+          </button>
+        </header>
+        <div class="modal-body gallery-modal-body">
+          <div class="carousel-shell carousel-shell--gallery">
+            <div class="carousel-track carousel-track--gallery" id="gallery-track" role="list" aria-label="Escenas recompensa SVG" tabindex="0"></div>
+            <div class="carousel-controls">
+              <button type="button" class="carousel-nav-btn" id="btn-gallery-prev" aria-label="Escena anterior">
+                <span class="icon-slot icon-slot--xs" data-icon="chevron-left"></span>
+              </button>
+              <span class="carousel-counter" id="gallery-counter">1 / 7</span>
+              <div class="carousel-dots" id="gallery-dots" role="tablist"></div>
+              <button type="button" class="carousel-nav-btn" id="btn-gallery-next" aria-label="Siguiente escena">
+                <span class="icon-slot icon-slot--xs" data-icon="chevron-right"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== VISOR CG PANTALLA COMPLETA ==================== -->
+    <div id="cg-lightbox" class="cg-lightbox" role="dialog" aria-modal="true" aria-label="Vista completa de escena recompensa" hidden>
+      <button type="button" class="icon-btn cg-lightbox__close" id="btn-close-lightbox" aria-label="Cerrar vista completa">
+        <span class="icon-slot" data-icon="close"></span>
+      </button>
+      <div class="cg-lightbox__art" id="cg-lightbox-art"></div>
+      <div class="cg-lightbox__caption">
+        <strong id="cg-lightbox-title"></strong>
+        <p id="cg-lightbox-text"></p>
+      </div>
+    </div>
+
+    <!-- ==================== TUTORIAL INTERACTIVO GUIADO (SPOTLIGHT 7 PASOS) ==================== -->
+    <div id="tutorial-overlay" class="tutorial-overlay" role="dialog" aria-modal="true" aria-labelledby="tutorial-title" hidden>
+      <div class="tutorial-spotlight" id="tutorial-spotlight" aria-hidden="true" hidden></div>
+      <div class="tutorial-card">
+        <div class="tutorial-card__top">
+          <span class="tutorial-kicker" id="tutorial-kicker">PASO 1 DE 7</span>
+          <button type="button" class="tutorial-skip-btn" id="btn-tutorial-skip">Saltar tutorial</button>
+        </div>
+        <h3 class="tutorial-title" id="tutorial-title">Conversa con los pensadores</h3>
+        <p class="tutorial-body" id="tutorial-body"></p>
+        <div class="tutorial-extra" id="tutorial-extra" hidden></div>
+        <div class="tutorial-card__actions">
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-tutorial-prev" disabled>Anterior</button>
+          <span class="tutorial-progress" id="tutorial-progress">1 / 7</span>
+          <button type="button" class="btn btn--gold-solid btn--sm" id="btn-tutorial-next">Siguiente</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== POPOVER INSTANTÁNEO DE PALABRA NARANJA (<span class="term">) ==================== -->
+    <div id="term-popover" class="term-popover" role="dialog" aria-label="Definición del término" hidden>
+      <div class="term-popover__card" id="term-popover-card">
+        <div class="term-popover__head">
+          <div class="term-popover__head-main">
+            <span class="term-popover__badge">CONCEPTO CLAVE</span>
+            <h4 class="term-popover__title" id="term-popover-title">Arjé</h4>
+          </div>
+          <button type="button" class="icon-btn icon-btn--compact" id="btn-term-popover-close" aria-label="Cerrar definición">
+            <span class="icon-slot icon-slot--xs" data-icon="close"></span>
+          </button>
+        </div>
+        <div class="term-popover__scroll" id="term-popover-scroll">
+          <p class="term-popover__etym" id="term-popover-etym"></p>
+          <p class="term-popover__author" id="term-popover-author"></p>
+          <p class="term-popover__def" id="term-popover-def"></p>
+          <div class="term-popover__detail" id="term-popover-detail" hidden>
+            <span class="term-popover__detail-label">Explicación a fondo</span>
+            <p class="term-popover__detail-text" id="term-popover-detail-text"></p>
+          </div>
+        </div>
+        <div class="term-popover__footer">
+          <button type="button" class="btn btn--secondary btn--sm term-popover__toggle" id="btn-term-popover-detail" aria-expanded="false" aria-controls="term-popover-detail" hidden>
+            <span id="term-popover-detail-btn-label">Ver más a detalle</span>
+          </button>
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-term-popover-codice">
+            <span class="icon-slot icon-slot--xs" data-icon="codice"></span>
+            <span>Ver en Códice</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL SALA DE SELLOS (LOGROS Y RECOMPENSAS) ==================== -->
+    <div id="modal-seals" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="seals-modal-title" hidden>
+      <div class="modal-sheet">
+        <header class="modal-header">
+          <div>
+            <h2 id="seals-modal-title" class="modal-title">Sala de Sellos</h2>
+            <p class="modal-subtitle" id="seals-count-label">0 de 10 sellos forjados en el Archivo</p>
+          </div>
+          <button type="button" class="icon-btn" id="btn-close-seals" aria-label="Cerrar Sala de Sellos">
+            <span class="icon-slot" data-icon="close"></span>
+          </button>
+        </header>
+        <div class="seals-profile-strip" id="seals-profile-strip">
+          <div class="seals-profile-strip__top">
+            <div class="seals-profile-strip__who">
+              <span class="seals-profile-strip__kicker">TÍTULO EQUIPADO</span>
+              <strong class="seals-profile-strip__identity" id="seals-profile-identity">Viajero</strong>
+            </div>
+            <button type="button" class="btn btn--ghost btn--sm" id="btn-unequip-title" hidden>Quitar título</button>
+          </div>
+          <div class="seals-progress-bar" aria-hidden="true">
+            <span class="seals-progress-bar__fill" id="seals-progress-fill" style="width:0%"></span>
+          </div>
+        </div>
+        <div class="seals-filter-bar" id="seals-filter-bar" role="tablist" aria-label="Filtrar sellos del Archivo">
+          <button type="button" class="seals-filter-btn is-active" data-seals-filter="all" role="tab" aria-selected="true">Todos</button>
+          <button type="button" class="seals-filter-btn" data-seals-filter="amulets" role="tab" aria-selected="false">Amuletos</button>
+          <button type="button" class="seals-filter-btn" data-seals-filter="jefes100" role="tab" aria-selected="false">Jefes 100%</button>
+          <button type="button" class="seals-filter-btn" data-seals-filter="unlocked" role="tab" aria-selected="false">Forjados</button>
+          <button type="button" class="seals-filter-btn" data-seals-filter="titles" role="tab" aria-selected="false">Títulos</button>
+          <button type="button" class="seals-filter-btn" data-seals-filter="parchments" role="tab" aria-selected="false">Pergaminos</button>
+        </div>
+        <div class="modal-body scroll-area" id="seals-list"></div>
+      </div>
+    </div>
+
+    <!-- ==================== LECTOR DE PERGAMINO SECRETO (RECOMPENSA) ==================== -->
+    <div id="parchment-reader" class="modal-backdrop parchment-reader-backdrop" role="dialog" aria-modal="true" aria-labelledby="parchment-reader-title" hidden>
+      <div class="parchment-reader-sheet">
+        <div class="parchment-reader-head">
+          <span class="parchment-reader-kicker" id="parchment-reader-title">PERGAMINO DEL ARCHIVO</span>
+          <button type="button" class="icon-btn icon-btn--compact" id="btn-close-parchment" aria-label="Cerrar pergamino">
+            <span class="icon-slot icon-slot--xs" data-icon="close"></span>
+          </button>
+        </div>
+        <div id="parchment-reader-body"></div>
+      </div>
+    </div>
+
+    <!-- ==================== AVISO CEREMONIAL DE LOGRO DESBLOQUEADO ==================== -->
+    <button type="button" id="achievement-toast" class="achievement-toast" role="status" aria-live="polite" hidden>
+      <span class="achievement-toast__seal" id="achievement-toast-seal" aria-hidden="true"></span>
+      <span class="achievement-toast__body">
+        <span class="achievement-toast__kicker">SELLO DEL ARCHIVO FORJADO</span>
+        <strong class="achievement-toast__title" id="achievement-toast-title"></strong>
+        <span class="achievement-toast__reward" id="achievement-toast-reward"></span>
+      </span>
+    </button>
+
+    <!-- ==================== MICRO-INSTRUCCIÓN EFÍMERA ==================== -->
+    <div id="micro-tip" class="micro-tip" role="status" aria-live="polite" hidden></div>
+
+    <!-- ==================== TOAST GLOBAL ==================== -->
+    <div id="global-toast" class="global-toast" role="status" aria-live="polite" hidden></div>
+
+  </main>
+
+  <script type="module" src="js/engine.js"></script>
+</body>
+</html>
