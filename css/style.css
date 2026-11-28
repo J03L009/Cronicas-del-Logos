@@ -14601,3 +14601,186 @@ button:focus-visible {
   color: rgba(232, 201, 98, 0.84);
   font-style: italic;
 }
+
+/* =====================================================================
+ * 5. PULIDO VISUAL INTEGRAL: CERO RECORTES, COHESIÓN, FÍSICA DE POLVO Y ERGONOMÍA
+ * ===================================================================== */
+
+/* 5.1 Cero recorte de cabeza/coronilla/rostro en TODOS los retratos, avatares y escenas */
+.portrait-sprite-img--thumb {
+  object-fit: cover;
+  object-position: 50% 4%;
+  transform: none;
+  transform-origin: 50% 0%;
+}
+
+.boss-avatar .portrait-sprite-img,
+.screen-boss .boss-avatar.boss-avatar--foreground .portrait-sprite-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+  object-position: bottom center !important;
+  transform: none !important;
+  padding-top: 6px;
+  box-sizing: border-box;
+}
+
+.vn-chapter-intro__portrait .portrait-sprite-img {
+  object-fit: contain;
+  object-position: center bottom;
+  padding-top: 8px;
+  box-sizing: border-box;
+}
+
+.player-avatar-chip__img,
+.avatar-picker-item img {
+  object-fit: cover;
+  object-position: 50% 6%;
+}
+
+#screen-vn .vn-stage__character {
+  padding-top: 12px;
+}
+
+#screen-vn .vn-stage__character .portrait-sprite-img {
+  object-fit: contain !important;
+  object-position: center bottom !important;
+  max-height: 100%;
+}
+
+/* 5.2 Cohesión luz personaje-fondo y descanso visual en sesiones largas */
+#screen-vn .vn-stage::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 26%;
+  pointer-events: none;
+  z-index: 4;
+  background: linear-gradient(180deg, rgba(10, 14, 22, 0) 0%, rgba(10, 14, 22, 0.44) 100%);
+}
+
+/* Brillos suaves y serenos para sesiones largas sin fatiga visual */
+@keyframes menuAuraBreathe {
+  0% { opacity: 0.22; transform: scale(0.97) translate3d(-0.8%, 0, 0); }
+  50% { opacity: 0.42; transform: scale(1.03) translate3d(0.8%, -0.8%, 0); }
+  100% { opacity: 0.26; transform: scale(0.99) translate3d(0, 0.6%, 0); }
+}
+
+@keyframes menuSunbeamSweep {
+  0% { transform: rotate(22deg) translate3d(-34%, 0, 0); opacity: 0.1; }
+  45% { opacity: 0.28; }
+  100% { transform: rotate(22deg) translate3d(114%, 0, 0); opacity: 0.12; }
+}
+
+.map-link-energy--lit {
+  opacity: 0.72;
+}
+
+/* 5.3 Física realista de polvo y esquirlas desde el punto de impacto con caída por gravedad */
+@keyframes stoneDustPuff {
+  0% { opacity: 0.88; transform: translate3d(0, 0, 0) scale(0.32); }
+  26% { opacity: 0.74; transform: translate3d(calc(var(--pdx, 12px) * 0.48), -5px, 0) scale(0.95); }
+  100% { opacity: 0; transform: translate3d(var(--pdx, 12px), calc(var(--pdy, 18px) + 14px), 0) scale(1.38); }
+}
+
+@keyframes stoneShardGravity {
+  0% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(0.95); }
+  24% { opacity: 1; transform: translate3d(calc(var(--sdx, 16px) * 0.36), -7px, 0) rotate(calc(var(--srot, 90deg) * 0.3)) scale(1.02); }
+  100% { opacity: 0; transform: translate3d(var(--sdx, 16px), calc(var(--sdy, 32px) + 14px), 0) rotate(var(--srot, 90deg)) scale(0.55); }
+}
+
+/* 5.4 Presencia uniforme de opciones (A, B, C, D) sin pista visual por tamaño de caja */
+.choice-btn,
+.boss-option-btn {
+  min-height: 54px;
+  line-height: 1.36;
+  align-items: center;
+}
+
+/* 5.5 Ergonomía en celular horizontal (landscape), monitor y popovers/modales/Mapa */
+.map-canvas-wrap {
+  padding-bottom: 28px;
+}
+
+.modal-sheet,
+.term-popover,
+.codex-sheet {
+  max-height: calc(100dvh - 28px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.term-popover {
+  max-width: min(92vw, 440px);
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  /* Selector de capítulos compacto para no cortar los botones inferiores en 844x390 */
+  #screen-selector .chapter-card {
+    padding: 10px 12px !important;
+    gap: 6px !important;
+  }
+
+  #screen-selector .chapter-card__portrait-stage {
+    width: 66px !important;
+    height: 66px !important;
+  }
+
+  #screen-selector .chapter-card__title {
+    font-size: 0.94rem !important;
+  }
+
+  #screen-selector .chapter-card__subtitle {
+    font-size: 0.72rem !important;
+  }
+
+  #screen-selector .difficulty-control {
+    padding: 6px 8px !important;
+  }
+
+  /* Escena VN con preguntas en 2 columnas limpias para que las 4 opciones nunca aplasten al personaje */
+  #screen-vn.has-choices,
+  #screen-vn.is-question-active {
+    display: grid;
+    grid-template-columns: 38% 62%;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  #screen-vn.has-choices .vn-topbar,
+  #screen-vn.is-question-active .vn-topbar {
+    grid-column: 1 / -1;
+  }
+
+  #screen-vn.has-choices .vn-stage,
+  #screen-vn.is-question-active .vn-stage {
+    height: 100% !important;
+    max-height: none !important;
+    min-height: 0 !important;
+  }
+
+  #screen-vn.has-choices .vn-dialogue-area,
+  #screen-vn.is-question-active .vn-dialogue-area {
+    height: 100%;
+    overflow-y: auto;
+    padding: 6px 10px 8px;
+  }
+
+  #screen-vn .choice-btn,
+  .screen-boss .boss-option-btn {
+    min-height: 40px;
+    padding: 6px 10px;
+    font-size: 0.78rem;
+    line-height: 1.28;
+  }
+
+  .screen-boss .boss-question-card {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .screen-boss .boss-options-grid {
+    gap: 6px;
+  }
+}

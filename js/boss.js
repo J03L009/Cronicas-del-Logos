@@ -1147,21 +1147,22 @@ function buildObstaclePiecesMarkup(breakStageType, states, lastChangedIdx, uid) 
 function buildStoneDustBurstSvg(pt, cfg) {
   const dustColor = cfg.dustColor || '#C5B99E';
   const shardColor = cfg.shardColor || '#7D7461';
+  // Ráfaga radial desde el punto exacto de impacto (pt.x, pt.y) con asentamiento descendente por gravedad
   const puffs = [
-    { dx: -18, dy: -10, r: 5.5, delay: 0 },
-    { dx: 16, dy: -12, r: 6.2, delay: 20 },
-    { dx: -22, dy: 12, r: 4.8, delay: 35 },
-    { dx: 20, dy: 14, r: 5.4, delay: 15 },
-    { dx: -4, dy: -18, r: 4.4, delay: 10 },
-    { dx: 5, dy: 20, r: 5.8, delay: 30 }
+    { dx: -16, dy: 14, r: 4.8, delay: 0 },
+    { dx: 15, dy: 12, r: 5.4, delay: 15 },
+    { dx: -20, dy: 24, r: 4.2, delay: 30 },
+    { dx: 18, dy: 26, r: 4.6, delay: 20 },
+    { dx: -6, dy: 18, r: 4.0, delay: 10 },
+    { dx: 7, dy: 28, r: 5.0, delay: 35 }
   ];
   const shards = [
-    { dx: -24, dy: 22, rot: -115, pts: '-2,-2 3,-1 1,3 -3,2' },
-    { dx: 26, dy: 18, rot: 128, pts: '-3,-1 2,-2 3,2 -1,3' },
-    { dx: -14, dy: 30, rot: -84, pts: '-2,-2 2,-1 1,2 -2,1' },
-    { dx: 15, dy: 32, rot: 96, pts: '-2,-1 3,-2 2,2 -2,2' },
-    { dx: -28, dy: 6, rot: -140, pts: '-2,-2 2,0 0,2 -2,1' },
-    { dx: 24, dy: -4, rot: 110, pts: '-1,-2 2,-1 1,2 -2,0' }
+    { dx: -22, dy: 34, rot: -125, pts: '-2,-1.5 2.5,-1 1,2.5 -2.5,1.5' },
+    { dx: 24, dy: 32, rot: 132, pts: '-2.5,-1 2,-2 2.5,1.5 -1,2.5' },
+    { dx: -12, dy: 40, rot: -92, pts: '-1.8,-1.5 1.8,-1 1,2 -1.8,1' },
+    { dx: 13, dy: 42, rot: 98, pts: '-1.8,-1 2.2,-1.5 1.8,2 -1.8,1.8' },
+    { dx: -26, dy: 26, rot: -148, pts: '-2,-1.5 1.8,0 0,2 -1.8,1' },
+    { dx: 22, dy: 24, rot: 118, pts: '-1,-1.8 2,-1 1,2 -1.8,0' }
   ];
   return `
     <g class="stone-dust-burst" transform="translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})">
@@ -1233,11 +1234,11 @@ export function renderGrandSealSvg(chapterId, fragmentStates = [], options = {})
     <svg class="boss-grand-seal-svg boss-break-svg boss-break-svg--${cfg.breakStageType}${isComplete ? ' is-unsealed' : ''}${lastAction === 'strike' ? ' is-chiseled' : ''}${lastAction === 'rebound' ? ' is-rebounded' : ''}" viewBox="0 0 120 120" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       ${buildRealisticDefsSvg(uid)}
       <ellipse cx="60" cy="113" rx="45" ry="6" fill="url(#${uid}_shadow)" class="seal-contact-shadow"/>
-      <circle cx="60" cy="60" r="57" class="grand-seal-aura-ring"/>
+      ${forgedCount > 0 ? '<circle cx="60" cy="60" r="57" class="grand-seal-aura-ring"/>' : ''}
       ${buildRoughStoneShellSvg(cfg.breakStageType, uid)}
 
-      <!-- Amuleto real en bronce/oro envejecido (100% sólido debajo; solo visible donde se rompió la piedra) -->
-      <g class="break-amulet-underlay" opacity="1">
+      <!-- Amuleto real en bronce/oro envejecido (100% oculto hasta cincelar la primera placa; cero filtraciones) -->
+      <g class="break-amulet-underlay" opacity="${forgedCount > 0 ? '1' : '0'}" style="${forgedCount > 0 ? '' : 'visibility:hidden;'}">
         <circle cx="60" cy="60" r="50" fill="url(#${uid}_bezel)" stroke="url(#${uid}_gold)" stroke-width="2.4" class="amulet-bezel"/>
         <circle cx="60" cy="60" r="47.2" class="amulet-bevel-highlight"/>
         ${getAmuletArtworkSvg(cfg.breakStageType, uid)}
