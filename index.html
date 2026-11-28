@@ -159,7 +159,9 @@
           </svg>
           <div class="player-name-bar" id="player-name-bar" hidden>
             <span class="player-name-bar__info">
-              <span class="icon-slot icon-slot--xs" data-icon="user"></span>
+              <span class="player-avatar-chip" id="title-player-avatar" aria-hidden="true">
+                <span class="icon-slot icon-slot--xs" data-icon="user"></span>
+              </span>
               <span class="player-name-bar__label">Viajero</span>
               <strong id="title-player-name"></strong>
               <span class="player-name-bar__title-badge" id="title-player-honorific" hidden></span>
@@ -565,6 +567,7 @@
       <div class="boss-arena-backdrop" id="boss-arena-backdrop" aria-hidden="true">
         <img class="boss-arena-backdrop__img" id="boss-arena-bg-img" src="" alt="" decoding="async" draggable="false" />
         <div class="boss-arena-backdrop__vignette"></div>
+        <div class="boss-miss-vignette" id="boss-miss-vignette"></div>
         <div class="boss-arena-frame"></div>
         <div id="boss-particles-host"></div>
       </div>
@@ -632,14 +635,14 @@
           </div>
         </div>
 
-        <!-- Contraste del Logos: invoca un concepto del Códice para refutar la objeción -->
+        <!-- Pregunta Final Decisiva: define la calidad del amuleto (Oro / Plata / Bronce) -->
         <div class="boss-contraste-card" id="boss-contraste-card" hidden>
           <div class="boss-exam-meta">
-            <span class="exam-tag">Contraste del Logos</span>
-            <span class="exam-topic">Invoca el Códice</span>
+            <span class="exam-tag">Pregunta Final Decisiva</span>
+            <span class="exam-topic">Define el acabado del amuleto</span>
           </div>
           <p class="boss-contraste-paradox" id="boss-contraste-paradox"></p>
-          <p class="boss-contraste-prompt">Selecciona el concepto del Códice que sostiene tu respuesta:</p>
+          <p class="boss-contraste-prompt">Selecciona el concepto que sostiene tu respuesta final:</p>
           <div class="boss-contraste-concepts" id="boss-contraste-concepts"></div>
           <div class="boss-feedback" id="boss-contraste-feedback" hidden>
             <div class="boss-feedback__header" id="boss-contraste-fb-head"></div>
@@ -681,6 +684,10 @@
               <span class="icon-slot" data-icon="scroll"></span>
               <span>Abrir Pergamino Secreto</span>
             </button>
+            <button type="button" class="btn btn--secondary" id="btn-boss-equip-menu-theme" hidden>
+              <span class="icon-slot" data-icon="gallery"></span>
+              <span>Equipar fondo en Menú</span>
+            </button>
             <button type="button" class="btn btn--secondary" id="btn-boss-open-amulets" hidden>
               <span class="icon-slot" data-icon="crown"></span>
               <span>Ver colección de Amuletos</span>
@@ -709,29 +716,46 @@
       <div class="boss-verdict-modal" id="boss-verdict-modal" role="dialog" aria-modal="true" aria-labelledby="boss-verdict-title" hidden>
         <div class="boss-verdict-modal__backdrop" id="boss-verdict-backdrop"></div>
         <div class="boss-verdict-modal__card" id="boss-verdict-card">
+          <div class="boss-verdict-modal__visual" id="boss-verdict-visual" hidden></div>
           <div class="boss-verdict-modal__header" id="boss-verdict-header">
             <span class="icon-slot icon-slot--xs" id="boss-verdict-icon"></span>
             <span id="boss-verdict-title">Criterio firme</span>
           </div>
           <p class="boss-verdict-modal__pill" id="boss-verdict-pill" hidden></p>
           <p class="boss-verdict-modal__body" id="boss-verdict-body"></p>
-          <button type="button" class="btn btn--gold-solid btn--full boss-verdict-modal__btn" id="btn-boss-verdict-continue">
-            <span>Siguiente Desafío</span>
-            <span class="icon-slot icon-slot--xs" data-icon="chevron-right"></span>
-          </button>
+          <div class="boss-verdict-modal__actions">
+            <button type="button" class="btn btn--gold-solid btn--full boss-verdict-modal__btn" id="btn-boss-verdict-continue">
+              <span>Siguiente Desafío</span>
+              <span class="icon-slot icon-slot--xs" data-icon="chevron-right"></span>
+            </button>
+            <button type="button" class="btn btn--ghost btn--full boss-verdict-modal__secondary" id="btn-boss-verdict-secondary" hidden>
+              <span>Ver resumen y Códice</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      <!-- Revelación Gigante Final de la Reliquia / Amuleto (2.2 s, saltable al tocar) -->
+      <!-- Revelación Gigante Final de la Reliquia / Amuleto (saltable al tocar) -->
       <div class="boss-final-reveal" id="boss-final-reveal" role="dialog" aria-label="Revelación de la Reliquia Final" hidden>
         <div class="boss-final-reveal__inner">
           <span class="boss-final-reveal__badge" id="boss-final-reveal-badge">100% ORO PURO</span>
           <div class="boss-final-reveal__stage">
             <div class="boss-final-reveal__burst" aria-hidden="true"></div>
+            <div class="reveal-dust-cloud" aria-hidden="true">
+              <span style="--rx:-52px;--ry:-34px;--rs:7px"></span>
+              <span style="--rx:56px;--ry:-28px;--rs:8px"></span>
+              <span style="--rx:-64px;--ry:18px;--rs:6px"></span>
+              <span style="--rx:62px;--ry:24px;--rs:7px"></span>
+              <span style="--rx:-22px;--ry:-62px;--rs:6px"></span>
+              <span style="--rx:28px;--ry:-58px;--rs:5px"></span>
+              <span style="--rx:-38px;--ry:54px;--rs:7px"></span>
+              <span style="--rx:42px;--ry:52px;--rs:6px"></span>
+            </div>
             <div class="boss-final-reveal__medallion" id="boss-final-reveal-svg" aria-hidden="true"></div>
           </div>
           <h2 class="boss-final-reveal__title" id="boss-final-reveal-title">Reliquia de la Brújula Solar y la Gota</h2>
           <p class="boss-final-reveal__idea" id="boss-final-reveal-idea"></p>
+          <div class="boss-final-reveal__theme-notice" id="boss-final-reveal-theme-notice" hidden></div>
           <button type="button" class="boss-intro-curtain__skip boss-final-reveal__skip" id="btn-skip-boss-reveal">
             <span>Toca para ver resumen</span>
             <span class="icon-slot icon-slot--xs" data-icon="chevron-right"></span>
@@ -971,8 +995,9 @@
 
           <!-- PESTAÑA 3: PERFIL -->
           <section class="settings-tab-panel" id="settings-panel-profile" data-settings-panel="profile" role="tabpanel" hidden>
-            <form class="settings-card" id="form-settings-name" novalidate>
-              <label for="input-settings-name" class="input-label">Tu nombre en la historia</label>
+            <form class="settings-card settings-group" id="form-settings-name" novalidate>
+              <p class="settings-card__title">Identidad del Viajero</p>
+              <label for="input-settings-name" class="settings-sub-toggle__label">Tu nombre en la historia</label>
               <p class="settings-card__desc">Los pensadores se dirigirán a ti con este nombre durante el diálogo.</p>
               <div class="settings-name-row">
                 <input type="text" id="input-settings-name" class="text-input" maxlength="24" placeholder="Tu nombre">
@@ -981,10 +1006,16 @@
               <p class="input-error" id="settings-name-error" hidden>Escribe al menos 2 letras.</p>
             </form>
 
-            <div class="settings-card settings-profile-titles-card">
+            <div class="settings-card settings-group">
+              <p class="settings-card__title">Retrato de perfil</p>
+              <p class="settings-card__desc">Elige el emblema o retrato que te acompaña en el Menú Principal.</p>
+              <div class="settings-avatar-grid" id="settings-avatar-grid" role="radiogroup" aria-label="Retrato de perfil"></div>
+            </div>
+
+            <div class="settings-card settings-group settings-profile-titles-card">
               <div class="settings-voice-card__head">
                 <div>
-                  <p class="settings-card__title">Título honorífico equipado</p>
+                  <p class="settings-card__title">Título honorífico</p>
                   <p class="settings-card__desc" id="settings-equipped-title-label">Sin título equipado</p>
                 </div>
                 <button type="button" class="btn btn--secondary btn--sm" id="btn-settings-seals">
@@ -993,6 +1024,16 @@
                 </button>
               </div>
               <div class="settings-titles-grid" id="settings-titles-list"></div>
+            </div>
+
+            <div class="settings-card settings-group settings-menu-themes-card">
+              <div class="settings-voice-card__head">
+                <div>
+                  <p class="settings-card__title">Fondo animado del Menú Principal</p>
+                  <p class="settings-card__desc" id="settings-equipped-theme-label">Activo: Archivo Clásico</p>
+                </div>
+              </div>
+              <div class="menu-themes-grid" id="settings-menu-themes-grid" role="list" aria-label="Fondos animados del Menú Principal"></div>
             </div>
           </section>
 
@@ -1219,6 +1260,7 @@
         <div class="seals-filter-bar" id="seals-filter-bar" role="tablist" aria-label="Filtrar sellos del Archivo">
           <button type="button" class="seals-filter-btn is-active" data-seals-filter="all" role="tab" aria-selected="true">Todos</button>
           <button type="button" class="seals-filter-btn" data-seals-filter="amulets" role="tab" aria-selected="false">Amuletos</button>
+          <button type="button" class="seals-filter-btn" data-seals-filter="themes" role="tab" aria-selected="false">Fondos</button>
           <button type="button" class="seals-filter-btn" data-seals-filter="jefes100" role="tab" aria-selected="false">Jefes 100%</button>
           <button type="button" class="seals-filter-btn" data-seals-filter="unlocked" role="tab" aria-selected="false">Forjados</button>
           <button type="button" class="seals-filter-btn" data-seals-filter="titles" role="tab" aria-selected="false">Títulos</button>

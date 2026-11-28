@@ -11,8 +11,17 @@ const VALID_MODES = new Set(['corta', 'media', 'profunda']);
 const VALID_VOICE_MODES = new Set(['indie', 'speech']);
 const VALID_TEXT_SIZES = new Set(['normal', 'large']);
 const VALID_TYPE_SPEEDS = new Set(['slow', 'normal', 'instant']);
-const VALID_RELIC_TIERS = new Set(['none', 'bronze', 'gold', 'pure-gold']);
-const RELIC_TIER_RANK = { none: 0, bronze: 1, gold: 2, 'pure-gold': 3 };
+const VALID_RELIC_TIERS = new Set(['none', 'bronze', 'silver', 'gold', 'pure-gold']);
+const RELIC_TIER_RANK = { none: 0, bronze: 1, silver: 2, gold: 3, 'pure-gold': 4 };
+const CHAPTER_THEME_MAP = {
+  filosofia_cap01_tales: 'menu_tales',
+  fil_02_heraclito: 'menu_heraclito',
+  fil_03_parmenides: 'menu_parmenides',
+  fil_04_anaximandro: 'menu_anaximandro',
+  fil_05_anaximenes: 'menu_anaximenes',
+  fil_06_pitagoras: 'menu_pitagoras',
+  fil_07_empedocles: 'menu_empedocles'
+};
 
 function clampUnit(val, fallback) {
   if (val === null || val === undefined || val === '' || typeof val === 'boolean') {
@@ -28,12 +37,17 @@ function createDefaultState() {
     version: SCHEMA_VERSION,
     player: {
       name: '',
+      avatarId: 'viajero_clasico',
       aiNoticeAccepted: false,
       tutorialCompleted: false
     },
     achievements: {
       unlocked: {},
       amulets: {},
+      menuThemes: {
+        archivo_clasico: true
+      },
+      equippedMenuTheme: 'archivo_clasico',
       equippedTitle: null,
       stats: {
         termsConsulted: 0,
@@ -135,10 +149,10 @@ function sanitizeChapterRecord(raw) {
   const realUnlocked = Boolean(rawEndings.real);
   const bossMastered100 = Boolean(raw.bossMastered100 || (bossBestScore && bossBestScore.percent >= 100));
   let relicTier = VALID_RELIC_TIERS.has(raw.relicTier) ? raw.relicTier : 'none';
-  if (bossMastered100) {
-    relicTier = 'pure-gold';
-  } else if (relicTier === 'none' && bossBestScore && bossBestScore.percent >= 60) {
-    relicTier = realUnlocked ? 'gold' : 'bronze';
+  if (bossMastered100 && relicTier !== 'pure-gold') {
+    relicTier = 'gold';
+  } else if (relicTier === 'none' && bossBestScore && bossBestScore.total > 0) {
+    relicTier = bossBestScore.percent >= 57 ? 'silver' : 'bronze';
   }
 
   return {
@@ -211,12 +225,35 @@ function sanitizeRootState(parsed) {
     : {};
   const cleanTermsConsulted = Number(rawStats.termsConsulted);
 
+  const rawMenuThemes = (rawAch.menuThemes && typeof rawAch.menuThemes === 'object' && !Array.isArray(rawAch.menuThemes))
+    ? rawAch.menuThemes
+    : {};
+  const cleanMenuThemes = { archivo_clasico: true };
+  for (const [tid, val] of Object.entries(rawMenuThemes)) {
+    if (typeof tid === 'string' && tid.trim() && val) {
+      cleanMenuThemes[tid.trim()] = typeof val === 'string' ? val : true;
+    }
+  }
   const chapters = {};
   for (const [key, val] of Object.entries(rawChapters)) {
     if (typeof key === 'string' && key.trim()) {
-      chapters[key] = sanitizeChapterRecord(val);
+      const chRec = sanitizeChapterRecord(val);
+      chapters[key] = chRec;
+      // Retro-compatibilidad: si el capítulo ya tiene amuleto forjado o buena sintonía (>= 70%), desbloquea su fondo de menú
+      const autoThemeId = CHAPTER_THEME_MAP[key];
+      if (autoThemeId && (chRec.relicTier !== 'none' || chRec.bestSintonia >= 70 || chRec.endingsUnlocked.real)) {
+        if (!cleanMenuThemes[autoThemeId]) {
+          cleanMenuThemes[autoThemeId] = true;
+        }
+      }
     }
   }
+  const rawEquippedTheme = typeof rawAch.equippedMenuTheme === 'string' && rawAch.equippedMenuTheme.trim()
+    ? rawAch.equippedMenuTheme.trim()
+    : 'archivo_clasico';
+  const safeEquippedTheme = (cleanMenuThemes[rawEquippedTheme] || Boolean(rawSettings.testMode))
+    ? rawEquippedTheme
+    : 'archivo_clasico';
 
   const isPreV4 = !Number.isFinite(Number(parsed.version)) || Number(parsed.version) < 4;
   const needsVoiceUpgrade = isPreV4 || rawSettings.voiceSpeechMigrated !== true;
@@ -232,12 +269,17 @@ function sanitizeRootState(parsed) {
     version: SCHEMA_VERSION,
     player: {
       name: typeof rawPlayer.name === 'string' ? rawPlayer.name.trim().slice(0, 24) : '',
+      avatarId: typeof rawPlayer.avatarId === 'string' && rawPlayer.avatarId.trim()
+        ? rawPlayer.avatarId.trim().slice(0, 32)
+        : 'viajero_clasico',
       aiNoticeAccepted: Boolean(rawPlayer.aiNoticeAccepted),
       tutorialCompleted: Boolean(rawPlayer.tutorialCompleted)
     },
     achievements: {
       unlocked: cleanUnlocked,
       amulets: cleanAmulets,
+      menuThemes: cleanMenuThemes,
+      equippedMenuTheme: safeEquippedTheme,
       equippedTitle: typeof rawAch.equippedTitle === 'string' && rawAch.equippedTitle.trim()
         ? rawAch.equippedTitle.trim().slice(0, 40)
         : null,
@@ -365,17 +407,59 @@ class LogosStorage {
     return this.getPlayer();
   }
 
+  setPlayerAvatar(avatarId = 'viajero_clasico') {
+    const cleaned = String(avatarId || 'viajero_clasico').trim().slice(0, 32) || 'viajero_clasico';
+    this.data.player.avatarId = cleaned;
+    this._save();
+    return this.getPlayer();
+  }
+
   getAchievements() {
     const ach = this.data.achievements || createDefaultState().achievements;
     return {
       unlocked: { ...(ach.unlocked || {}) },
       amulets: { ...(ach.amulets || {}) },
+      menuThemes: { archivo_clasico: true, ...(ach.menuThemes || {}) },
+      equippedMenuTheme: ach.equippedMenuTheme || 'archivo_clasico',
       equippedTitle: ach.equippedTitle || null,
       stats: {
         termsConsulted: Number(ach.stats?.termsConsulted || 0),
         mapOpened: Boolean(ach.stats?.mapOpened)
       }
     };
+  }
+
+  unlockMenuTheme(themeId) {
+    if (!themeId || typeof themeId !== 'string') return false;
+    if (!this.data.achievements) {
+      this.data.achievements = createDefaultState().achievements;
+    }
+    if (!this.data.achievements.menuThemes) {
+      this.data.achievements.menuThemes = { archivo_clasico: true };
+    }
+    if (this.data.achievements.menuThemes[themeId]) return false;
+    this.data.achievements.menuThemes[themeId] = new Date().toISOString();
+    this._save();
+    return true;
+  }
+
+  getUnlockedMenuThemes() {
+    return { archivo_clasico: true, ...(this.data.achievements?.menuThemes || {}) };
+  }
+
+  setEquippedMenuTheme(themeId = 'archivo_clasico', { allowPreview = false } = {}) {
+    if (!this.data.achievements) {
+      this.data.achievements = createDefaultState().achievements;
+    }
+    const unlocked = this.getUnlockedMenuThemes();
+    const target = (themeId && (unlocked[themeId] || allowPreview)) ? themeId : 'archivo_clasico';
+    this.data.achievements.equippedMenuTheme = target;
+    this._save();
+    return target;
+  }
+
+  getEquippedMenuTheme() {
+    return this.data.achievements?.equippedMenuTheme || 'archivo_clasico';
   }
 
   unlockAmulet(amuletId, chapterId, tier = 'bronze') {
@@ -573,15 +657,17 @@ class LogosStorage {
       changed = true;
     }
 
-    const nextTier = VALID_RELIC_TIERS.has(tier) ? tier : (percent >= 100 ? 'pure-gold' : (passed ? 'bronze' : 'none'));
+    const nextTier = VALID_RELIC_TIERS.has(tier) ? tier : (percent >= 100 ? 'gold' : (passed ? 'silver' : 'bronze'));
     if ((RELIC_TIER_RANK[nextTier] || 0) > (RELIC_TIER_RANK[rec.relicTier] || 0)) {
       rec.relicTier = nextTier;
       changed = true;
     }
 
-    if (percent >= 100 && !rec.bossMastered100) {
+    if (percent >= 100 && (nextTier === 'gold' || nextTier === 'pure-gold') && !rec.bossMastered100) {
       rec.bossMastered100 = true;
-      rec.relicTier = 'pure-gold';
+      if ((RELIC_TIER_RANK[rec.relicTier] || 0) < RELIC_TIER_RANK.gold) {
+        rec.relicTier = 'gold';
+      }
       changed = true;
     }
 

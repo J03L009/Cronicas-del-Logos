@@ -1650,10 +1650,12 @@ class LogosAudio {
       ending_malo: { notes: [293.66, 261.63, 220], dur: 0.68, vol: 0.036, wave: 'sine', step: 0.115, cutoff: 1050, space: true },
       achievement_unlock: { notes: [392, 493.88, 587.33, 783.99], dur: 0.66, vol: 0.034, wave: 'triangle', step: 0.072, cutoff: 2100, space: true },
       boss_intro: { notes: [196, 293.66, 392, 587.33], dur: 0.85, vol: 0.038, wave: 'triangle', step: 0.09, cutoff: 1650, space: true },
-      relic_crack: { notes: [220, 174.61], dur: 0.28, vol: 0.032, wave: 'sine', step: 0.07, cutoff: 780 },
-      relic_complete_bronze: { notes: [293.66, 369.99, 440], dur: 0.68, vol: 0.036, wave: 'triangle', step: 0.085, cutoff: 1750, space: true },
-      relic_complete_gold: { notes: [293.66, 440, 554.37, 659.25], dur: 0.82, vol: 0.04, wave: 'triangle', step: 0.088, cutoff: 2200, space: true },
-      relic_complete_pure: { notes: [293.66, 440, 587.33, 739.99, 880], dur: 0.96, vol: 0.044, wave: 'triangle', step: 0.082, cutoff: 2600, space: true }
+      relic_crack: { notes: [196, 155.56, 130.81], dur: 0.34, vol: 0.036, wave: 'triangle', step: 0.06, cutoff: 620 },
+      boss_defeat_solemn: { notes: [293.66, 261.63, 233.08, 174.61], dur: 0.92, vol: 0.042, wave: 'triangle', step: 0.145, cutoff: 860, space: true },
+      relic_complete_bronze: { notes: [293.66, 369.99, 440, 587.33], dur: 0.78, vol: 0.04, wave: 'triangle', step: 0.085, cutoff: 1850, space: true },
+      relic_complete_silver: { notes: [329.63, 440, 523.25, 659.25], dur: 0.88, vol: 0.042, wave: 'triangle', step: 0.084, cutoff: 2150, space: true },
+      relic_complete_gold: { notes: [293.66, 440, 554.37, 659.25, 880], dur: 0.94, vol: 0.044, wave: 'triangle', step: 0.084, cutoff: 2350, space: true },
+      relic_complete_pure: { notes: [293.66, 440, 587.33, 739.99, 880, 1174.66], dur: 1.15, vol: 0.048, wave: 'triangle', step: 0.076, cutoff: 2800, space: true }
     };
 
     const p = presets[type] || presets.advance;
@@ -1683,43 +1685,75 @@ class LogosAudio {
   }
 
   /**
-   * SFX táctil y distintivo al fracturar/liberar una pieza del obstáculo del Jefe Final
-   * según el material del pensador, sin interrumpir jamás la voz en curso.
+   * SFX táctil y contundente al cincelar una placa de piedra opaca del Jefe Final:
+   * golpe seco de cincel sobre roca (ruido filtrado + cuerpo grave) seguido de un
+   * matiz metálico en crescendo según los tramos liberados.
    */
-  playBossBreakSfx(breakStageType = 'coastal_limestone', stepNumber = 1) {
+  playBossBreakSfx(breakStageType = 'coastal_limestone', stepNumber = 1, totalSteps = 6) {
     if (this.mutedAll || !this.sfxEnabled || this.sfxVolume <= 0.01) return;
     const ctx = this._ensureContext();
     if (!ctx || ctx.state !== 'running') return;
 
     const materialProfiles = {
-      coastal_limestone: { base: [260, 392, 523.25], wave: 'triangle', cutoff: 1750, crackHz: 185 },
-      igneous_slag: { base: [220, 329.63, 493.88], wave: 'sawtooth', cutoff: 1350, crackHz: 145 },
-      marble_illusion: { base: [311.13, 466.16, 622.25], wave: 'triangle', cutoff: 2200, crackHz: 240 },
-      celestial_rings: { base: [293.66, 440, 659.25], wave: 'sine', cutoff: 2400, crackHz: 210 },
-      wind_rock: { base: [349.23, 523.25, 698.46], wave: 'sine', cutoff: 2350, crackHz: 260 },
-      harmonic_lattice: { base: [329.63, 493.88, 659.25], wave: 'triangle', cutoff: 2500, crackHz: 220 },
-      four_root_locks: { base: [246.94, 369.99, 554.37], wave: 'triangle', cutoff: 1950, crackHz: 170 }
+      coastal_limestone: { base: [293.66, 440, 587.33], wave: 'triangle', cutoff: 1900, crackHz: 195, noiseHz: 1550 },
+      igneous_slag: { base: [246.94, 369.99, 554.37], wave: 'sawtooth', cutoff: 1450, crackHz: 150, noiseHz: 1150 },
+      marble_illusion: { base: [329.63, 493.88, 659.25], wave: 'triangle', cutoff: 2350, crackHz: 255, noiseHz: 2050 },
+      celestial_rings: { base: [293.66, 440, 659.25], wave: 'sine', cutoff: 2450, crackHz: 215, noiseHz: 1750 },
+      wind_rock: { base: [349.23, 523.25, 698.46], wave: 'sine', cutoff: 2350, crackHz: 260, noiseHz: 1850 },
+      harmonic_lattice: { base: [329.63, 493.88, 659.25], wave: 'triangle', cutoff: 2600, crackHz: 230, noiseHz: 1950 },
+      four_root_locks: { base: [261.63, 392.0, 587.33], wave: 'triangle', cutoff: 2050, crackHz: 175, noiseHz: 1400 }
     };
 
     const prof = materialProfiles[breakStageType] || materialProfiles.coastal_limestone;
-    const stepShift = Math.pow(1.059463, Math.min(6, Math.max(0, (Number(stepNumber) || 1) - 1)));
+    const stepIdx = Math.min(6, Math.max(0, (Number(stepNumber) || 1) - 1));
+    const ratio = Math.min(1, (Number(stepNumber) || 1) / Math.max(2, Number(totalSteps) || 6));
+    const stepShift = Math.pow(1.059463, stepIdx);
+    const crescendoGain = 0.032 + ratio * 0.022;
     const now = ctx.currentTime;
 
-    // 1. Impacto potente de martillo / cincel sobre piedra
+    // 1A. Golpe seco de piedra fracturándose (ruido filtrado pasa-banda de 95 ms)
+    try {
+      const sampleCount = Math.floor(ctx.sampleRate * 0.11);
+      const noiseBuf = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
+      const data = noiseBuf.getChannelData(0);
+      for (let i = 0; i < sampleCount; i += 1) {
+        const env = Math.pow(1 - i / sampleCount, 2.2);
+        data[i] = (Math.random() * 2 - 1) * env;
+      }
+      const noiseSrc = ctx.createBufferSource();
+      noiseSrc.buffer = noiseBuf;
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(prof.noiseHz, now);
+      bp.Q.value = 1.4;
+      const nGain = ctx.createGain();
+      nGain.gain.setValueAtTime(0.0001, now);
+      nGain.gain.linearRampToValueAtTime(0.088, now + 0.004);
+      nGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.105);
+      noiseSrc.connect(bp);
+      bp.connect(nGain);
+      nGain.connect(this.sfxBus);
+      noiseSrc.start(now);
+      noiseSrc.stop(now + 0.115);
+    } catch {
+      // Fallback seguro si el navegador restringe createBuffer
+    }
+
+    // 1B. Cuerpo grave de impacto de cincel/martillo sobre roca
     const crackOsc = ctx.createOscillator();
     const crackGain = ctx.createGain();
     crackOsc.type = 'triangle';
-    crackOsc.frequency.setValueAtTime(prof.crackHz * 1.65, now);
-    crackOsc.frequency.exponentialRampToValueAtTime(prof.crackHz * 0.42, now + 0.11);
+    crackOsc.frequency.setValueAtTime(prof.crackHz * 1.8, now);
+    crackOsc.frequency.exponentialRampToValueAtTime(prof.crackHz * 0.36, now + 0.095);
     crackGain.gain.setValueAtTime(0.0001, now);
-    crackGain.gain.linearRampToValueAtTime(0.056, now + 0.007);
-    crackGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.13);
+    crackGain.gain.linearRampToValueAtTime(0.068, now + 0.005);
+    crackGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
     crackOsc.connect(crackGain);
     crackGain.connect(this.sfxBus);
     crackOsc.start(now);
-    crackOsc.stop(now + 0.15);
+    crackOsc.stop(now + 0.14);
 
-    // 2. Acorde armónico resonante al revelar bronce/oro bajo la piedra
+    // 2. Matiz metálico resonante en crescendo al quedar descubierto el amuleto
     prof.base.forEach((f, idx) => {
       const osc = ctx.createOscillator();
       const filter = ctx.createBiquadFilter();
@@ -1727,18 +1761,76 @@ class LogosAudio {
       osc.type = idx === 2 ? 'sine' : prof.wave;
       osc.frequency.value = f * stepShift;
       filter.type = 'lowpass';
-      filter.frequency.value = prof.cutoff;
-      const t = now + 0.025 + idx * 0.045;
+      filter.frequency.value = prof.cutoff + ratio * 550;
+      const t = now + 0.032 + idx * 0.044;
       gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.linearRampToValueAtTime(0.036, t + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.46);
+      gain.gain.linearRampToValueAtTime(crescendoGain, t + 0.014);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.52);
 
       osc.connect(filter);
       filter.connect(gain);
       gain.connect(this.sfxBus);
       if (this.spaceSend) gain.connect(this.spaceSend);
       osc.start(t);
-      osc.stop(t + 0.5);
+      osc.stop(t + 0.56);
+    });
+  }
+
+  /**
+   * Golpe torcido / fractura en falso al fallar una pregunta del Jefe Final.
+   */
+  playBossMissSfx() {
+    if (this.mutedAll || !this.sfxEnabled || this.sfxVolume <= 0.01) return;
+    const ctx = this._ensureContext();
+    if (!ctx || ctx.state !== 'running') return;
+    const now = ctx.currentTime;
+
+    // Ruido sordo de piedra golpeada en falso
+    try {
+      const sampleCount = Math.floor(ctx.sampleRate * 0.12);
+      const buf = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < sampleCount; i += 1) {
+        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / sampleCount, 1.8);
+      }
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'bandpass';
+      lp.frequency.setValueAtTime(420, now);
+      lp.Q.value = 1.6;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(0.072, now + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.115);
+      src.connect(lp);
+      lp.connect(g);
+      g.connect(this.sfxBus);
+      src.start(now);
+      src.stop(now + 0.13);
+    } catch {
+      // noop
+    }
+
+    // Dos golpes graves descendentes apagados
+    [174.61, 138.59].forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now + idx * 0.075);
+      osc.frequency.exponentialRampToValueAtTime(freq * 0.84, now + idx * 0.075 + 0.24);
+      filter.type = 'lowpass';
+      filter.frequency.value = 540;
+      const t = now + idx * 0.075;
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.linearRampToValueAtTime(0.044, t + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(this.sfxBus);
+      osc.start(t);
+      osc.stop(t + 0.31);
     });
   }
 

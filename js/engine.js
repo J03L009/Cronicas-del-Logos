@@ -42,16 +42,26 @@ import {
   renderParchmentQuoteHtml
 } from './achievements.js';
 import {
+  evaluateBossAmuletOutcome,
   getAllBossAmulets,
   getBossArenaConfig,
   renderAmuletSvg,
   renderBossBreakStageSvg,
   renderBossIntroEmblemSvg,
   renderBossParticlesHtml,
+  renderDefeatBuriedSealSvg,
   renderGrandSealSvg,
   renderRelicSvg,
   toRomanFragment
 } from './boss.js';
+import {
+  MENU_THEMES,
+  PROFILE_AVATARS,
+  getMenuThemeById,
+  getMenuThemeForChapter,
+  getProfileAvatarById,
+  renderAnimatedMenuThemeMarkup
+} from './menuThemes.js';
 import { renderDiegeticExample, resolveDiegeticExampleForNode } from './examples.js';
 import { TutorialController } from './tutorial.js';
 import {
@@ -245,8 +255,8 @@ class LogosEngine {
     this._populateNarratorVoiceSelect();
 
     const coverArt = renderEditorialCoverMarkup();
-    this.dom.titleBgArt.innerHTML = coverArt;
     this.dom.welcomeBgArt.innerHTML = coverArt;
+    this._applyTitleMenuTheme();
     if (this.dom.joniaBannerArt) {
       this.dom.joniaBannerArt.innerHTML = `
         <div class="jonia-feature-card__crest" aria-hidden="true">
@@ -374,6 +384,7 @@ class LogosEngine {
       joniaCardTitle: q('jonia-card-title'),
       joniaCardSub: q('jonia-card-sub'),
       playerNameBar: q('player-name-bar'),
+      titlePlayerAvatar: q('title-player-avatar'),
       titlePlayerName: q('title-player-name'),
       titlePlayerHonorific: q('title-player-honorific'),
       btnEditNameInline: q('btn-edit-name-inline'),
@@ -519,16 +530,23 @@ class LogosEngine {
       bossFinalRevealSvg: q('boss-final-reveal-svg'),
       bossFinalRevealTitle: q('boss-final-reveal-title'),
       bossFinalRevealIdea: q('boss-final-reveal-idea'),
+      bossFinalRevealThemeNotice: q('boss-final-reveal-theme-notice'),
       btnSkipBossReveal: q('btn-skip-boss-reveal'),
       bossVerdictModal: q('boss-verdict-modal'),
       bossVerdictBackdrop: q('boss-verdict-backdrop'),
       bossVerdictCard: q('boss-verdict-card'),
+      bossVerdictVisual: q('boss-verdict-visual'),
       bossVerdictHeader: q('boss-verdict-header'),
       bossVerdictIcon: q('boss-verdict-icon'),
       bossVerdictTitle: q('boss-verdict-title'),
       bossVerdictPill: q('boss-verdict-pill'),
       bossVerdictBody: q('boss-verdict-body'),
       btnBossVerdictContinue: q('btn-boss-verdict-continue'),
+      btnBossVerdictSecondary: q('btn-boss-verdict-secondary'),
+      btnBossEquipMenuTheme: q('btn-boss-equip-menu-theme'),
+      settingsAvatarGrid: q('settings-avatar-grid'),
+      settingsMenuThemesGrid: q('settings-menu-themes-grid'),
+      settingsEquippedThemeLabel: q('settings-equipped-theme-label'),
       bossIntroCurtain: q('boss-intro-curtain'),
       bossIntroEmblem: q('boss-intro-emblem'),
       bossIntroKicker: q('boss-intro-kicker'),
@@ -1155,6 +1173,9 @@ class LogosEngine {
         this._syncVoicePlaybackButtons();
         this._populateNarratorVoiceSelect();
         this._renderSettingsTitles();
+        this._renderSettingsAvatars();
+        this._renderSettingsMenuThemes();
+        this._applyTitleMenuTheme();
         this._refreshPlayerIdentity();
         this._refreshTitleStats();
         this._renderSelectorCurrentView();
@@ -1243,6 +1264,7 @@ class LogosEngine {
       this.dom.btnToggleTestMode.setAttribute('aria-checked', String(next));
       audio.playSfx('choice');
       this._renderSelectorCurrentView();
+      this._renderSettingsMenuThemes();
       this._showGlobalToast(next ? 'Modo de prueba activado' : 'Progresión cronológica restaurada');
     });
 
@@ -1465,9 +1487,31 @@ class LogosEngine {
         this._confirmBossVerdictModal();
       });
     }
+    if (this.dom.btnBossVerdictSecondary) {
+      this.dom.btnBossVerdictSecondary.addEventListener('click', () => {
+        this._confirmBossVerdictSecondary();
+      });
+    }
     if (this.dom.bossVerdictBackdrop) {
       this.dom.bossVerdictBackdrop.addEventListener('click', () => {
-        this._confirmBossVerdictModal();
+        if (this._bossVerdictSecondaryFn) {
+          this._confirmBossVerdictSecondary();
+        } else {
+          this._confirmBossVerdictModal();
+        }
+      });
+    }
+    if (this.dom.btnBossEquipMenuTheme) {
+      this.dom.btnBossEquipMenuTheme.addEventListener('click', () => {
+        const themeId = this.dom.btnBossEquipMenuTheme.getAttribute('data-theme-id');
+        if (!themeId) return;
+        const theme = getMenuThemeById(themeId);
+        storage.setEquippedMenuTheme(themeId);
+        this._applyTitleMenuTheme();
+        audio.playSfx('choice');
+        this._showGlobalToast(`Fondo de Menú equipado: ${theme.title}`);
+        const lbl = this.dom.btnBossEquipMenuTheme.querySelector('span:last-child');
+        if (lbl) lbl.textContent = 'Fondo equipado en Menú';
       });
     }
     if (this.dom.bossVerdictBody) {
@@ -1649,12 +1693,33 @@ class LogosEngine {
     return String(text).replace(/\{nombre\}/g, this._getPlayerName());
   }
 
+  _applyTitleMenuTheme(overrideThemeId = null) {
+    if (!this.dom.titleBgArt) return;
+    const themeId = overrideThemeId || storage.getEquippedMenuTheme() || 'archivo_clasico';
+    this.dom.titleBgArt.innerHTML = renderAnimatedMenuThemeMarkup(themeId);
+    const titleScreen = document.getElementById(SCREEN_IDS.TITLE);
+    if (titleScreen) {
+      titleScreen.setAttribute('data-menu-theme', themeId);
+    }
+  }
+
   _refreshPlayerIdentity() {
-    const name = storage.getPlayer().name;
+    const player = storage.getPlayer();
+    const name = player.name;
+    const avatar = getProfileAvatarById(player.avatarId);
     const ach = storage.getAchievements();
     const unlockedCount = Object.keys(ach.unlocked || {}).length;
     if (this.dom.statSealsCount) {
       this.dom.statSealsCount.textContent = `${unlockedCount}/${ARCHIVE_SEALS.length}`;
+    }
+    if (this.dom.titlePlayerAvatar) {
+      if (avatar && avatar.src) {
+        this.dom.titlePlayerAvatar.innerHTML = `<img src="${avatar.src}" alt="" class="player-avatar-chip__img" decoding="async" draggable="false"/>`;
+        this.dom.titlePlayerAvatar.classList.add('has-photo');
+      } else {
+        this.dom.titlePlayerAvatar.innerHTML = `<span class="icon-slot icon-slot--xs">${getIcon('user')}</span>`;
+        this.dom.titlePlayerAvatar.classList.remove('has-photo');
+      }
     }
     if (this.dom.settingsVoiceDualDesc) {
       this.dom.settingsVoiceDualDesc.textContent = name
@@ -1856,12 +1921,12 @@ class LogosEngine {
           storage.unlockAmulet(cfg.amuletId, cfg.chapterId, tier);
         }
         const isUnlocked = tier !== 'none';
-        const tierLabel = tier === 'pure-gold'
-          ? '100% Oro Puro'
-          : tier === 'gold'
-            ? 'Forjado en Oro'
+        const tierLabel = (tier === 'pure-gold' || tier === 'gold')
+          ? 'Oro'
+          : tier === 'silver'
+            ? 'Plata'
             : tier === 'bronze'
-              ? 'Forjado en Bronce'
+              ? 'Bronce'
               : 'Sellado';
 
         const card = document.createElement('article');
@@ -1883,6 +1948,55 @@ class LogosEngine {
             <span class="seal-card__reward-label"><strong>Obstáculo de prueba:</strong> ${cfg.obstacleName}</span>
           </div>
         `;
+        this.dom.sealsList.appendChild(card);
+      });
+      return;
+    }
+
+    // Pestaña dedicada de Fondos Animados del Menú Principal
+    if (this.sealsFilter === 'themes') {
+      const unlockedThemes = storage.getUnlockedMenuThemes();
+      const equippedId = storage.getEquippedMenuTheme();
+      const testMode = Boolean(storage.getSettings().testMode);
+      this.dom.sealsList.innerHTML = '';
+
+      MENU_THEMES.forEach((theme) => {
+        const isUnlocked = Boolean(theme.defaultUnlocked || unlockedThemes[theme.id] || testMode);
+        const isEquipped = equippedId === theme.id;
+        const card = document.createElement('article');
+        card.className = `seal-card theme-seal-card ${isUnlocked ? 'seal-card--unlocked' : 'seal-card--locked'}${isEquipped ? ' is-equipped' : ''}`;
+        card.style.setProperty('--seal-accent', theme.accent || '#D4AF37');
+        card.innerHTML = `
+          <div class="theme-seal-card__thumb${isUnlocked ? '' : ' is-locked'}">
+            <img src="${theme.src}" alt="" decoding="async" draggable="false"/>
+            ${isUnlocked ? '' : `<span class="theme-seal-card__lock">${getIcon('lock')}</span>`}
+            ${isEquipped ? '<span class="theme-seal-card__active-tag">Equipado</span>' : ''}
+          </div>
+          <div class="seal-card__info">
+            <div class="seal-card__meta-row">
+              <span class="seal-card__cat">${theme.philosopher}</span>
+              <span class="seal-card__state ${isUnlocked ? 'seal-card__state--open' : 'seal-card__state--locked'}">${isEquipped ? 'Activo' : (isUnlocked ? 'Desbloqueado' : 'Bloqueado')}</span>
+            </div>
+            <h3 class="seal-card__title">${theme.title}</h3>
+            <p class="seal-card__desc">${isUnlocked ? theme.subtitle : theme.unlockHint}</p>
+            ${isUnlocked ? `
+              <button type="button" class="btn ${isEquipped ? 'btn--secondary' : 'btn--gold-solid'} btn--sm theme-equip-btn" data-equip-theme="${theme.id}" ${isEquipped ? 'disabled' : ''}>
+                <span>${isEquipped ? 'Fondo activo en Menú' : 'Equipar en Menú'}</span>
+              </button>
+            ` : ''}
+          </div>
+        `;
+        const btn = card.querySelector('[data-equip-theme]');
+        if (btn && !isEquipped) {
+          btn.addEventListener('click', () => {
+            storage.setEquippedMenuTheme(theme.id, { allowPreview: testMode });
+            this._applyTitleMenuTheme();
+            this._renderSealsModal();
+            this._renderSettingsMenuThemes();
+            audio.playSfx('choice');
+            this._showGlobalToast(`Fondo equipado: ${theme.title}`);
+          });
+        }
         this.dom.sealsList.appendChild(card);
       });
       return;
@@ -2091,6 +2205,81 @@ class LogosEngine {
     });
   }
 
+  _renderSettingsAvatars() {
+    if (!this.dom.settingsAvatarGrid) return;
+    const currentId = storage.getPlayer().avatarId || 'viajero_clasico';
+    this.dom.settingsAvatarGrid.innerHTML = '';
+
+    PROFILE_AVATARS.forEach((av) => {
+      const selected = av.id === currentId;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `settings-avatar-btn${selected ? ' is-selected' : ''}`;
+      btn.setAttribute('role', 'radio');
+      btn.setAttribute('aria-checked', String(selected));
+      btn.setAttribute('aria-label', av.label);
+      btn.title = av.label;
+      btn.innerHTML = av.src
+        ? `<img src="${av.src}" alt="" class="settings-avatar-btn__img" decoding="async" draggable="false"/>`
+        : `<span class="icon-slot">${getIcon('user')}</span>`;
+      btn.addEventListener('click', () => {
+        storage.setPlayerAvatar(av.id);
+        this._refreshPlayerIdentity();
+        this._renderSettingsAvatars();
+        audio.playSfx('choice');
+        this._showGlobalToast(`Retrato actualizado: ${av.label}`);
+      });
+      this.dom.settingsAvatarGrid.appendChild(btn);
+    });
+  }
+
+  _renderSettingsMenuThemes() {
+    if (!this.dom.settingsMenuThemesGrid) return;
+    const unlockedMap = storage.getUnlockedMenuThemes();
+    const equippedId = storage.getEquippedMenuTheme();
+    const testMode = Boolean(storage.getSettings().testMode);
+    const activeTheme = getMenuThemeById(equippedId);
+
+    if (this.dom.settingsEquippedThemeLabel) {
+      const unlockedCount = MENU_THEMES.filter((t) => t.defaultUnlocked || unlockedMap[t.id]).length;
+      this.dom.settingsEquippedThemeLabel.textContent = `Activo: ${activeTheme.title} · ${unlockedCount} de ${MENU_THEMES.length} desbloqueados`;
+    }
+
+    this.dom.settingsMenuThemesGrid.innerHTML = '';
+    MENU_THEMES.forEach((theme) => {
+      const isUnlocked = Boolean(theme.defaultUnlocked || unlockedMap[theme.id] || testMode);
+      const isEquipped = equippedId === theme.id;
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = `menu-theme-tile${isEquipped ? ' is-equipped' : ''}${isUnlocked ? '' : ' is-locked'}`;
+      card.setAttribute('role', 'listitem');
+      card.setAttribute('data-theme-id', theme.id);
+      card.disabled = !isUnlocked;
+      card.style.setProperty('--tile-accent', theme.accent || '#D4AF37');
+      card.innerHTML = `
+        <span class="menu-theme-tile__preview">
+          <img src="${theme.src}" alt="" decoding="async" draggable="false"/>
+          ${isUnlocked ? '' : `<span class="menu-theme-tile__lock" aria-hidden="true">${getIcon('lock')}</span>`}
+          ${isEquipped ? '<span class="menu-theme-tile__badge">Activo</span>' : ''}
+        </span>
+        <span class="menu-theme-tile__meta">
+          <strong class="menu-theme-tile__title">${theme.title}</strong>
+          <span class="menu-theme-tile__sub">${isUnlocked ? theme.philosopher : theme.unlockHint}</span>
+        </span>
+      `;
+      if (isUnlocked) {
+        card.addEventListener('click', () => {
+          storage.setEquippedMenuTheme(theme.id, { allowPreview: testMode });
+          this._applyTitleMenuTheme();
+          this._renderSettingsMenuThemes();
+          audio.playSfx('choice');
+          this._showGlobalToast(`Fondo del Menú Principal: ${theme.title}`);
+        });
+      }
+      this.dom.settingsMenuThemesGrid.appendChild(card);
+    });
+  }
+
   _toggleAutoAdvanceSetting({ fromVn = false } = {}) {
     const next = !Boolean(storage.getSettings().voiceAutoAdvance);
     storage.updateSettings({ voiceAutoAdvance: next });
@@ -2167,6 +2356,7 @@ class LogosEngine {
     this._syncVolumeSliders(settings);
     this._syncAudioButtons();
     this._syncVoicePlaybackButtons();
+    this._applyTitleMenuTheme();
     this._refreshPlayerIdentity();
     this._refreshTitleStats();
     this._renderSelectorCurrentView();
@@ -2277,6 +2467,8 @@ class LogosEngine {
     this._syncVolumeSliders(settings);
     this._applyReadingComfort(settings);
     this._renderSettingsTitles();
+    this._renderSettingsAvatars();
+    this._renderSettingsMenuThemes();
     if (this.dom.settingsResetConfirm) this.dom.settingsResetConfirm.hidden = true;
     this.dom.btnToggleSfx.setAttribute('aria-checked', String(settings.sfxEnabled !== false));
     this.dom.btnToggleTestMode.setAttribute('aria-checked', String(Boolean(settings.testMode)));
@@ -3575,12 +3767,12 @@ class LogosEngine {
         ? '<span class="chapter-state-tag">Próximamente</span>'
         : lockedByChronology
           ? `<span class="chapter-state-tag"><span class="icon-slot icon-slot--xs">${getIcon('lock')}</span>Bloqueado</span>`
-          : isMastered100
-            ? `<span class="chapter-relic-badge chapter-relic-badge--gold" title="Reliquia de Oro Puro · Prueba Final al 100%">${renderRelicSvg(cap.id, [], { tier: 'pure-gold' })}<span>100% Oro</span></span>`
-            : rec.relicTier === 'gold'
-              ? `<span class="chapter-relic-badge chapter-relic-badge--silver" title="Reliquia de Oro forjada">${renderRelicSvg(cap.id, ['forged', 'forged', 'forged', 'forged'], { tier: 'gold' })}<span>Reliquia</span></span>`
+          : isMastered100 || rec.relicTier === 'gold'
+            ? `<span class="chapter-relic-badge chapter-relic-badge--gold" title="Amuleto de Oro forjado">${renderRelicSvg(cap.id, [], { tier: 'gold' })}<span>Oro</span></span>`
+            : rec.relicTier === 'silver'
+              ? `<span class="chapter-relic-badge chapter-relic-badge--silver" title="Amuleto de Plata forjado">${renderRelicSvg(cap.id, [], { tier: 'silver' })}<span>Plata</span></span>`
               : rec.relicTier === 'bronze'
-                ? `<span class="chapter-relic-badge chapter-relic-badge--bronze" title="Reliquia de Bronce forjada">${renderRelicSvg(cap.id, ['forged', 'forged', 'cracked', 'forged'], { tier: 'bronze' })}<span>Bronce</span></span>`
+                ? `<span class="chapter-relic-badge chapter-relic-badge--bronze" title="Amuleto de Bronce forjado">${renderRelicSvg(cap.id, [], { tier: 'bronze' })}<span>Bronce</span></span>`
                 : sigSeal
                   ? `<span class="chapter-seal-chip" title="Sello forjado: ${sigSeal.title}">${sigSeal.svg}<span>${sigSeal.title}</span></span>`
                   : cap.incluyeEscenaExtra
@@ -4869,6 +5061,12 @@ class LogosEngine {
     this.vn.endingType = endingType;
 
     storage.recordEnding(this.activeChapter.id, endingType, this.vn.sintonia);
+    if (this.vn.sintonia >= 70 || endingType === 'real') {
+      const themeCfg = getMenuThemeForChapter(this.activeChapter.id);
+      if (themeCfg && storage.unlockMenuTheme(themeCfg.id)) {
+        this._showGlobalToast(`Fondo animado desbloqueado: ${themeCfg.title}`);
+      }
+    }
     this._checkAchievements();
     audio.playSfx(`ending_${endingType}`);
     audio.setAmbient(`final_${endingType}`);
@@ -5056,6 +5254,7 @@ class LogosEngine {
   startBossExam(readingMode = null) {
     if (!this.activeChapter || !this.activeChapter.jefe_final) return;
 
+    this._hideMicroTip();
     this._dismissBossIntroCurtain({ speakFirst: false });
     this._dismissBossFinalReveal({ showResult: false });
     this._closeBossVerdictModal();
@@ -5097,7 +5296,7 @@ class LogosEngine {
     // Atmósfera de arena: fondo pictórico con contraste dramático, acento y 14 partículas elementales
     if (this.dom.screenBoss) {
       this.dom.screenBoss.style.setProperty('--boss-accent', bossCfg.accent || '#D4AF37');
-      this.dom.screenBoss.classList.remove('boss-tier--bronze', 'boss-tier--gold', 'boss-tier--pure-gold');
+      this.dom.screenBoss.classList.remove('boss-tier--bronze', 'boss-tier--silver', 'boss-tier--gold', 'boss-tier--pure-gold', 'boss-state--defeat', 'is-miss-vignette');
     }
     const bgCfg = resolveBackgroundConfig(this.activeChapter.escenarioInicial, this.activeChapter.id);
     if (this.dom.bossArenaBgImg) {
@@ -5188,7 +5387,6 @@ class LogosEngine {
       curtain.classList.remove('is-leaving');
       if (speakFirst && wasActive && this.currentScreen === SCREEN_IDS.BOSS) {
         this._speakCurrentBossQuestion();
-        this._showMicroTip('boss_start', 'Cada acierto forja un fragmento de la Reliquia');
       }
     }, 240);
   }
@@ -5263,8 +5461,10 @@ class LogosEngine {
     this.dom.playerHpFill.style.width = `${Math.max(0, this.boss.playerHp)}%`;
     this.dom.playerHpText.textContent = `${Math.max(0, Math.round(this.boss.playerHp))}%`;
 
-    this.dom.bossExamTag.textContent = q.categoria || 'Dialéctica';
-    this.dom.bossExamTopic.textContent = q.tema || '';
+    // Cero pistas en el Jefe Final: etiqueta neutral sin revelar concepto ni escena
+    this.dom.bossExamTag.textContent = `Desafío ${toRomanFragment(this.boss.index + 1)}`;
+    this.dom.bossExamTopic.textContent = '';
+    this.dom.bossExamTopic.hidden = true;
     const enunciado = this._interpolatePlain(q.enunciado);
     this.dom.bossQuestionText.textContent = enunciado;
     this.dom.bossFeedback.hidden = true;
@@ -5323,7 +5523,7 @@ class LogosEngine {
       this.boss.lastChangedIdx = this.boss.index;
       this.boss.lastAction = 'strike';
       updateCharacterExpression(this.dom.bossAvatar, bossCharId, 'solemne');
-      audio.playBossBreakSfx(bossCfg.breakStageType, this.boss.correct);
+      audio.playBossBreakSfx(bossCfg.breakStageType, this.boss.correct, total);
       this._showBossForgePill(`${bossCfg.breakVerb} · ${romanFrag}`, 'forged');
       this.dom.bossFeedbackHeader.className = 'boss-feedback__header boss-feedback__header--ok';
       this.dom.bossFeedbackHeader.innerHTML = `<span class="icon-slot icon-slot--xs">${getIcon('check')}</span><span>Criterio firme · ${bossCfg.breakVerb} (${romanFrag})</span>`;
@@ -5333,7 +5533,15 @@ class LogosEngine {
       this.boss.lastChangedIdx = this.boss.index;
       this.boss.lastAction = 'rebound';
       updateCharacterExpression(this.dom.bossAvatar, bossCharId, 'serio');
-      audio.playSfx('relic_crack');
+      audio.playBossMissSfx();
+      if (this.dom.screenBoss) {
+        this.dom.screenBoss.classList.remove('is-miss-vignette');
+        void this.dom.screenBoss.offsetWidth;
+        this.dom.screenBoss.classList.add('is-miss-vignette');
+        window.setTimeout(() => {
+          if (this.dom.screenBoss) this.dom.screenBoss.classList.remove('is-miss-vignette');
+        }, 460);
+      }
       this._showBossForgePill(`${bossCfg.obstacleName} resiste`, 'cracked');
       this.dom.bossFeedbackHeader.className = 'boss-feedback__header boss-feedback__header--err';
       this.dom.bossFeedbackHeader.innerHTML = `<span class="icon-slot icon-slot--xs">${getIcon('alert')}</span><span>Argumento impreciso · Tramo sin cincelar</span>`;
@@ -5351,7 +5559,10 @@ class LogosEngine {
     this._discoverTermsFromHtml(explanationHtml);
 
     const isLast = this.boss.index >= total - 1;
-    const nextLabel = isLast ? 'Forjar Reliquia Final' : 'Siguiente Desafío';
+    const hasFinalDecisive = Boolean(this.activeChapter && CHAPTER_NARRATIVE_THREADS[this.activeChapter.id]?.contraste);
+    const nextLabel = isLast
+      ? (hasFinalDecisive ? 'Pregunta Final Decisiva' : 'Forjar Reliquia Final')
+      : 'Siguiente Desafío';
     this.dom.btnBossNext.querySelector('span').textContent = nextLabel;
 
     this.dom.bossFeedback.hidden = true;
@@ -5439,9 +5650,9 @@ class LogosEngine {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'contraste-concept-btn';
+      // Sin pista de autor/capítulo en las opciones de la pregunta final decisiva
       btn.innerHTML = `
         <span class="contraste-concept-btn__title">${item.termino}</span>
-        <span class="contraste-concept-btn__author">${item.autor}</span>
       `;
       btn.addEventListener('click', () => {
         const allBtns = this.dom.bossContrasteConcepts.querySelectorAll('.contraste-concept-btn');
@@ -5461,22 +5672,22 @@ class LogosEngine {
           updateCharacterExpression(this.dom.bossAvatar, bossCharId, 'solemne');
           audio.playSfx('correct');
           verdictOk = true;
-          verdictTitle = 'Contraste superado · Códice aplicado';
+          verdictTitle = 'Pregunta final superada · Golpe decisivo firme';
           verdictBody = c.explicacionOk;
         } else {
           updateCharacterExpression(this.dom.bossAvatar, bossCharId, 'serio');
-          audio.playSfx('wrong');
+          audio.playBossMissSfx();
           verdictOk = false;
-          verdictTitle = 'Concepto insuficiente para esta objeción';
+          verdictTitle = 'Fallo en la pregunta final decisiva';
           verdictBody = c.explicacionErr;
         }
         this.dom.bossContrasteFeedback.hidden = true;
         this._openBossVerdictModal({
           isOk: verdictOk,
           title: verdictTitle,
-          pill: verdictOk ? 'Contraste del Logos' : 'Objeción sin refutar',
+          pill: verdictOk ? 'Golpe decisivo acertado' : 'Penalización de golpe final',
           bodyHtml: verdictBody,
-          buttonLabel: 'Forjar Reliquia Final',
+          buttonLabel: 'Ver calidad del Amuleto',
           onContinue: () => this._finishBossExam()
         });
       });
@@ -5484,34 +5695,52 @@ class LogosEngine {
     });
 
     this.dom.bossContrasteCard.hidden = false;
-    this._showMicroTip('contraste_codice', 'Invoca un concepto del Códice para refutar');
   }
 
   _finishBossExam() {
     if (this.dom.bossContrasteCard) this.dom.bossContrasteCard.hidden = true;
-    const total = this.boss.questions.length;
-    const correct = this.boss.correct;
-    const percent = total > 0 ? Math.round((correct / total) * 100) : 0;
+    this._hideMicroTip();
 
-    const minMap = this.activeChapter?.jefe_final?.puntajeMinimoPorModo;
-    const minNeeded = minMap && typeof minMap[this.boss.readingMode] === 'number'
-      ? minMap[this.boss.readingMode]
-      : Math.ceil(total * 0.6);
-    const passed = correct >= minNeeded;
+    const hasFinalQuestion = Boolean(
+      this.activeChapter
+      && CHAPTER_NARRATIVE_THREADS[this.activeChapter.id]?.contraste
+      && this.boss.contrasteDone
+    );
+    const outcome = evaluateBossAmuletOutcome({
+      normalCorrect: this.boss.correct,
+      normalTotal: this.boss.questions.length,
+      finalWon: this.boss.contrasteWon,
+      hasFinalQuestion
+    });
 
-    const recBefore = storage.getChapter(this.activeChapter.id);
-    const isPureGold = percent === 100 && total > 0;
-    const isGoldReal = !isPureGold && passed && (this.boss.readingMode === 'profunda' || recBefore.endingsUnlocked.real);
-    const relicTier = isPureGold ? 'pure-gold' : (isGoldReal ? 'gold' : (passed ? 'bronze' : 'none'));
-    const visualTier = relicTier === 'none' ? 'live' : relicTier;
-
-    const rec = storage.recordBossScore(this.activeChapter.id, correct, total, {
+    const {
+      tier: relicTier,
+      isPerfect100,
       passed,
+      penalizedByFinal,
+      totalCorrect,
+      totalChallenges,
+      normalWrong,
+      percent
+    } = outcome;
+
+    const isGold = relicTier === 'gold';
+    const isSilver = relicTier === 'silver';
+    const isBronze = relicTier === 'bronze';
+    const visualTier = relicTier;
+
+    const rec = storage.recordBossScore(this.activeChapter.id, totalCorrect, totalChallenges, {
+      passed: true,
       tier: relicTier
     });
     const bossCfg = this.boss.arenaCfg || getBossArenaConfig(this.activeChapter.id, this.activeChapter);
-    if (passed && relicTier !== 'none' && bossCfg.amuletId) {
+    const themeCfg = getMenuThemeForChapter(this.activeChapter.id);
+    let newlyUnlockedMenuTheme = false;
+    if (bossCfg.amuletId) {
       storage.unlockAmulet(bossCfg.amuletId, this.activeChapter.id, relicTier);
+    }
+    if (passed && themeCfg) {
+      newlyUnlockedMenuTheme = storage.unlockMenuTheme(themeCfg.id);
     }
     this._checkAchievements();
 
@@ -5523,94 +5752,122 @@ class LogosEngine {
     this.dom.bossQuestionWrap.hidden = true;
     this.dom.bossResultCard.hidden = false;
     if (this.dom.bossBody) this.dom.bossBody.scrollTop = 0;
-    this.dom.bossResultCard.className = `boss-result-card boss-result-card--${visualTier}`;
+    this.dom.bossResultCard.className = `boss-result-card boss-result-card--${visualTier}${isBronze ? ' boss-result-card--defeat' : ''}`;
     if (this.dom.screenBoss) {
-      this.dom.screenBoss.classList.remove('boss-tier--bronze', 'boss-tier--gold', 'boss-tier--pure-gold');
-      if (relicTier !== 'none') this.dom.screenBoss.classList.add(`boss-tier--${relicTier}`);
+      this.dom.screenBoss.classList.remove('boss-tier--bronze', 'boss-tier--silver', 'boss-tier--gold', 'boss-tier--pure-gold', 'boss-state--defeat');
+      this.dom.screenBoss.classList.add(`boss-tier--${relicTier}`);
+      if (isBronze && (penalizedByFinal || totalCorrect === 0)) {
+        this.dom.screenBoss.classList.add('boss-state--defeat');
+      }
     }
 
-    // Secuencia visual de revelación y forjado final del Amuleto único
+    // Secuencia visual del Amuleto coherente con su calidad (Oro / Plata / Bronce)
     if (this.dom.bossResultRelic) {
-      this.dom.bossResultRelic.innerHTML = passed
-        ? renderAmuletSvg(this.activeChapter.id, { tier: visualTier })
-        : renderBossBreakStageSvg(this.activeChapter.id, this.boss.fragments);
+      this.dom.bossResultRelic.innerHTML = totalCorrect > 0
+        ? renderAmuletSvg(this.activeChapter.id, { tier: visualTier, shimmer: isGold || isSilver })
+        : renderDefeatBuriedSealSvg(this.activeChapter.id, this.boss.fragments);
     }
     if (this.dom.bossResultBurst) {
-      this.dom.bossResultBurst.classList.toggle('is-radiant', isPureGold || isGoldReal);
+      this.dom.bossResultBurst.classList.toggle('is-radiant', isGold || isSilver);
     }
     if (this.dom.bossResultRelicName) {
       this.dom.bossResultRelicName.textContent = bossCfg.amuletName;
     }
     if (this.dom.bossResultAmuletIdea) {
-      this.dom.bossResultAmuletIdea.textContent = passed ? bossCfg.amuletIdea : `Obstáculo: ${bossCfg.obstacleName}`;
+      this.dom.bossResultAmuletIdea.textContent = totalCorrect > 0
+        ? bossCfg.amuletIdea
+        : `Sepultada bajo ${bossCfg.obstacleName.toLowerCase()} fracturada`;
     }
 
-    if (isPureGold) {
-      this.dom.bossResultBadge.textContent = 'PERFECCIÓN ABSOLUTA · 100% ORO PURO';
-      this.dom.bossResultTitle.textContent = 'Amuleto Liberado en Oro Puro';
-      this.dom.bossResultSummary.textContent = `Quebraste por completo la ${bossCfg.obstacleName} sin una sola duda, ${playerName}, revelando el ${bossCfg.amuletName} en su máximo resplandor.`;
-    } else if (isGoldReal) {
-      this.dom.bossResultBadge.textContent = 'LECTURA PROFUNDA · AMULETO DE ORO';
+    const themeNoticeText = passed && themeCfg
+      ? (newlyUnlockedMenuTheme
+          ? `Fondo animado del Menú Principal desbloqueado · ${themeCfg.title}`
+          : `Fondo animado disponible en Perfil · ${themeCfg.title}`)
+      : '';
+
+    if (isGold) {
+      this.dom.bossResultBadge.textContent = 'PERFECCIÓN ABSOLUTA · AMULETO DE ORO';
       this.dom.bossResultTitle.textContent = 'Amuleto Forjado en Oro';
-      this.dom.bossResultSummary.textContent = `Liberaste el ${bossCfg.amuletName} en oro, ${playerName}. Supera todas las fases sin fallar para desbloquear su resplandor del 100% y el logro máximo.`;
-    } else if (passed) {
-      this.dom.bossResultBadge.textContent = 'PRUEBA SUPERADA · AMULETO DE BRONCE';
-      this.dom.bossResultTitle.textContent = 'Amuleto Forjado en Bronce';
-      this.dom.bossResultSummary.textContent = `Superaste el reto y liberaste el ${bossCfg.amuletName} en bronce, ${playerName}, registrando tu progreso en el Archivo.`;
+      this.dom.bossResultSummary.textContent = `Acertaste los ${totalCorrect} de ${totalChallenges} desafíos y la pregunta final decisiva sin un solo fallo, ${playerName}, revelando la ${bossCfg.amuletName} en Oro.`;
+    } else if (isSilver) {
+      this.dom.bossResultBadge.textContent = 'FORJADO DE PLATA · AMULETO DE PLATA';
+      this.dom.bossResultTitle.textContent = 'Amuleto Forjado en Plata';
+      this.dom.bossResultSummary.textContent = outcome.finalFailed
+        ? `Lograste ${totalCorrect} de ${totalChallenges} aciertos, ${playerName}, pero el fallo en la pregunta final impidió alcanzar Oro. Acerta todos los desafíos para forjarlo en Oro.`
+        : `Superaste el duelo con ${totalCorrect} de ${totalChallenges} aciertos y golpe decisivo firme, ${playerName}, forjando la ${bossCfg.amuletName} en Plata.`;
+    } else if (penalizedByFinal && normalWrong >= 2) {
+      this.dom.bossResultBadge.textContent = 'PENALIZACIÓN DECISIVA · AMULETO DE BRONCE';
+      this.dom.bossResultTitle.textContent = 'Amuleto Rebajado a Bronce';
+      this.dom.bossResultSummary.textContent = `Con ${normalWrong} fallos previos y el fallo en la pregunta final decisiva (${totalCorrect} de ${totalChallenges} aciertos), el forjado no alcanzó Plata y descendió a Bronce, ${playerName}.`;
     } else {
-      this.dom.bossResultBadge.textContent = 'OBSTÁCULO SIN LIBERAR';
-      this.dom.bossResultTitle.textContent = 'El Amuleto Aún Permanece Sellado';
-      this.dom.bossResultSummary.textContent = `La ${bossCfg.obstacleName} resistió algunos golpes, ${playerName}. Revisa los conceptos en el Códice y vuelve a poner a prueba tu criterio.`;
+      this.dom.bossResultBadge.textContent = 'FORJADO INICIAL · AMULETO DE BRONCE';
+      this.dom.bossResultTitle.textContent = 'Amuleto Forjado en Bronce';
+      this.dom.bossResultSummary.textContent = `Obtuviste ${totalCorrect} de ${totalChallenges} aciertos, ${playerName}, dejando la ${bossCfg.amuletName} en acabado de Bronce. Vuelve a intentar el forjado para elevarla a Plata u Oro.`;
     }
 
     if (this.dom.bossResultReward) {
-      if (isPureGold && masterySeal) {
+      if (isGold && isPerfect100 && masterySeal) {
         this.dom.bossResultReward.innerHTML = `
-          <span class="boss-result-reward__kicker">AMULETO 100% Y RECOMPENSAS DESBLOQUEADAS</span>
-          <p class="boss-result-reward__line"><strong>${bossCfg.amuletName}</strong> guardado en Sala de Sellos · ${masterySeal.title} (${masterySeal.rewardSummary})</p>
+          <span class="boss-result-reward__kicker">AMULETO DE ORO (100%) Y LOGRO DESBLOQUEADO</span>
+          <p class="boss-result-reward__line"><strong>${bossCfg.amuletName}</strong> guardada en Oro · ${masterySeal.title}${themeCfg ? ` · Fondo «${themeCfg.title}» desbloqueado` : ''}</p>
         `;
         this.dom.bossResultReward.hidden = false;
-      } else if (isGoldReal) {
+      } else if (isSilver) {
         this.dom.bossResultReward.innerHTML = `
-          <span class="boss-result-reward__kicker">AMULETO GUARDADO EN ORO</span>
-          <p class="boss-result-reward__line"><strong>${bossCfg.amuletName}</strong> añadido a tu colección de Amuletos${rec.extraScenesUnlocked ? ' · Escena Extra disponible' : ''}.</p>
-        `;
-        this.dom.bossResultReward.hidden = false;
-      } else if (passed) {
-        this.dom.bossResultReward.innerHTML = `
-          <span class="boss-result-reward__kicker">AMULETO GUARDADO EN BRONCE</span>
-          <p class="boss-result-reward__line"><strong>${bossCfg.amuletName}</strong> añadido a tu colección de Amuletos y ruta abierta al siguiente capítulo.</p>
+          <span class="boss-result-reward__kicker">AMULETO GUARDADO EN PLATA</span>
+          <p class="boss-result-reward__line"><strong>${bossCfg.amuletName}</strong> añadida en Plata${themeCfg ? ` · Fondo «${themeCfg.title}» desbloqueado` : ''}.</p>
         `;
         this.dom.bossResultReward.hidden = false;
       } else {
-        this.dom.bossResultReward.hidden = true;
+        this.dom.bossResultReward.innerHTML = `
+          <span class="boss-result-reward__kicker">AMULETO GUARDADO EN BRONCE</span>
+          <p class="boss-result-reward__line"><strong>${bossCfg.amuletName}</strong> registrada en Bronce. Supera el umbral con la pregunta final para forjarla en Plata u Oro.</p>
+        `;
+        this.dom.bossResultReward.hidden = false;
       }
     }
 
+    if (this.dom.btnBossEquipMenuTheme) {
+      if (passed && themeCfg) {
+        const alreadyEq = storage.getEquippedMenuTheme() === themeCfg.id;
+        this.dom.btnBossEquipMenuTheme.setAttribute('data-theme-id', themeCfg.id);
+        const span = this.dom.btnBossEquipMenuTheme.querySelector('span:last-child');
+        if (span) span.textContent = alreadyEq ? 'Fondo activo en Menú' : `Equipar fondo «${themeCfg.title}»`;
+        this.dom.btnBossEquipMenuTheme.hidden = false;
+      } else {
+        this.dom.btnBossEquipMenuTheme.hidden = true;
+      }
+    }
+    if (this.dom.btnBossRetry) {
+      const retrySpan = this.dom.btnBossRetry.querySelector('span:last-child');
+      if (retrySpan) {
+        retrySpan.textContent = isGold ? 'Repetir Prueba' : 'Volver a intentar el forjado';
+      }
+    }
     if (this.dom.btnBossOpenParchment) {
-      this.dom.btnBossOpenParchment.hidden = !(isPureGold && masterySeal && masterySeal.parchment);
+      this.dom.btnBossOpenParchment.hidden = !(isGold && isPerfect100 && masterySeal && masterySeal.parchment);
     }
     if (this.dom.btnBossOpenAmulets) {
-      this.dom.btnBossOpenAmulets.hidden = !passed;
+      this.dom.btnBossOpenAmulets.hidden = false;
     }
     if (this.dom.btnBossOpenExtra) {
-      this.dom.btnBossOpenExtra.hidden = !((isPureGold || isGoldReal) && rec.extraScenesUnlocked);
+      this.dom.btnBossOpenExtra.hidden = !((isGold || isSilver) && rec.extraScenesUnlocked);
     }
 
-    this.dom.bossResScore.textContent = `${correct} / ${total}`;
+    this.dom.bossResScore.textContent = `${totalCorrect} / ${totalChallenges}`;
     this.dom.bossResPct.textContent = `${percent}%`;
     this.dom.bossResBest.textContent = `${bestPct}%`;
 
     updateCharacterExpression(this.dom.bossAvatar, bossCharId, passed ? 'solemne' : 'serio');
-    audio.setAmbient(passed ? 'final_real' : 'final_neutral');
-    if (isPureGold) {
+    audio.setAmbient(passed ? 'final_real' : 'final_malo');
+    if (isGold) {
       audio.playSfx('relic_complete_pure');
-    } else if (isGoldReal) {
-      audio.playSfx('relic_complete_gold');
-    } else if (passed) {
-      audio.playSfx('relic_complete_bronze');
+    } else if (isSilver) {
+      audio.playSfx('relic_complete_silver');
+    } else if (penalizedByFinal || totalCorrect === 0) {
+      audio.playSfx('boss_defeat_solemn');
     } else {
-      audio.playSfx('ending_malo');
+      audio.playSfx('relic_complete_bronze');
     }
 
     if (passed && this.dom.bossFinalReveal) {
@@ -5619,22 +5876,67 @@ class LogosEngine {
         chapterId: this.activeChapter.id,
         bossCfg,
         visualTier,
-        badgeText: isPureGold
-          ? '100% ORO PURO · RELIQUIA SUPREMA'
-          : (isGoldReal ? 'RELIQUIA FORJADA EN ORO' : 'RELIQUIA FORJADA EN BRONCE')
+        themeNoticeText,
+        badgeText: isGold
+          ? 'AMULETO DE ORO · 100% PERFECCIÓN'
+          : 'AMULETO DE PLATA · FORJADO NOBLE'
+      });
+    } else {
+      const bronzeTitle = penalizedByFinal && normalWrong >= 2
+        ? 'Amuleto de Bronce · Penalización en pregunta final'
+        : 'Amuleto de Bronce · Forjado incompleto';
+      const bronzePill = `${totalCorrect} / ${totalChallenges} aciertos · Acabado Bronce`;
+      const bronzeBody = penalizedByFinal && normalWrong >= 2
+        ? `Fallaste ${normalWrong} preguntas y además la <strong>pregunta final decisiva</strong>: la ${bossCfg.amuletName} no pudo subir a Plata y quedó rebajada a <strong>Bronce</strong>, ${playerName}.`
+        : `Cerraste con ${totalCorrect} de ${totalChallenges} aciertos, dejando la <strong>${bossCfg.amuletName}</strong> en <strong>Bronce</strong>, ${playerName}. Intenta nuevamente para elevarla a Plata u Oro.`;
+      const bronzeVisual = totalCorrect > 0
+        ? renderAmuletSvg(this.activeChapter.id, { tier: 'bronze' })
+        : renderDefeatBuriedSealSvg(this.activeChapter.id, this.boss.fragments);
+      this._openBossVerdictModal({
+        isOk: false,
+        title: bronzeTitle,
+        pill: bronzePill,
+        visualHtml: bronzeVisual,
+        bodyHtml: bronzeBody,
+        buttonLabel: 'Volver a intentar el forjado',
+        onContinue: () => this.startBossExam(),
+        secondaryLabel: 'Ver resumen y Códice',
+        onSecondary: () => {
+          this.dom.bossResultCard.hidden = false;
+        }
       });
     }
   }
 
-  _openBossVerdictModal({ isOk = true, title = '', pill = '', bodyHtml = '', buttonLabel = 'Continuar', onContinue = null } = {}) {
+  _openBossVerdictModal({
+    isOk = true,
+    title = '',
+    pill = '',
+    visualHtml = '',
+    bodyHtml = '',
+    buttonLabel = 'Continuar',
+    onContinue = null,
+    secondaryLabel = '',
+    onSecondary = null
+  } = {}) {
     const modal = this.dom.bossVerdictModal;
     if (!modal) {
       if (typeof onContinue === 'function') onContinue();
       return;
     }
     this._bossVerdictContinueFn = typeof onContinue === 'function' ? onContinue : null;
+    this._bossVerdictSecondaryFn = typeof onSecondary === 'function' ? onSecondary : null;
     if (this.dom.bossVerdictCard) {
-      this.dom.bossVerdictCard.className = `boss-verdict-modal__card boss-verdict-modal__card--${isOk ? 'ok' : 'err'}`;
+      this.dom.bossVerdictCard.className = `boss-verdict-modal__card boss-verdict-modal__card--${isOk ? 'ok' : 'err'}${visualHtml ? ' has-visual' : ''}`;
+    }
+    if (this.dom.bossVerdictVisual) {
+      if (visualHtml) {
+        this.dom.bossVerdictVisual.innerHTML = visualHtml;
+        this.dom.bossVerdictVisual.hidden = false;
+      } else {
+        this.dom.bossVerdictVisual.innerHTML = '';
+        this.dom.bossVerdictVisual.hidden = true;
+      }
     }
     if (this.dom.bossVerdictIcon) {
       this.dom.bossVerdictIcon.innerHTML = getIcon(isOk ? 'check' : 'alert');
@@ -5658,12 +5960,22 @@ class LogosEngine {
       const span = this.dom.btnBossVerdictContinue.querySelector('span');
       if (span) span.textContent = buttonLabel;
     }
+    if (this.dom.btnBossVerdictSecondary) {
+      if (secondaryLabel && typeof onSecondary === 'function') {
+        const sSpan = this.dom.btnBossVerdictSecondary.querySelector('span');
+        if (sSpan) sSpan.textContent = secondaryLabel;
+        this.dom.btnBossVerdictSecondary.hidden = false;
+      } else {
+        this.dom.btnBossVerdictSecondary.hidden = true;
+      }
+    }
     modal.hidden = false;
     void modal.offsetWidth;
   }
 
   _closeBossVerdictModal() {
     this._bossVerdictContinueFn = null;
+    this._bossVerdictSecondaryFn = null;
     if (this.dom.bossVerdictModal) {
       this.dom.bossVerdictModal.hidden = true;
     }
@@ -5677,7 +5989,15 @@ class LogosEngine {
     }
   }
 
-  _playBossFinalReveal({ chapterId, bossCfg, visualTier = 'pure-gold', badgeText = '' }) {
+  _confirmBossVerdictSecondary() {
+    const fn = this._bossVerdictSecondaryFn;
+    this._closeBossVerdictModal();
+    if (typeof fn === 'function') {
+      fn();
+    }
+  }
+
+  _playBossFinalReveal({ chapterId, bossCfg, visualTier = 'pure-gold', badgeText = '', themeNoticeText = '' }) {
     const overlay = this.dom.bossFinalReveal;
     if (!overlay) {
       this.dom.bossResultCard.hidden = false;
@@ -5692,7 +6012,7 @@ class LogosEngine {
       this.dom.bossFinalRevealBadge.textContent = badgeText;
     }
     if (this.dom.bossFinalRevealSvg) {
-      this.dom.bossFinalRevealSvg.innerHTML = renderAmuletSvg(chapterId, { tier: visualTier });
+      this.dom.bossFinalRevealSvg.innerHTML = renderAmuletSvg(chapterId, { tier: visualTier, shimmer: true });
     }
     if (this.dom.bossFinalRevealTitle) {
       this.dom.bossFinalRevealTitle.textContent = bossCfg.relicName || bossCfg.amuletName || 'Reliquia Final';
@@ -5700,13 +6020,21 @@ class LogosEngine {
     if (this.dom.bossFinalRevealIdea) {
       this.dom.bossFinalRevealIdea.textContent = bossCfg.amuletIdea || '';
     }
+    if (this.dom.bossFinalRevealThemeNotice) {
+      if (themeNoticeText) {
+        this.dom.bossFinalRevealThemeNotice.textContent = themeNoticeText;
+        this.dom.bossFinalRevealThemeNotice.hidden = false;
+      } else {
+        this.dom.bossFinalRevealThemeNotice.hidden = true;
+      }
+    }
     overlay.hidden = false;
     void overlay.offsetWidth;
 
     const reduced = Boolean(storage.getSettings().reducedMotion);
     this.bossRevealTimer = window.setTimeout(() => {
       this._dismissBossFinalReveal({ showResult: true });
-    }, reduced ? 1200 : 2300);
+    }, reduced ? 1500 : 2800);
   }
 
   _dismissBossFinalReveal({ showResult = true } = {}) {

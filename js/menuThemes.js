@@ -1,0 +1,258 @@
+/**
+ * Crónicas del Logos — Colección Escalable de Fondos Animados del Menú Principal (60 FPS)
+ * - Estructura lista para crecer a 50–100 pensadores agrupados por disciplina (`subjectId`).
+ * - 1 fondo clásico base + 7 composiciones pictóricas vivas únicas por filósofo.
+ * - Todas las animaciones utilizan exclusivamente `transform` y `opacity`, se pausan con
+ *   `.is-tab-hidden` y ofrecen una versión fija igual de limpia con `[data-reduced-motion="true"]`.
+ */
+
+export const MENU_THEMES = [
+  {
+    id: 'archivo_clasico',
+    subjectId: 'archivo',
+    chapterId: null,
+    philosopher: 'Archivo del Logos',
+    title: 'Archivo Clásico',
+    subtitle: 'Galería de bronce, papiro y luz serena',
+    unlockHint: 'Disponible desde el inicio',
+    src: 'assets/covers/title_hero.jpg',
+    effectType: 'classic',
+    accent: '#D4AF37',
+    defaultUnlocked: true
+  },
+  {
+    id: 'menu_tales',
+    subjectId: 'filosofia',
+    chapterId: 'filosofia_cap01_tales',
+    philosopher: 'Tales de Mileto',
+    title: 'Costa Jónica al Atardecer',
+    subtitle: 'Reflejos dorados sobre el mar Egeo y brisa cálida',
+    unlockHint: 'Forja el amuleto de Tales o completa el Cap. I con buena Sintonía',
+    src: 'assets/backgrounds/cap1_tales.jpg',
+    effectType: 'tales_sea',
+    accent: '#59B5D6',
+    defaultUnlocked: false
+  },
+  {
+    id: 'menu_heraclito',
+    subjectId: 'filosofia',
+    chapterId: 'fil_02_heraclito',
+    philosopher: 'Heráclito de Éfeso',
+    title: 'Crepúsculo del Templo de Artemisa',
+    subtitle: 'Braseros vivos, pavesas ascendentes y corriente luminosa',
+    unlockHint: 'Forja el amuleto de Heráclito o completa el Cap. II con buena Sintonía',
+    src: 'assets/backgrounds/cap2_heraclito.jpg',
+    effectType: 'heraclito_fire',
+    accent: '#E88346',
+    defaultUnlocked: false
+  },
+  {
+    id: 'menu_parmenides',
+    subjectId: 'filosofia',
+    chapterId: 'fil_03_parmenides',
+    philosopher: 'Parménides de Elea',
+    title: 'Acrópolis de Elea',
+    subtitle: 'Haces de luz cenital respirando sobre mármol y nubes altas',
+    unlockHint: 'Forja el amuleto de Parménides o completa el Cap. III con buena Sintonía',
+    src: 'assets/backgrounds/cap3_parmenides.jpg',
+    effectType: 'parmenides_zenith',
+    accent: '#8C9BE0',
+    defaultUnlocked: false
+  },
+  {
+    id: 'menu_anaximandro',
+    subjectId: 'filosofia',
+    chapterId: 'fil_04_anaximandro',
+    philosopher: 'Anaximandro de Mileto',
+    title: 'Mirador Cósmico del Ápeiron',
+    subtitle: 'Estrellas titilando, horizonte crepuscular y halo celeste',
+    unlockHint: 'Forja el amuleto de Anaximandro o completa el Cap. IV con buena Sintonía',
+    src: 'assets/backgrounds/cap4_anaximandro.jpg',
+    effectType: 'anaximandro_cosmos',
+    accent: '#9E82E8',
+    defaultUnlocked: false
+  },
+  {
+    id: 'menu_anaximenes',
+    subjectId: 'filosofia',
+    chapterId: 'fil_05_anaximenes',
+    philosopher: 'Anaxímenes de Mileto',
+    title: 'Acantilado de los Vientos',
+    subtitle: 'Corrientes estilizadas de brisa y nubes en desplazamiento suave',
+    unlockHint: 'Forja el amuleto de Anaxímenes o completa el Cap. V con buena Sintonía',
+    src: 'assets/backgrounds/cap5_anaximenes.jpg',
+    effectType: 'anaximenes_wind',
+    accent: '#7BC4D4',
+    defaultUnlocked: false
+  },
+  {
+    id: 'menu_pitagoras',
+    subjectId: 'filosofia',
+    chapterId: 'fil_06_pitagoras',
+    philosopher: 'Pitágoras de Samos',
+    title: 'Peristilo en Hora Dorada',
+    subtitle: 'Rayos oblicuos, polvo luminoso y suave mecer de cipreses',
+    unlockHint: 'Forja el amuleto de Pitágoras o completa el Cap. VI con buena Sintonía',
+    src: 'assets/backgrounds/cap6_pitagoras.jpg',
+    effectType: 'pitagoras_golden',
+    accent: '#E5BD59',
+    defaultUnlocked: false
+  },
+  {
+    id: 'menu_empedocles',
+    subjectId: 'filosofia',
+    chapterId: 'fil_07_empedocles',
+    philosopher: 'Empédocles de Agrigento',
+    title: 'Templo frente al Etna',
+    subtitle: 'Columna tenue del Etna lejano y brisa turquesa siciliana',
+    unlockHint: 'Forja el amuleto de Empédocles o completa el Cap. VII con buena Sintonía',
+    src: 'assets/backgrounds/cap7_empedocles.jpg',
+    effectType: 'empedocles_etna',
+    accent: '#DF8262',
+    defaultUnlocked: false
+  }
+];
+
+export const CHAPTER_TO_MENU_THEME = Object.fromEntries(
+  MENU_THEMES.filter((t) => t.chapterId).map((t) => [t.chapterId, t.id])
+);
+
+export const PROFILE_AVATARS = [
+  { id: 'viajero_clasico', label: 'Emblema del Viajero', src: null },
+  { id: 'tales', label: 'Tales de Mileto', src: 'assets/portraits/tales.jpg' },
+  { id: 'heraclito', label: 'Heráclito de Éfeso', src: 'assets/portraits/heraclito.jpg' },
+  { id: 'parmenides', label: 'Parménides de Elea', src: 'assets/portraits/parmenides.jpg' },
+  { id: 'anaximandro', label: 'Anaximandro de Mileto', src: 'assets/portraits/anaximandro.jpg' },
+  { id: 'anaximenes', label: 'Anaxímenes de Mileto', src: 'assets/portraits/anaximenes.jpg' },
+  { id: 'pitagoras', label: 'Pitágoras de Samos', src: 'assets/portraits/pitagoras.jpg' },
+  { id: 'empedocles', label: 'Empédocles de Agrigento', src: 'assets/portraits/empedocles.jpg' }
+];
+
+export function getMenuThemeById(themeId) {
+  return MENU_THEMES.find((t) => t.id === themeId) || MENU_THEMES[0];
+}
+
+export function getMenuThemeForChapter(chapterId) {
+  if (!chapterId) return null;
+  return MENU_THEMES.find((t) => t.chapterId === chapterId) || null;
+}
+
+export function getProfileAvatarById(avatarId) {
+  return PROFILE_AVATARS.find((a) => a.id === avatarId) || PROFILE_AVATARS[0];
+}
+
+const MENU_MOTE_SEEDS = [
+  { x: 10, y: 22, s: 3.0, d: 9.2, del: -1.1 },
+  { x: 21, y: 68, s: 2.6, d: 10.6, del: -4.2 },
+  { x: 32, y: 36, s: 2.2, d: 8.8, del: -2.4 },
+  { x: 46, y: 78, s: 2.8, d: 11.4, del: -5.6 },
+  { x: 64, y: 26, s: 2.5, d: 9.8, del: -3.0 },
+  { x: 76, y: 64, s: 3.2, d: 10.2, del: -1.8 },
+  { x: 85, y: 42, s: 2.4, d: 8.6, del: -4.9 },
+  { x: 92, y: 74, s: 2.6, d: 11.0, del: -6.3 },
+  { x: 14, y: 48, s: 2.2, d: 9.5, del: -2.9 },
+  { x: 56, y: 18, s: 2.8, d: 10.8, del: -7.1 }
+];
+
+function buildMotes(kind) {
+  return MENU_MOTE_SEEDS.map((m, idx) =>
+    `<span class="menu-fx-mote menu-fx-mote--${kind}" style="--mx:${m.x}%;--my:${m.y}%;--ms:${m.s}px;--md:${m.d}s;--mdel:${m.del}s;--mi:${idx}"></span>`
+  ).join('');
+}
+
+function buildEffectLayersHtml(effectType) {
+  switch (effectType) {
+    case 'tales_sea':
+      return `
+        <div class="menu-fx-layer menu-fx-layer--tales" aria-hidden="true">
+          <span class="menu-fx-sea-glint menu-fx-sea-glint--1"></span>
+          <span class="menu-fx-sea-glint menu-fx-sea-glint--2"></span>
+          <span class="menu-fx-sea-glint menu-fx-sea-glint--3"></span>
+          <span class="menu-fx-breeze-ribbon menu-fx-breeze-ribbon--1"></span>
+          ${buildMotes('gold')}
+        </div>
+      `;
+    case 'heraclito_fire':
+      return `
+        <div class="menu-fx-layer menu-fx-layer--heraclito" aria-hidden="true">
+          <span class="menu-fx-brazier-glow menu-fx-brazier-glow--left"></span>
+          <span class="menu-fx-brazier-glow menu-fx-brazier-glow--right"></span>
+          <span class="menu-fx-river-shimmer"></span>
+          ${buildMotes('ember')}
+        </div>
+      `;
+    case 'parmenides_zenith':
+      return `
+        <div class="menu-fx-layer menu-fx-layer--parmenides" aria-hidden="true">
+          <span class="menu-fx-zenith-ray menu-fx-zenith-ray--1"></span>
+          <span class="menu-fx-zenith-ray menu-fx-zenith-ray--2"></span>
+          <span class="menu-fx-zenith-ray menu-fx-zenith-ray--3"></span>
+          <span class="menu-fx-cloud-drift menu-fx-cloud-drift--1"></span>
+          <span class="menu-fx-cloud-drift menu-fx-cloud-drift--2"></span>
+          ${buildMotes('silver')}
+        </div>
+      `;
+    case 'anaximandro_cosmos':
+      return `
+        <div class="menu-fx-layer menu-fx-layer--anaximandro" aria-hidden="true">
+          <span class="menu-fx-horizon-glow"></span>
+          <span class="menu-fx-celestial-halo"></span>
+          ${buildMotes('star')}
+        </div>
+      `;
+    case 'anaximenes_wind':
+      return `
+        <div class="menu-fx-layer menu-fx-layer--anaximenes" aria-hidden="true">
+          <svg class="menu-fx-wind-svg" viewBox="0 0 600 400" preserveAspectRatio="none" fill="none">
+            <path d="M-80 110 Q140 74 340 118 T680 96" class="menu-fx-wind-stream menu-fx-wind-stream--1"/>
+            <path d="M-100 185 Q180 152 390 198 T700 174" class="menu-fx-wind-stream menu-fx-wind-stream--2"/>
+            <path d="M-60 258 Q190 228 410 266 T680 242" class="menu-fx-wind-stream menu-fx-wind-stream--3"/>
+          </svg>
+          <span class="menu-fx-cloud-drift menu-fx-cloud-drift--1"></span>
+          <span class="menu-fx-cloud-drift menu-fx-cloud-drift--2"></span>
+          ${buildMotes('breeze')}
+        </div>
+      `;
+    case 'pitagoras_golden':
+      return `
+        <div class="menu-fx-layer menu-fx-layer--pitagoras" aria-hidden="true">
+          <span class="menu-fx-oblique-beam menu-fx-oblique-beam--1"></span>
+          <span class="menu-fx-oblique-beam menu-fx-oblique-beam--2"></span>
+          <span class="menu-fx-cypress-sway menu-fx-cypress-sway--left"></span>
+          <span class="menu-fx-cypress-sway menu-fx-cypress-sway--right"></span>
+          ${buildMotes('gold')}
+        </div>
+      `;
+    case 'empedocles_etna':
+      return `
+        <div class="menu-fx-layer menu-fx-layer--empedocles" aria-hidden="true">
+          <span class="menu-fx-etna-plume menu-fx-etna-plume--1"></span>
+          <span class="menu-fx-etna-plume menu-fx-etna-plume--2"></span>
+          <span class="menu-fx-etna-plume menu-fx-etna-plume--3"></span>
+          <span class="menu-fx-sea-glint menu-fx-sea-glint--2"></span>
+          ${buildMotes('sicily')}
+        </div>
+      `;
+    case 'classic':
+    default:
+      return `
+        <div class="menu-fx-layer menu-fx-layer--classic" aria-hidden="true">
+          ${buildMotes('gold')}
+        </div>
+      `;
+  }
+}
+
+/**
+ * Renderiza el fondo artístico animado completo para #title-bg-art según el tema equipado.
+ */
+export function renderAnimatedMenuThemeMarkup(themeId = 'archivo_clasico') {
+  const theme = getMenuThemeById(themeId);
+  return `
+    <div class="cover-editorial-stage cover-editorial-stage--${theme.effectType}" data-menu-theme="${theme.id}" style="--menu-theme-accent:${theme.accent};">
+      <img class="cover-editorial-stage__img cover-editorial-stage__img--living parallax-layer" data-parallax-depth="0.32" src="${theme.src}" alt="" decoding="async" fetchpriority="high" draggable="false"/>
+      ${buildEffectLayersHtml(theme.effectType)}
+      <div class="cover-editorial-stage__scrim cover-editorial-stage__scrim--${theme.effectType}"></div>
+    </div>
+  `;
+}

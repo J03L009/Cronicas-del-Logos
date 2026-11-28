@@ -12448,42 +12448,21 @@ button:focus-visible {
 
 .bpiece-stone {
   stroke-width: 1.5;
+  fill-opacity: 1;
 }
 
-.bpiece-stone--limestone {
-  fill: rgba(146, 140, 122, 0.88);
-  stroke: #343028;
-}
-
-.bpiece-stone--slag {
-  fill: rgba(54, 42, 44, 0.92);
-  stroke: #E87D3E;
-}
-
-.bpiece-stone--marble {
-  fill: rgba(182, 188, 202, 0.86);
-  stroke: #35415C;
-}
+.bpiece-stone--limestone { stroke: #2E2B24; }
+.bpiece-stone--slag { stroke: #3A221B; }
+.bpiece-stone--marble { stroke: #35415C; }
+.bpiece-stone--celestial { stroke: #241F36; }
+.bpiece-stone--wind { stroke: #253645; }
+.bpiece-stone--lattice { stroke: #2A2216; }
+.bpiece-stone--roots { stroke: #2C1E19; }
 
 .bpiece-ring-stone {
-  stroke: rgba(138, 130, 174, 0.86);
+  stroke: #564E75;
   stroke-width: 5;
   transition: stroke-dashoffset 440ms cubic-bezier(0.22, 1, 0.36, 1), opacity 340ms ease;
-}
-
-.bpiece-stone--wind {
-  fill: rgba(114, 136, 152, 0.86);
-  stroke: #2A3F52;
-}
-
-.bpiece-stone--lattice {
-  fill: rgba(126, 108, 72, 0.9);
-  stroke: #2A2216;
-}
-
-.bpiece-stone--roots {
-  fill: rgba(112, 78, 66, 0.9);
-  stroke: #2C1E19;
 }
 
 .bpiece-etch {
@@ -12740,16 +12719,9 @@ button:focus-visible {
 }
 
 .grand-seal-raw-bed {
-  stroke-width: 2.2;
+  stroke-width: 1.6;
+  fill-opacity: 1;
 }
-
-.grand-seal-raw-bed--coastal_limestone { fill: rgba(64, 62, 54, 0.62); stroke: rgba(170, 162, 138, 0.52); }
-.grand-seal-raw-bed--igneous_slag { fill: rgba(34, 24, 26, 0.74); stroke: rgba(232, 131, 70, 0.56); }
-.grand-seal-raw-bed--marble_illusion { fill: rgba(74, 80, 96, 0.58); stroke: rgba(188, 198, 224, 0.54); }
-.grand-seal-raw-bed--celestial_rings { fill: rgba(32, 28, 52, 0.68); stroke: rgba(164, 146, 228, 0.54); }
-.grand-seal-raw-bed--wind_rock { fill: rgba(42, 54, 66, 0.64); stroke: rgba(132, 198, 214, 0.54); }
-.grand-seal-raw-bed--harmonic_lattice { fill: rgba(58, 48, 30, 0.66); stroke: rgba(229, 189, 89, 0.54); }
-.grand-seal-raw-bed--four_root_locks { fill: rgba(48, 32, 28, 0.68); stroke: rgba(223, 130, 98, 0.54); }
 
 .amulet-silver-band {
   stroke: #CBD6E6;
@@ -13196,21 +13168,9 @@ button:focus-visible {
   line-height: 1.38;
 }
 
-/* Realismo material 3D en Piedra y Metales Envejecidos (sin feGaussianBlur) */
+/* Realismo material 3D en Piedra y Metales Envejecidos (los gradientes únicos viven inline por instancia SVG) */
 .boss-amulet-svg .amulet-bezel {
-  fill: url(#amuletBezelGrad);
-  stroke: url(#metalGoldGrad);
   stroke-width: 2.4;
-}
-
-.boss-amulet-svg--bronze .amulet-bezel,
-.boss-amulet-svg--bronze .amulet-rim {
-  stroke: url(#metalBronzeGrad);
-}
-
-.boss-amulet-svg--pure-gold .amulet-bezel,
-.boss-amulet-svg--pure-gold .amulet-rim {
-  stroke: url(#metalPureGoldGrad);
 }
 
 .amulet-bevel-highlight {
@@ -13222,24 +13182,6 @@ button:focus-visible {
   stroke: rgba(255, 252, 236, 0.34);
   stroke-width: 1.6;
 }
-
-.amulet-silver-band {
-  stroke: url(#metalSilverGrad);
-}
-
-.grand-seal-raw-bed--coastal_limestone { fill: url(#stoneLimestoneGrad); stroke: #5E584B; }
-.grand-seal-raw-bed--igneous_slag { fill: url(#stoneSlagGrad); stroke: #8F4D2A; }
-.grand-seal-raw-bed--marble_illusion { fill: url(#stoneMarbleGrad); stroke: #6C7488; }
-.grand-seal-raw-bed--wind_rock { fill: url(#stoneWindGrad); stroke: #4B6478; }
-.grand-seal-raw-bed--harmonic_lattice { fill: url(#stoneLatticeGrad); stroke: #8C7444; }
-.grand-seal-raw-bed--four_root_locks { fill: url(#stoneRootsGrad); stroke: #7C4E40; }
-
-.bpiece-stone--limestone { fill: url(#stoneLimestoneGrad); stroke: #2E2B24; }
-.bpiece-stone--slag { fill: url(#stoneSlagGrad); stroke: #D96E34; }
-.bpiece-stone--marble { fill: url(#stoneMarbleGrad); stroke: #3E4861; }
-.bpiece-stone--wind { fill: url(#stoneWindGrad); stroke: #253645; }
-.bpiece-stone--lattice { fill: url(#stoneLatticeGrad); stroke: #2B2315; }
-.bpiece-stone--roots { fill: url(#stoneRootsGrad); stroke: #2B1B16; }
 
 .stone-pore {
   fill: rgba(10, 12, 18, 0.42);
@@ -13253,4 +13195,1042 @@ button:focus-visible {
 [data-reduced-motion="true"] .boss-verdict-modal__card,
 [data-reduced-motion="true"] .boss-verdict-modal__backdrop {
   animation: none !important;
+}
+
+
+/* =====================================================================
+ * 1. PIEDRA 100% OPACA, POLVO PÉTREO, ESQUIRLAS Y GAME FEEL DEL JEFE (60 FPS)
+ * ===================================================================== */
+
+.boss-grand-seal-svg .bpiece--opaque,
+.boss-grand-seal-svg .bpiece--opaque.bpiece--pending,
+.boss-grand-seal-svg .bpiece--opaque.bpiece--cracked {
+  opacity: 1 !important;
+}
+
+.boss-grand-seal-svg .bpiece--opaque .bpiece-stone {
+  fill-opacity: 1 !important;
+  stroke: #171513;
+  stroke-width: 1.55;
+}
+
+.boss-grand-seal-svg .grand-seal-raw-bed {
+  fill-opacity: 1 !important;
+  stroke: none;
+}
+
+.boss-grand-seal-svg .grand-seal-raw-rim {
+  stroke: rgba(240, 224, 190, 0.24);
+  stroke-width: 1.4;
+}
+
+.bpiece-bevel-light {
+  stroke: rgba(255, 248, 228, 0.34);
+  stroke-width: 1.05;
+}
+
+.bpiece-mineral-vein {
+  stroke: rgba(255, 245, 222, 0.2);
+  stroke-width: 0.85;
+  fill: none;
+}
+
+.bpiece-deep-crack {
+  stroke: #0A090D;
+  stroke-width: 2.35;
+  fill: none;
+}
+
+.bpiece-crack-highlight {
+  stroke: rgba(226, 220, 212, 0.38);
+  stroke-width: 0.9;
+  fill: none;
+}
+
+/* Caída con gravedad de la placa cincelada */
+.boss-grand-seal-svg .bpiece--forged.is-just-hit {
+  animation: stoneChunkBreakFall 580ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes stoneChunkBreakFall {
+  0% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  22% { opacity: 1; transform: translate3d(calc(var(--dx, 18px) * 0.24), -6px, 0) rotate(calc(var(--drot, 16deg) * 0.22)) scale(1.04); }
+  100% { opacity: 0; transform: translate3d(var(--dx, 18px), calc(var(--dy, 24px) + 12px), 0) rotate(var(--drot, 16deg)) scale(0.76); }
+}
+
+/* Polvo pétreo y esquirlas volando y cayendo por gravedad (GPU: transform + opacity) */
+.stone-dust-burst,
+.ash-fall-fx {
+  pointer-events: none;
+}
+
+.dust-puff {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: stoneDustPuff 660ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes stoneDustPuff {
+  0% { opacity: 0.86; transform: translate3d(0, 0, 0) scale(0.35); }
+  38% { opacity: 0.68; transform: translate3d(calc(var(--pdx, 12px) * 0.65), calc(var(--pdy, 12px) * 0.55), 0) scale(1.22); }
+  100% { opacity: 0; transform: translate3d(var(--pdx, 12px), calc(var(--pdy, 12px) + 10px), 0) scale(1.75); }
+}
+
+.stone-shard {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: stoneShardGravity 620ms cubic-bezier(0.2, 0.85, 0.35, 1) forwards;
+}
+
+@keyframes stoneShardGravity {
+  0% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(0.95); }
+  28% { opacity: 1; transform: translate3d(calc(var(--sdx, 16px) * 0.45), -8px, 0) rotate(calc(var(--srot, 90deg) * 0.38)) scale(1.05); }
+  100% { opacity: 0; transform: translate3d(var(--sdx, 16px), calc(var(--sdy, 24px) + 14px), 0) rotate(var(--srot, 90deg)) scale(0.62); }
+}
+
+/* Ceniza gris cayendo al fallar un golpe */
+.ash-speck {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ashFallDown 680ms ease-in forwards;
+}
+
+@keyframes ashFallDown {
+  0% { opacity: 0.85; transform: translate3d(0, 0, 0) scale(0.8); }
+  65% { opacity: 0.58; transform: translate3d(calc(var(--adx, 6px) * 0.7), calc(var(--ady, 24px) * 0.65), 0) scale(1); }
+  100% { opacity: 0; transform: translate3d(var(--adx, 6px), var(--ady, 24px), 0) scale(0.5); }
+}
+
+/* Barrido de brillo metálico al descubrir un tramo o revelar el amuleto */
+.metal-glint-sweep {
+  opacity: 0;
+  animation: metalGlintSweep 640ms ease-out 110ms forwards;
+}
+
+.reveal-metal-sweep {
+  opacity: 0;
+  animation: metalGlintSweep 1.15s ease-in-out 380ms forwards;
+}
+
+@keyframes metalGlintSweep {
+  0% { opacity: 0; transform: translate3d(-44px, -44px, 0); }
+  25% { opacity: 0.92; }
+  80% { opacity: 0.85; }
+  100% { opacity: 0; transform: translate3d(108px, 108px, 0); }
+}
+
+/* Viñeta tensa al fallar + atmósfera fría piedra/ceniza al perder el forjado */
+.boss-miss-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 45%, transparent 36%, rgba(88, 22, 26, 0.56) 82%, rgba(20, 8, 12, 0.86) 100%);
+  transition: opacity 220ms ease;
+}
+
+.screen-boss.is-miss-vignette .boss-miss-vignette {
+  opacity: 1;
+}
+
+.screen-boss.boss-state--defeat .boss-arena-backdrop__img {
+  opacity: 0.2;
+  filter: grayscale(0.75) contrast(1.06);
+}
+
+.screen-boss.boss-state--defeat .boss-arena-frame {
+  border-color: rgba(146, 152, 166, 0.34);
+}
+
+.screen-boss.boss-state--defeat .boss-grand-stage {
+  border-top-color: #7D8394;
+}
+
+/* Nube de polvo iluminado y aviso de fondo desbloqueado en Revelación Final */
+.reveal-dust-cloud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.reveal-dust-cloud span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--rs, 6px);
+  height: var(--rs, 6px);
+  border-radius: 50%;
+  background: #F7DF9A;
+  opacity: 0;
+  animation: revealDustExplode 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes revealDustExplode {
+  0% { opacity: 0.9; transform: translate3d(-50%, -50%, 0) scale(0.4); }
+  45% { opacity: 0.72; transform: translate3d(calc(-50% + var(--rx, 40px) * 0.75), calc(-50% + var(--ry, -30px) * 0.75), 0) scale(1.25); }
+  100% { opacity: 0; transform: translate3d(calc(-50% + var(--rx, 40px)), calc(-50% + var(--ry, -30px)), 0) scale(0.6); }
+}
+
+.boss-final-reveal__theme-notice {
+  margin-top: 2px;
+  padding: 6px 13px;
+  border-radius: 99px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #FCE9B2;
+  background: rgba(212, 175, 55, 0.14);
+  border: 1px solid rgba(232, 201, 98, 0.42);
+}
+
+.boss-final-reveal__theme-notice[hidden] {
+  display: none;
+}
+
+/* Visual del amuleto sepultado en el modal de cierre de derrota */
+.boss-verdict-modal__visual {
+  width: 118px;
+  height: 118px;
+  margin: 0 auto 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.boss-verdict-modal__visual[hidden] {
+  display: none;
+}
+
+.boss-defeat-seal-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.boss-verdict-modal__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.boss-verdict-modal__secondary {
+  min-height: 44px;
+}
+
+.boss-result-card--defeat {
+  border-color: rgba(154, 160, 176, 0.42);
+}
+
+.boss-result-card--defeat .ending-tier-badge {
+  background: rgba(132, 138, 154, 0.18);
+  color: #CFD5E4;
+  border-color: rgba(164, 170, 188, 0.44);
+}
+
+
+/* =====================================================================
+ * 2. FONDOS ARTÍSTICOS ANIMADOS DEL MENÚ PRINCIPAL (60 FPS, SOLO GPU)
+ * ===================================================================== */
+
+.cover-editorial-stage__img--living {
+  animation: menuBackdropBreathe 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes menuBackdropBreathe {
+  0% { transform: scale(1.03) translate3d(0, 0, 0); }
+  100% { transform: scale(1.075) translate3d(0, -1.2%, 0); }
+}
+
+.cover-editorial-stage__scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 10, 16, 0.66) 0%,
+    rgba(9, 12, 19, 0.42) 34%,
+    rgba(9, 12, 19, 0.56) 64%,
+    rgba(7, 9, 14, 0.88) 100%
+  );
+}
+
+.menu-fx-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.menu-fx-mote {
+  position: absolute;
+  left: var(--mx, 50%);
+  top: var(--my, 50%);
+  width: var(--ms, 3px);
+  height: var(--ms, 3px);
+  border-radius: 50%;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: menuMoteFloat var(--md, 10s) ease-in-out var(--mdel, 0s) infinite;
+}
+
+.menu-fx-mote--gold { background: #F5DA8A; }
+.menu-fx-mote--ember { background: #FF9448; animation-name: menuEmberRise; }
+.menu-fx-mote--silver { background: #DCE6FF; }
+.menu-fx-mote--star { background: #FFF8DF; animation-name: menuStarTwinkle; }
+.menu-fx-mote--breeze { background: #BDECF8; animation-name: menuBreezeDrift; }
+.menu-fx-mote--sicily { background: #F5B28B; }
+
+@keyframes menuMoteFloat {
+  0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.75); }
+  30% { opacity: 0.68; }
+  72% { opacity: 0.46; }
+  100% { opacity: 0; transform: translate3d(12px, -32px, 0) scale(1.1); }
+}
+
+@keyframes menuEmberRise {
+  0% { opacity: 0; transform: translate3d(0, 34px, 0) scale(0.7); }
+  25% { opacity: 0.85; }
+  75% { opacity: 0.52; }
+  100% { opacity: 0; transform: translate3d(16px, -68px, 0) scale(0.35); }
+}
+
+@keyframes menuStarTwinkle {
+  0%, 100% { opacity: 0.14; transform: scale(0.75); }
+  50% { opacity: 0.92; transform: scale(1.25); }
+}
+
+@keyframes menuBreezeDrift {
+  0% { opacity: 0; transform: translate3d(-44px, 8px, 0); }
+  30% { opacity: 0.66; }
+  75% { opacity: 0.5; }
+  100% { opacity: 0; transform: translate3d(68px, -12px, 0); }
+}
+
+/* 1. Tales — Reflejos dorados en el mar Egeo y brisa cálida */
+.menu-fx-sea-glint {
+  position: absolute;
+  left: -12%;
+  width: 124%;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent 10%, rgba(255, 214, 128, 0.24) 48%, rgba(255, 240, 186, 0.34) 55%, transparent 88%);
+  opacity: 0.24;
+  will-change: transform, opacity;
+  animation: menuSeaGlint 8.5s ease-in-out infinite alternate;
+}
+.menu-fx-sea-glint--1 { bottom: 26%; animation-duration: 7.4s; }
+.menu-fx-sea-glint--2 { bottom: 19%; height: 14px; animation-duration: 9.6s; animation-delay: -2.4s; }
+.menu-fx-sea-glint--3 { bottom: 12%; height: 11px; animation-duration: 11.2s; animation-delay: -4.8s; }
+
+@keyframes menuSeaGlint {
+  0% { transform: translate3d(-4%, 0, 0) scaleX(0.94); opacity: 0.16; }
+  50% { opacity: 0.38; }
+  100% { transform: translate3d(4%, 0, 0) scaleX(1.05); opacity: 0.2; }
+}
+
+.menu-fx-breeze-ribbon {
+  position: absolute;
+  top: 26%;
+  left: -20%;
+  width: 140%;
+  height: 46px;
+  background: linear-gradient(90deg, transparent 15%, rgba(255, 232, 180, 0.09) 50%, transparent 85%);
+  animation: menuCloudGlide 16s linear infinite;
+}
+
+/* 2. Heráclito — Braseros vivos y corriente luminosa en el río */
+.menu-fx-brazier-glow {
+  position: absolute;
+  bottom: 8%;
+  width: 44%;
+  height: 42%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 134, 54, 0.36) 0%, rgba(232, 92, 36, 0.12) 48%, transparent 74%);
+  will-change: transform, opacity;
+  animation: menuBrazierFlicker 3.6s ease-in-out infinite alternate;
+}
+.menu-fx-brazier-glow--left { left: -12%; }
+.menu-fx-brazier-glow--right { right: -12%; animation-delay: -1.7s; animation-duration: 4.2s; }
+
+@keyframes menuBrazierFlicker {
+  0% { opacity: 0.34; transform: scale(0.95); }
+  45% { opacity: 0.62; transform: scale(1.06); }
+  100% { opacity: 0.42; transform: scale(0.99); }
+}
+
+.menu-fx-river-shimmer {
+  position: absolute;
+  left: -10%;
+  bottom: 22%;
+  width: 120%;
+  height: 22px;
+  background: linear-gradient(90deg, transparent 12%, rgba(255, 174, 92, 0.24) 50%, transparent 88%);
+  animation: menuSeaGlint 6.8s ease-in-out infinite alternate;
+}
+
+/* 3. Parménides — Haces cenitales respirando y nubes altas lentas */
+.menu-fx-zenith-ray {
+  position: absolute;
+  top: -12%;
+  width: 24%;
+  height: 92%;
+  background: linear-gradient(180deg, rgba(226, 234, 255, 0.22) 0%, rgba(226, 234, 255, 0.05) 55%, transparent 100%);
+  transform-origin: top center;
+  will-change: transform, opacity;
+  animation: menuRayBreathe 9.5s ease-in-out infinite alternate;
+}
+.menu-fx-zenith-ray--1 { left: 12%; transform: rotate(-10deg); }
+.menu-fx-zenith-ray--2 { left: 40%; animation-delay: -3.2s; animation-duration: 11.4s; }
+.menu-fx-zenith-ray--3 { right: 10%; transform: rotate(10deg); animation-delay: -5.8s; }
+
+@keyframes menuRayBreathe {
+  0% { opacity: 0.14; }
+  50% { opacity: 0.36; }
+  100% { opacity: 0.18; }
+}
+
+.menu-fx-cloud-drift {
+  position: absolute;
+  left: -30%;
+  width: 160%;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(235, 242, 255, 0.14) 0%, transparent 68%);
+  will-change: transform, opacity;
+  animation: menuCloudGlide 28s linear infinite;
+}
+.menu-fx-cloud-drift--1 { top: 8%; }
+.menu-fx-cloud-drift--2 { top: 20%; opacity: 0.65; animation-duration: 36s; animation-delay: -12s; }
+
+@keyframes menuCloudGlide {
+  0% { transform: translate3d(-12%, 0, 0); opacity: 0.18; }
+  50% { opacity: 0.34; }
+  100% { transform: translate3d(12%, 0, 0); opacity: 0.18; }
+}
+
+/* 4. Anaximandro — Horizonte crepuscular y halo celeste giratorio */
+.menu-fx-horizon-glow {
+  position: absolute;
+  left: -10%;
+  bottom: 14%;
+  width: 120%;
+  height: 36%;
+  background: radial-gradient(ellipse at 50% 80%, rgba(164, 134, 240, 0.28) 0%, rgba(108, 122, 210, 0.1) 48%, transparent 76%);
+  animation: menuRayBreathe 8.8s ease-in-out infinite alternate;
+}
+
+.menu-fx-celestial-halo {
+  position: absolute;
+  left: 50%;
+  top: 26%;
+  width: min(76vw, 440px);
+  height: min(76vw, 440px);
+  margin-left: calc(min(76vw, 440px) * -0.5);
+  margin-top: calc(min(76vw, 440px) * -0.5);
+  border-radius: 50%;
+  border: 1px dashed rgba(212, 198, 255, 0.24);
+  animation: menuHaloSpin 54s linear infinite;
+}
+
+@keyframes menuHaloSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 5. Anaxímenes — Corrientes estilizadas de brisa */
+.menu-fx-wind-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.menu-fx-wind-stream {
+  stroke: rgba(198, 240, 250, 0.28);
+  stroke-width: 1.6;
+  stroke-dasharray: 120 280;
+  animation: menuWindStream 9s linear infinite;
+}
+.menu-fx-wind-stream--2 { stroke-opacity: 0.2; animation-duration: 12s; animation-delay: -3.5s; }
+.menu-fx-wind-stream--3 { stroke-opacity: 0.18; animation-duration: 14s; animation-delay: -7s; }
+
+@keyframes menuWindStream {
+  from { stroke-dashoffset: 400; }
+  to { stroke-dashoffset: -400; }
+}
+
+/* 6. Pitágoras — Rayos solares oblicuos y suave mecer de cipreses */
+.menu-fx-oblique-beam {
+  position: absolute;
+  top: -18%;
+  width: 28%;
+  height: 118%;
+  background: linear-gradient(180deg, rgba(255, 224, 134, 0.22) 0%, rgba(255, 212, 112, 0.05) 58%, transparent 100%);
+  transform: rotate(24deg);
+  animation: menuRayBreathe 8.2s ease-in-out infinite alternate;
+}
+.menu-fx-oblique-beam--1 { left: 16%; }
+.menu-fx-oblique-beam--2 { left: 52%; animation-delay: -4s; }
+
+.menu-fx-cypress-sway {
+  position: absolute;
+  bottom: -4%;
+  width: 62px;
+  height: 54%;
+  border-radius: 50% 50% 0 0;
+  background: linear-gradient(180deg, rgba(20, 32, 24, 0.34), rgba(10, 14, 18, 0.6));
+  transform-origin: bottom center;
+  animation: menuCypressSway 7.4s ease-in-out infinite alternate;
+}
+.menu-fx-cypress-sway--left { left: -24px; }
+.menu-fx-cypress-sway--right { right: -24px; animation-delay: -3.6s; }
+
+@keyframes menuCypressSway {
+  0% { transform: rotate(-2.4deg); }
+  100% { transform: rotate(2.4deg); }
+}
+
+/* 7. Empédocles — Columna tenue del Etna elevándose */
+.menu-fx-etna-plume {
+  position: absolute;
+  right: 18%;
+  top: 22%;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(234, 214, 200, 0.22) 0%, rgba(210, 190, 182, 0.08) 52%, transparent 74%);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: menuEtnaPlume 11s ease-out infinite;
+}
+.menu-fx-etna-plume--2 { right: 15%; animation-delay: -3.7s; width: 96px; height: 96px; }
+.menu-fx-etna-plume--3 { right: 20%; animation-delay: -7.4s; width: 76px; height: 76px; }
+
+@keyframes menuEtnaPlume {
+  0% { opacity: 0; transform: translate3d(0, 38px, 0) scale(0.6); }
+  30% { opacity: 0.42; }
+  100% { opacity: 0; transform: translate3d(26px, -64px, 0) scale(1.65); }
+}
+
+/* Pausa automática en segundo plano y modo Reducir animaciones */
+.is-tab-hidden .cover-editorial-stage__img--living,
+.is-tab-hidden .menu-fx-layer *,
+[data-reduced-motion="true"] .cover-editorial-stage__img--living,
+[data-reduced-motion="true"] .menu-fx-layer *,
+[data-reduced-motion="true"] .dust-puff,
+[data-reduced-motion="true"] .stone-shard,
+[data-reduced-motion="true"] .ash-speck,
+[data-reduced-motion="true"] .metal-glint-sweep,
+[data-reduced-motion="true"] .reveal-metal-sweep,
+[data-reduced-motion="true"] .reveal-dust-cloud span {
+  animation: none !important;
+}
+
+/* Avatar en barra de identidad del Menú Principal */
+.player-avatar-chip {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(212, 175, 55, 0.48);
+  background: rgba(20, 24, 36, 0.9);
+}
+
+.player-avatar-chip__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+
+/* =====================================================================
+ * 3. REDISEÑO VISUAL ULTRA-LIMPIO DEL PANEL DE AJUSTES (4 PESTAÑAS)
+ * ===================================================================== */
+
+#modal-settings .modal-sheet--settings {
+  background: #0B0E16;
+  border: 1px solid rgba(201, 155, 73, 0.24);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78);
+}
+
+#modal-settings .modal-header {
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid rgba(201, 155, 73, 0.14);
+  background: transparent;
+}
+
+#modal-settings .settings-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  padding: 0 14px;
+  background: transparent;
+  border-bottom: 1px solid rgba(201, 155, 73, 0.16);
+}
+
+#modal-settings .settings-tab-btn {
+  position: relative;
+  min-height: 44px;
+  padding: 10px 4px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: rgba(226, 218, 200, 0.58);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+#modal-settings .settings-tab-btn.is-active {
+  color: #F6DF9A;
+  border-bottom-color: #DFB752;
+  background: transparent;
+  box-shadow: none;
+}
+
+#modal-settings .settings-modal-body {
+  padding: 4px 20px 26px;
+}
+
+#modal-settings .settings-tab-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+#modal-settings .settings-tab-panel[hidden] {
+  display: none;
+}
+
+/* Superficies limpias sin cajas anidadas pesadas */
+#modal-settings .settings-card {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(201, 155, 73, 0.16);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 18px 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+#modal-settings .settings-card:last-child {
+  border-bottom: none;
+  padding-bottom: 6px;
+}
+
+#modal-settings .settings-card__title {
+  margin: 0;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(232, 201, 98, 0.82);
+}
+
+#modal-settings .settings-card__desc {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.44;
+  color: rgba(214, 208, 194, 0.66);
+}
+
+#modal-settings .settings-sub-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 0 0;
+  border-top: 1px solid rgba(201, 155, 73, 0.09);
+  background: transparent;
+  border-radius: 0;
+}
+
+#modal-settings .settings-card > .settings-sub-toggle:first-of-type {
+  border-top: none;
+  padding-top: 2px;
+}
+
+#modal-settings .settings-sub-toggle__label {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #F2EBD9;
+}
+
+/* Sliders finos con pista minimalista dorada */
+#modal-settings .volume-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 40px;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 0;
+  font-size: 0.86rem;
+  color: #EAE1CE;
+}
+
+#modal-settings .volume-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  border-radius: 99px;
+  background: rgba(212, 175, 55, 0.24);
+  outline: none;
+}
+
+#modal-settings .volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #F1CB67;
+  border: 2px solid #0B0E16;
+  cursor: pointer;
+}
+
+#modal-settings .volume-row__val {
+  text-align: right;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  color: rgba(240, 214, 144, 0.9);
+}
+
+/* Interruptores suaves de precisión */
+#modal-settings .switch-btn {
+  width: 44px;
+  height: 24px;
+  border-radius: 99px;
+  border: 1px solid rgba(201, 155, 73, 0.28);
+  background: rgba(255, 255, 255, 0.07);
+  flex-shrink: 0;
+}
+
+#modal-settings .switch-btn[aria-checked="true"] {
+  background: rgba(212, 175, 55, 0.86);
+  border-color: #F2CD6B;
+}
+
+#modal-settings .settings-segmented {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(201, 155, 73, 0.16);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 3px;
+}
+
+#modal-settings .settings-seg-btn {
+  min-height: 36px;
+  border-radius: 7px;
+  border: none;
+  font-size: 0.8rem;
+}
+
+#modal-settings .settings-seg-btn.is-selected {
+  background: rgba(212, 175, 55, 0.2);
+  color: #FCE6A6;
+}
+
+#modal-settings .settings-select,
+#modal-settings .text-input {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(201, 155, 73, 0.22);
+  border-radius: 10px;
+  min-height: 42px;
+}
+
+/* Selector de retrato de perfil en Ajustes -> Perfil */
+.settings-avatar-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.settings-avatar-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  padding: 0;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1.5px solid rgba(201, 155, 73, 0.24);
+  color: #E6D8B8;
+  cursor: pointer;
+  transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.settings-avatar-btn.is-selected {
+  border-color: #F3CD68;
+  transform: scale(1.07);
+}
+
+.settings-avatar-btn__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+/* Cuadrícula de Fondos Animados del Menú Principal (Ajustes -> Perfil) */
+.menu-themes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.menu-theme-tile {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(201, 155, 73, 0.2);
+  color: #EFE6D3;
+  cursor: pointer;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.menu-theme-tile:not(:disabled):hover {
+  border-color: rgba(238, 203, 108, 0.56);
+  transform: translate3d(0, -2px, 0);
+}
+
+.menu-theme-tile.is-equipped {
+  border-color: #F3CE68;
+  background: rgba(212, 175, 55, 0.08);
+}
+
+.menu-theme-tile.is-locked {
+  opacity: 0.62;
+  cursor: not-allowed;
+}
+
+.menu-theme-tile__preview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  display: block;
+  background: #0D111C;
+}
+
+.menu-theme-tile__preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.menu-theme-tile.is-locked .menu-theme-tile__preview img {
+  filter: grayscale(0.85) brightness(0.45);
+}
+
+.menu-theme-tile__lock {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(236, 224, 198, 0.82);
+}
+
+.menu-theme-tile__lock svg {
+  width: 20px;
+  height: 20px;
+}
+
+.menu-theme-tile__badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 2px 7px;
+  border-radius: 99px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(14, 17, 26, 0.88);
+  color: #FCE39A;
+  border: 1px solid rgba(243, 206, 104, 0.64);
+}
+
+.menu-theme-tile__meta {
+  padding: 8px 9px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.menu-theme-tile__title {
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #F5ECD8;
+}
+
+.menu-theme-tile__sub {
+  font-size: 0.68rem;
+  line-height: 1.32;
+  color: rgba(214, 206, 190, 0.68);
+}
+
+/* Tarjeta de Fondo en Sala de Sellos (pestaña Fondos) */
+.theme-seal-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.theme-seal-card__thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(201, 155, 73, 0.24);
+}
+
+.theme-seal-card__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.theme-seal-card__thumb.is-locked img {
+  filter: grayscale(0.88) brightness(0.42);
+}
+
+.theme-seal-card__lock {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #E7DCC2;
+}
+
+.theme-seal-card__lock svg {
+  width: 24px;
+  height: 24px;
+}
+
+.theme-seal-card__active-tag {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: rgba(11, 14, 22, 0.9);
+  color: #FFE494;
+  border: 1px solid rgba(243, 206, 104, 0.68);
+}
+
+.theme-equip-btn {
+  margin-top: 8px;
+  min-height: 40px;
+  align-self: flex-start;
+}
+
+@media (min-width: 720px) {
+  .menu-themes-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  #modal-settings .settings-tab-btn {
+    font-size: 0.8rem;
+  }
+
+  #modal-settings .settings-modal-body {
+    padding: 6px 26px 28px;
+  }
+}
+
+
+/* =====================================================================
+ * ACABADO METÁLICO DE PLATA (ORO / PLATA / BRONCE) Y JEFE SIN PISTAS
+ * ===================================================================== */
+
+.boss-amulet-svg--silver .amulet-outer-halo {
+  stroke: rgba(206, 222, 245, 0.56);
+  stroke-width: 1.6;
+}
+
+.boss-amulet-svg--silver .amulet-bezel,
+.boss-amulet-svg--silver .amulet-rim,
+.boss-amulet-svg--silver .amulet-core-fill,
+.boss-amulet-svg--silver .amulet-core-stroke,
+.boss-amulet-svg--silver .amulet-accent-line {
+  stroke: #D0DDF0;
+}
+
+.boss-amulet-svg--silver .amulet-core-fill {
+  fill: rgba(196, 212, 236, 0.24);
+}
+
+.boss-amulet-svg--silver .amulet-gem {
+  fill: #F2F7FF;
+}
+
+.boss-final-reveal--silver .boss-final-reveal__badge {
+  color: #E7F0FF;
+  background: rgba(188, 206, 234, 0.18);
+  border-color: rgba(208, 224, 248, 0.65);
+}
+
+.boss-final-reveal--silver .boss-final-reveal__burst {
+  background: radial-gradient(circle, rgba(212, 228, 250, 0.3), rgba(162, 184, 218, 0.08) 56%, transparent 74%);
+}
+
+.boss-result-card--silver {
+  border-color: rgba(196, 212, 236, 0.52);
+}
+
+.boss-result-card--silver .ending-tier-badge {
+  color: #E6EFFD;
+  background: rgba(186, 204, 232, 0.18);
+  border-color: rgba(204, 220, 244, 0.52);
+}
+
+.amulet-card--silver {
+  border-color: rgba(196, 212, 236, 0.52);
+}
+
+.screen-boss.boss-tier--silver .boss-grand-stage {
+  border-top-color: #C7D6EC;
+}
+
+.screen-boss #boss-exam-topic[hidden] {
+  display: none;
 }
