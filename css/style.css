@@ -15882,3 +15882,59 @@ button:focus-visible {
 [data-reduced-motion="true"] .cinema-motif--eclipse_585 .eclipse-river-shimmer {
   animation: none !important;
 }
+
+
+/* [QA_TEMP_UNLOCK_START] */
+.qa-temp-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.qa-temp-btn {
+  appearance: none;
+  border: 1px solid rgba(212, 175, 55, 0.36);
+  background: rgba(14, 19, 31, 0.78);
+  color: #EBD9AF;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.qa-temp-btn:hover,
+.qa-temp-btn:focus-visible {
+  background: rgba(212, 175, 55, 0.2);
+  border-color: rgba(236, 206, 108, 0.78);
+  color: #FFF6DC;
+}
+
+.qa-temp-btn--restore {
+  border-color: rgba(182, 126, 98, 0.45);
+  color: #E8C7B6;
+}
+
+.qa-temp-btn--restore:hover,
+.qa-temp-btn--restore:focus-visible {
+  background: rgba(182, 126, 98, 0.22);
+  border-color: rgba(220, 160, 128, 0.78);
+}
+
+.settings-qa-card {
+  border-color: rgba(212, 175, 55, 0.34);
+  background: linear-gradient(160deg, rgba(28, 24, 16, 0.78), rgba(13, 17, 28, 0.92));
+}
+
+.settings-qa-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+/* [QA_TEMP_UNLOCK_END] */

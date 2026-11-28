@@ -757,6 +757,135 @@ class LogosStorage {
     this._save();
     return this.data;
   }
+
+  // [QA_TEMP_UNLOCK_START]
+  hasQaBackup() {
+    try {
+      return Boolean(window.localStorage.getItem('cronicas_logos_qa_backup_v4'));
+    } catch {
+      return false;
+    }
+  }
+
+  saveQaBackupIfMissing() {
+    try {
+      if (!window.localStorage.getItem('cronicas_logos_qa_backup_v4')) {
+        window.localStorage.setItem('cronicas_logos_qa_backup_v4', JSON.stringify(this.data));
+        return true;
+      }
+    } catch {
+      // Sin almacenamiento disponible
+    }
+    return false;
+  }
+
+  applyQaUnlockAll({
+    chapters = [],
+    amulets = [],
+    menuThemes = [],
+    sealIds = [],
+    extraQuotesByChapter = {}
+  } = {}) {
+    this.saveQaBackupIfMissing();
+    const now = new Date().toISOString();
+
+    if (!this.data.achievements) {
+      this.data.achievements = createDefaultState().achievements;
+    }
+    if (!this.data.achievements.unlocked) this.data.achievements.unlocked = {};
+    if (!this.data.achievements.amulets) this.data.achievements.amulets = {};
+    if (!this.data.achievements.menuThemes) this.data.achievements.menuThemes = { archivo_clasico: true };
+    if (!this.data.achievements.stats) this.data.achievements.stats = { termsConsulted: 0, mapOpened: false };
+
+    chapters.forEach((ch) => {
+      const chId = typeof ch === 'string' ? ch : ch?.id;
+      if (!chId) return;
+      const rec = this._ensureChapter(chId);
+      rec.endingsUnlocked = { malo: true, neutral: true, real: true };
+      rec.bestSintonia = 100;
+      rec.currentSintonia = 100;
+      rec.extraScenesUnlocked = true;
+      rec.cgUnlocked = true;
+      rec.contrasteWon = true;
+      rec.bossBestScore = { correct: 7, total: 7, percent: 100 };
+      rec.relicTier = 'gold';
+      rec.bossMastered100 = true;
+      rec.completedCount = Math.max(1, rec.completedCount || 1);
+      rec.lastPlayedAt = now;
+
+      if (ch && Array.isArray(ch.termIds) && ch.termIds.length > 0) {
+        const mergedTerms = new Set([...(rec.discoveredTerms || []), ...ch.termIds]);
+        rec.discoveredTerms = Array.from(mergedTerms);
+      }
+
+      const quotesToAdd = [
+        ...(ch && Array.isArray(ch.quoteIds) ? ch.quoteIds : []),
+        ...(extraQuotesByChapter[chId] ? [extraQuotesByChapter[chId]] : [])
+      ].filter(Boolean);
+      if (quotesToAdd.length > 0) {
+        const mergedQuotes = new Set([...(rec.discoveredQuotes || []), ...quotesToAdd]);
+        rec.discoveredQuotes = Array.from(mergedQuotes);
+      }
+    });
+
+    amulets.forEach((am) => {
+      if (!am || !am.id) return;
+      this.data.achievements.amulets[am.id] = {
+        chapterId: am.chapterId || '',
+        tier: 'gold',
+        unlockedAt: now
+      };
+    });
+
+    menuThemes.forEach((t) => {
+      const tid = typeof t === 'string' ? t : t?.id;
+      if (tid) this.data.achievements.menuThemes[tid] = true;
+    });
+
+    sealIds.forEach((sid) => {
+      if (sid && !this.data.achievements.unlocked[sid]) {
+        this.data.achievements.unlocked[sid] = now;
+      }
+    });
+
+    this.data.achievements.stats.termsConsulted = Math.max(60, this.data.achievements.stats.termsConsulted || 0);
+    this.data.achievements.stats.mapOpened = true;
+    this.data.settings.testMode = true;
+    this.data.player.aiNoticeAccepted = true;
+    this.data.player.tutorialCompleted = true;
+
+    this._save();
+    return this.data;
+  }
+
+  restoreQaBackup() {
+    let raw = null;
+    try {
+      raw = window.localStorage.getItem('cronicas_logos_qa_backup_v4');
+    } catch {
+      raw = null;
+    }
+
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw);
+        this.data = sanitizeRootState(parsed);
+        window.localStorage.removeItem('cronicas_logos_qa_backup_v4');
+        this._save();
+        return { restored: true, state: this.data };
+      } catch {
+        try {
+          window.localStorage.removeItem('cronicas_logos_qa_backup_v4');
+        } catch {
+          // Silencio seguro
+        }
+      }
+    }
+
+    this.resetAllData({ preserveName: true });
+    return { restored: false, state: this.data };
+  }
+  // [QA_TEMP_UNLOCK_END]
 }
 
 export const storage = new LogosStorage();

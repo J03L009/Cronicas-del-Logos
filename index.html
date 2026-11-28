@@ -246,6 +246,12 @@
 
         <footer class="title-footer">
           <span>Archivo local · Guardado automático</span>
+          <!-- [QA_TEMP_UNLOCK_START] -->
+          <div class="qa-temp-bar" id="qa-temp-title-bar" aria-label="Herramientas temporales de QA">
+            <button type="button" class="qa-temp-btn qa-temp-btn--unlock" id="btn-qa-unlock-title">QA · Desbloquear Todo</button>
+            <button type="button" class="qa-temp-btn qa-temp-btn--restore" id="btn-qa-restore-title" hidden>QA · Restaurar Partida</button>
+          </div>
+          <!-- [QA_TEMP_UNLOCK_END] -->
         </footer>
       </div>
     </section>
@@ -1063,6 +1069,23 @@
                 </button>
               </div>
             </div>
+
+            <!-- [QA_TEMP_UNLOCK_START] -->
+            <div class="settings-card settings-qa-card" id="settings-qa-card">
+              <p class="settings-card__title">Modo QA Temporal (Inspección Completa)</p>
+              <p class="settings-card__desc" id="qa-backup-status">
+                Desbloquea al instante los 15 capítulos (3 finales), Jefes Finales 7/7 Oro, 15 amuletos, Galería, Códice completo, fondos animados y Maestría al 150%, guardando un respaldo automático de tu partida real.
+              </p>
+              <div class="settings-qa-actions">
+                <button type="button" class="btn btn--gold-solid btn--sm" id="btn-qa-unlock-settings">
+                  <span>QA · Desbloquear Todo</span>
+                </button>
+                <button type="button" class="btn btn--secondary btn--sm" id="btn-qa-restore-settings">
+                  <span>QA · Restaurar Partida</span>
+                </button>
+              </div>
+            </div>
+            <!-- [QA_TEMP_UNLOCK_END] -->
 
             <div class="settings-card settings-backup-card">
               <p class="settings-card__title">Respaldo de progreso (v4)</p>

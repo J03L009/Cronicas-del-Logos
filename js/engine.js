@@ -23,7 +23,10 @@ import {
 } from './archiveViews.js';
 import {
   getExtraCinematicScript,
-  renderExtraCinemaMotifSvg
+  renderExtraCinemaMotifSvg,
+  // [QA_TEMP_UNLOCK_START]
+  EXTRA_CINEMATIC_SCRIPTS
+  // [QA_TEMP_UNLOCK_END]
 } from './extraCinematic.js';
 import { CHAPTER_VISUAL_THEMES } from './portraits.js';
 import {
@@ -287,6 +290,9 @@ class LogosEngine {
       this._refreshTitleStats();
       this._refreshPlayerIdentity();
       this._renderSubjectsGrid();
+      // [QA_TEMP_UNLOCK_START]
+      this._bindQaTempControls();
+      // [QA_TEMP_UNLOCK_END]
 
       if (this.allChapters.length > 0) {
         this.activeChapter = this.allChapters[0];
@@ -2381,6 +2387,138 @@ class LogosEngine {
     this._showGlobalToast(res.message);
     this.closeSettings();
   }
+
+  // [QA_TEMP_UNLOCK_START]
+  _bindQaTempControls() {
+    if (this._qaTempBound) {
+      this._syncQaButtonsUi();
+      return;
+    }
+    this._qaTempBound = true;
+
+    const unlockIds = ['btn-qa-unlock-title', 'btn-qa-unlock-settings'];
+    const restoreIds = ['btn-qa-restore-title', 'btn-qa-restore-settings'];
+
+    unlockIds.forEach((id) => {
+      const btn = document.getElementById(id);
+      if (btn) {
+        btn.addEventListener('click', () => this.runQaUnlockAll());
+      }
+    });
+
+    restoreIds.forEach((id) => {
+      const btn = document.getElementById(id);
+      if (btn) {
+        btn.addEventListener('click', () => this.runQaRestoreBackup());
+      }
+    });
+
+    this._syncQaButtonsUi();
+  }
+
+  _syncQaButtonsUi() {
+    const hasBackup = storage.hasQaBackup();
+    const titleRestore = document.getElementById('btn-qa-restore-title');
+    if (titleRestore) titleRestore.hidden = !hasBackup;
+
+    const statusEl = document.getElementById('qa-backup-status');
+    if (statusEl) {
+      statusEl.textContent = hasBackup
+        ? 'Modo QA activo · Tu partida original está respaldada en cronicas_logos_qa_backup_v4. Pulsa «QA · Restaurar Partida» cuando termines de inspeccionar.'
+        : 'Desbloquea al instante los 15 capítulos (3 finales), Jefes Finales 7/7 Oro, 15 amuletos, Galería, Códice completo, fondos animados y Maestría al 150%, guardando un respaldo automático de tu partida real.';
+    }
+  }
+
+  _refreshUiAfterQaChange() {
+    const settings = storage.getSettings();
+    this._applyReadingComfort(settings);
+    this._applyTitleMenuTheme();
+    this._refreshPlayerIdentity();
+    this._refreshTitleStats();
+    this._renderSelectorCurrentView();
+    if (typeof this._renderMenuThemesGrid === 'function') {
+      this._renderMenuThemesGrid();
+    }
+    if (this.dom.btnToggleTestMode) {
+      const on = Boolean(settings.testMode);
+      this.dom.btnToggleTestMode.setAttribute('aria-checked', String(on));
+      this.dom.btnToggleTestMode.classList.toggle('is-on', on);
+    }
+    if (this.dom.modalGallery && !this.dom.modalGallery.hidden) {
+      this.openGallery();
+    }
+    if (this.dom.modalSeals && !this.dom.modalSeals.hidden) {
+      this.openSeals();
+    }
+    this._syncQaButtonsUi();
+  }
+
+  async runQaUnlockAll() {
+    audio.ensureUnlocked();
+    const manifestCaps = (this.manifest?.materias || []).flatMap((m) => Array.isArray(m?.capitulos) ? m.capitulos : []);
+    const byId = new Map();
+    [...manifestCaps, ...(this.allChapters || [])].forEach((c) => {
+      if (!c || !c.id) return;
+      if (c.estado && c.estado !== 'disponible') return;
+      const prev = byId.get(c.id) || {};
+      byId.set(c.id, { ...prev, ...c });
+    });
+    Object.keys(EXTRA_CINEMATIC_SCRIPTS || {}).forEach((chId) => {
+      if (!byId.has(chId)) byId.set(chId, { id: chId });
+    });
+    const playable = Array.from(byId.values());
+
+    // Recolecta conceptos del Códice (codice.csv) y citas ya cargadas en memoria para todos los capítulos
+    const chapterPayloads = await Promise.all(
+      playable.map(async (cap) => {
+        let termIds = Array.isArray(cap.codice) ? cap.codice.map((t) => t.id).filter(Boolean) : [];
+        const quoteIds = Array.isArray(cap.frasesCelebres)
+          ? cap.frasesCelebres.map((q) => q.id || q.frase).filter(Boolean)
+          : [];
+        if (termIds.length === 0 && cap.carpetaCsv) {
+          try {
+            const rows = await fetchCsvObjects(`${cap.carpetaCsv}/codice.csv`);
+            if (Array.isArray(rows)) {
+              termIds = rows.map((r) => r.id).filter(Boolean);
+            }
+          } catch {
+            // Silencio seguro
+          }
+        }
+        return { id: cap.id, termIds, quoteIds };
+      })
+    );
+
+    const extraQuotesByChapter = {};
+    Object.entries(EXTRA_CINEMATIC_SCRIPTS || {}).forEach(([chId, sc]) => {
+      if (sc && sc.finalQuote) extraQuotesByChapter[chId] = sc.finalQuote;
+    });
+
+    storage.applyQaUnlockAll({
+      chapters: chapterPayloads,
+      amulets: getAllBossAmulets(),
+      menuThemes: MENU_THEMES,
+      sealIds: ARCHIVE_SEALS.map((s) => s.id),
+      extraQuotesByChapter
+    });
+
+    this._refreshUiAfterQaChange();
+    audio.playSfx('ending_real');
+    this._showGlobalToast('Modo QA activo: 15 capítulos, Códice, Galería, Fondos y Maestría al 150% desbloqueados.');
+  }
+
+  runQaRestoreBackup() {
+    audio.ensureUnlocked();
+    const res = storage.restoreQaBackup();
+    this._refreshUiAfterQaChange();
+    audio.playSfx('choice');
+    this._showGlobalToast(
+      res.restored
+        ? 'Partida original restaurada desde el respaldo QA.'
+        : 'Sin respaldo previo: progreso reiniciado al estado inicial.'
+    );
+  }
+  // [QA_TEMP_UNLOCK_END]
 
   _syncVoicePlaybackButtons() {
     const state = audio.getSpeechState();
