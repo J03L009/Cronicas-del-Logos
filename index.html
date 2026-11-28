@@ -1139,33 +1139,46 @@
       </div>
     </div>
 
-    <!-- ==================== MODAL GALERÍA DEL ARCHIVO (CGs SVG) ==================== -->
+    <!-- ==================== MODAL GALERÍA DEL ARCHIVO (SALA DE EXPOSICIÓN) ==================== -->
     <div id="modal-gallery" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="gallery-modal-title" hidden>
-      <div class="modal-sheet">
-        <header class="modal-header">
-          <div>
+      <div class="modal-sheet modal-sheet--gallery">
+        <header class="modal-header gallery-modal-header">
+          <div class="gallery-header-copy">
             <h2 id="gallery-modal-title" class="modal-title">Galería del Archivo</h2>
-            <p class="modal-subtitle" id="gallery-count-label">Escenas Recompensa de Lectura profunda</p>
+            <p class="modal-subtitle" id="gallery-count-label">0 de 15 escenas recompensa desbloqueadas</p>
           </div>
           <button type="button" class="icon-btn" id="btn-close-gallery" aria-label="Cerrar Galería">
             <span class="icon-slot" data-icon="close"></span>
           </button>
         </header>
-        <div class="modal-body gallery-modal-body">
-          <div class="carousel-shell carousel-shell--gallery">
-            <div class="carousel-track carousel-track--gallery" id="gallery-track" role="list" aria-label="Escenas recompensa SVG" tabindex="0"></div>
-            <div class="carousel-controls">
-              <button type="button" class="carousel-nav-btn" id="btn-gallery-prev" aria-label="Escena anterior">
-                <span class="icon-slot icon-slot--xs" data-icon="chevron-left"></span>
-              </button>
-              <span class="carousel-counter" id="gallery-counter">1 / 7</span>
-              <div class="carousel-dots" id="gallery-dots" role="tablist"></div>
-              <button type="button" class="carousel-nav-btn" id="btn-gallery-next" aria-label="Siguiente escena">
-                <span class="icon-slot icon-slot--xs" data-icon="chevron-right"></span>
-              </button>
-            </div>
+
+        <div class="gallery-toolbar" aria-label="Filtros y progreso de la Galería">
+          <div class="gallery-filter-pills" id="gallery-filter-pills" role="tablist" aria-label="Filtrar escenas">
+            <button type="button" class="gallery-filter-pill is-active" role="tab" aria-selected="true" data-gallery-filter="all">Todas</button>
+            <button type="button" class="gallery-filter-pill" role="tab" aria-selected="false" data-gallery-filter="unlocked">Desbloqueadas</button>
+            <button type="button" class="gallery-filter-pill" role="tab" aria-selected="false" data-gallery-filter="locked">Bloqueadas</button>
+          </div>
+          <div class="gallery-progress-track" aria-hidden="true">
+            <div class="gallery-progress-fill" id="gallery-progress-fill"></div>
           </div>
         </div>
+
+        <div class="modal-body gallery-modal-body">
+          <div class="gallery-stage" id="gallery-track" role="region" aria-live="polite" aria-label="Escena recompensa seleccionada" tabindex="0"></div>
+        </div>
+
+        <footer class="gallery-pagination" aria-label="Navegación de la Galería">
+          <button type="button" class="carousel-nav-btn gallery-nav-btn" id="btn-gallery-prev" aria-label="Escena anterior">
+            <span class="icon-slot icon-slot--xs" data-icon="chevron-left"></span>
+          </button>
+          <div class="gallery-pagination__center">
+            <span class="carousel-counter gallery-counter" id="gallery-counter">1 / 15</span>
+            <select class="gallery-jump-select" id="gallery-jump-select" aria-label="Ir directamente a un capítulo"></select>
+          </div>
+          <button type="button" class="carousel-nav-btn gallery-nav-btn" id="btn-gallery-next" aria-label="Siguiente escena">
+            <span class="icon-slot icon-slot--xs" data-icon="chevron-right"></span>
+          </button>
+        </footer>
       </div>
     </div>
 
@@ -1174,10 +1187,21 @@
       <button type="button" class="icon-btn cg-lightbox__close" id="btn-close-lightbox" aria-label="Cerrar vista completa">
         <span class="icon-slot" data-icon="close"></span>
       </button>
-      <div class="cg-lightbox__art" id="cg-lightbox-art"></div>
-      <div class="cg-lightbox__caption">
-        <strong id="cg-lightbox-title"></strong>
-        <p id="cg-lightbox-text"></p>
+      <div class="cg-lightbox__inner">
+        <div class="cg-lightbox__art" id="cg-lightbox-art"></div>
+        <div class="cg-lightbox__caption">
+          <span class="cg-lightbox__kicker" id="cg-lightbox-kicker"></span>
+          <strong id="cg-lightbox-title"></strong>
+          <blockquote class="cg-lightbox__quote" id="cg-lightbox-quote"></blockquote>
+          <p id="cg-lightbox-text"></p>
+          <div class="cg-lightbox__actions">
+            <button type="button" class="btn btn--gold-solid btn--sm" id="btn-lightbox-replay" hidden>
+              <span class="icon-slot icon-slot--xs" data-icon="play"></span>
+              <span>Revivir escena</span>
+            </button>
+            <button type="button" class="btn btn--ghost btn--sm" id="btn-lightbox-back">Volver a la Galería</button>
+          </div>
+        </div>
       </div>
     </div>
 

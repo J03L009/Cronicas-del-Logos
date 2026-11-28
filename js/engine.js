@@ -18,6 +18,7 @@ import { CharacterPresenceController } from './lipSync.js';
 import {
   CHAPTER_NARRATIVE_THREADS,
   CHAPTER_CG_META,
+  EXTRA_SCENE_QUOTES,
   renderLogosMapSvg
 } from './archiveViews.js';
 import { CHAPTER_VISUAL_THEMES } from './portraits.js';
@@ -6517,75 +6518,361 @@ class LogosEngine {
     audio.playSfx('codice_close');
   }
 
+  _buildGalleryEntries() {
+    const playableChapters = (this.allChapters || [])
+      .filter((c) => c && c.estado === 'disponible' && Boolean(c.carpetaCsv))
+      .sort((a, b) => (a.orden || 0) - (b.orden || 0));
+
+    const settings = storage.getSettings();
+    const seen = new Set();
+    const list = [];
+
+    playableChapters.forEach((cap, idx) => {
+      seen.add(cap.id);
+      const meta = CHAPTER_CG_META[cap.id] || {};
+      const rec = storage.getChapter(cap.id);
+      const isTrulyUnlocked = Boolean(rec.cgUnlocked || rec.endingsUnlocked?.real);
+      const isUnlocked = Boolean(isTrulyUnlocked || settings.testMode);
+      const roman = this._toRomanNumeral(cap.orden || idx + 1);
+      const cover = resolveChapterCover(cap.id);
+      const rewardTheme = getMenuThemeForChapter(cap.id);
+      const philosopher = cap.autorNombre || meta.subtitle || cap.titulo;
+
+      list.push({
+        chapterId: cap.id,
+        orden: cap.orden || idx + 1,
+        roman,
+        kicker: `CAPÍTULO ${roman} · ${philosopher.toUpperCase()}`,
+        philosopher,
+        title: meta.title || cap.titulo,
+        subtitle: meta.subtitle || `${philosopher} · Final Real`,
+        quote: meta.quote || EXTRA_SCENE_QUOTES[cap.id] || cap.matizClave || '',
+        caption: meta.caption || cap.subtitulo || '',
+        accent: this._ensureReadableAccent(meta.accent || cap.colorAcento || '#D4AF37'),
+        artSrc: (rewardTheme && rewardTheme.src) || (cover && cover.src) || null,
+        renderSvg: typeof meta.renderSvg === 'function' ? meta.renderSvg : null,
+        isUnlocked,
+        isTrulyUnlocked,
+        requirementText: `Alcanza el Final Real (más de 90% de Sintonía en Lectura profunda) en el Capítulo ${roman}.`
+      });
+    });
+
+    // Respaldo si algún capítulo aún no se cargó en allChapters
+    if (list.length === 0) {
+      Object.entries(CHAPTER_CG_META).forEach(([chId, meta], idx) => {
+        if (seen.has(chId)) return;
+        const rec = storage.getChapter(chId);
+        const isTrulyUnlocked = Boolean(rec.cgUnlocked || rec.endingsUnlocked?.real);
+        const isUnlocked = Boolean(isTrulyUnlocked || settings.testMode);
+        const roman = this._toRomanNumeral(idx + 1);
+        const cover = resolveChapterCover(chId);
+        list.push({
+          chapterId: chId,
+          orden: idx + 1,
+          roman,
+          kicker: `CAPÍTULO ${roman} · ${(meta.subtitle || '').toUpperCase()}`,
+          philosopher: meta.subtitle || `Capítulo ${roman}`,
+          title: meta.title,
+          subtitle: meta.subtitle,
+          quote: meta.quote || EXTRA_SCENE_QUOTES[chId] || '',
+          caption: meta.caption || '',
+          accent: this._ensureReadableAccent(meta.accent || '#D4AF37'),
+          artSrc: (cover && cover.src) || null,
+          renderSvg: typeof meta.renderSvg === 'function' ? meta.renderSvg : null,
+          isUnlocked,
+          isTrulyUnlocked,
+          requirementText: `Alcanza el Final Real en Lectura profunda en el Capítulo ${roman}.`
+        });
+      });
+    }
+
+    return list;
+  }
+
+  _bindGalleryEventsOnce() {
+    if (this._galleryEventsBound) return;
+    this._galleryEventsBound = true;
+
+    const filterWrap = document.getElementById('gallery-filter-pills');
+    if (filterWrap) {
+      filterWrap.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-gallery-filter]');
+        if (!btn) return;
+        const nextFilter = btn.dataset.galleryFilter || 'all';
+        if (nextFilter === this._galleryFilter) return;
+        this._galleryFilter = nextFilter;
+        this._galleryIndex = 0;
+        filterWrap.querySelectorAll('[data-gallery-filter]').forEach((b) => {
+          const active = b.dataset.galleryFilter === nextFilter;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        this._renderGalleryExhibit();
+        audio.playSfx('ui_click');
+      });
+    }
+
+    const prevBtn = this.dom.btnGalleryPrev;
+    const nextBtn = this.dom.btnGalleryNext;
+    if (prevBtn) prevBtn.addEventListener('click', () => this._stepGallery(-1));
+    if (nextBtn) nextBtn.addEventListener('click', () => this._stepGallery(1));
+
+    const jumpSelect = document.getElementById('gallery-jump-select');
+    if (jumpSelect) {
+      jumpSelect.addEventListener('change', (e) => {
+        const idx = Number(e.target.value);
+        if (Number.isFinite(idx)) {
+          this._galleryIndex = idx;
+          this._renderGalleryExhibit();
+          audio.playSfx('carousel');
+        }
+      });
+    }
+
+    const lbBack = document.getElementById('btn-lightbox-back');
+    if (lbBack) lbBack.addEventListener('click', () => this.closeCgLightbox());
+
+    const lbReplay = document.getElementById('btn-lightbox-replay');
+    if (lbReplay) {
+      lbReplay.addEventListener('click', () => {
+        const chId = lbReplay.dataset.chapterId;
+        if (chId) {
+          this.closeCgLightbox();
+          this.replayExtraSceneFromGallery(chId);
+        }
+      });
+    }
+
+    // Navegación por teclado (ArrowLeft / ArrowRight / Escape)
+    window.addEventListener('keydown', (e) => {
+      if (this.dom.cgLightbox && !this.dom.cgLightbox.hidden) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          this.closeCgLightbox();
+        }
+        return;
+      }
+      if (!this.dom.modalGallery || this.dom.modalGallery.hidden) return;
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        this._stepGallery(-1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        this._stepGallery(1);
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        this.closeGallery();
+      }
+    }, true);
+
+    // Gesto táctil horizontal suave sobre el escenario de exposición
+    if (this.dom.galleryTrack) {
+      let sx = 0;
+      let sy = 0;
+      this.dom.galleryTrack.addEventListener('touchstart', (e) => {
+        if (!e.touches || !e.touches[0]) return;
+        sx = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
+      }, { passive: true });
+      this.dom.galleryTrack.addEventListener('touchend', (e) => {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - sx;
+        const dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          this._stepGallery(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+    }
+  }
+
+  _getFilteredGalleryEntries() {
+    const all = this._galleryEntries || [];
+    if (this._galleryFilter === 'unlocked') return all.filter((item) => item.isUnlocked);
+    if (this._galleryFilter === 'locked') return all.filter((item) => !item.isUnlocked);
+    return all;
+  }
+
+  _stepGallery(delta) {
+    const list = this._getFilteredGalleryEntries();
+    if (list.length <= 1) return;
+    this._galleryIndex = (this._galleryIndex + delta + list.length) % list.length;
+    this._renderGalleryExhibit();
+    audio.playSfx('carousel');
+  }
+
+  _renderGalleryExhibit() {
+    const stage = this.dom.galleryTrack;
+    if (!stage) return;
+
+    const list = this._getFilteredGalleryEntries();
+    const jumpSelect = document.getElementById('gallery-jump-select');
+    const progressFill = document.getElementById('gallery-progress-fill');
+
+    if (list.length === 0) {
+      const msg = this._galleryFilter === 'unlocked'
+        ? 'Aún no has desbloqueado ninguna escena recompensa. Alcanza el Final Real en Lectura profunda para revelarlas aquí.'
+        : 'Todas las escenas recompensa ya han sido desbloqueadas en tu Archivo.';
+      stage.innerHTML = `
+        <div class="gallery-empty-state">
+          <span class="icon-slot icon-slot--lg">${getIcon('gallery')}</span>
+          <p>${msg}</p>
+        </div>
+      `;
+      if (this.dom.galleryCounter) this.dom.galleryCounter.textContent = '0 / 0';
+      if (jumpSelect) jumpSelect.innerHTML = '<option value="0">Sin elementos</option>';
+      if (this.dom.btnGalleryPrev) this.dom.btnGalleryPrev.disabled = true;
+      if (this.dom.btnGalleryNext) this.dom.btnGalleryNext.disabled = true;
+      if (progressFill) progressFill.style.width = '0%';
+      return;
+    }
+
+    const safeIdx = Math.max(0, Math.min(list.length - 1, this._galleryIndex || 0));
+    this._galleryIndex = safeIdx;
+    const item = list[safeIdx];
+
+    const artMarkup = item.artSrc
+      ? `<img class="gallery-exhibit__img" src="${item.artSrc}" alt="Ilustración de ${item.title}" decoding="async" draggable="false"/>`
+      : (item.renderSvg ? item.renderSvg() : '');
+
+    stage.innerHTML = `
+      <article class="gallery-exhibit${item.isUnlocked ? '' : ' gallery-exhibit--locked'}" style="--card-accent:${item.accent};">
+        <div class="gallery-exhibit__media">
+          ${artMarkup}
+          ${item.isUnlocked ? '' : `
+            <div class="gallery-exhibit__veil">
+              <div class="gallery-exhibit__seal-emblem" aria-hidden="true">
+                <span class="icon-slot icon-slot--lg">${getIcon('lock')}</span>
+              </div>
+              <span class="gallery-exhibit__lock-kicker">ESCENA VELADA</span>
+              <p class="gallery-exhibit__lock-req">${item.requirementText}</p>
+            </div>
+          `}
+        </div>
+
+        <div class="gallery-exhibit__details">
+          <div class="gallery-exhibit__meta-row">
+            <span class="gallery-exhibit__kicker">${item.kicker}</span>
+            <span class="gallery-exhibit__status${item.isUnlocked ? ' is-unlocked' : ''}">
+              ${item.isUnlocked ? 'Final Real' : 'Bloqueada'}
+            </span>
+          </div>
+
+          <h3 class="gallery-exhibit__title">${item.isUnlocked ? item.title : `Escena Recompensa · Capítulo ${item.roman}`}</h3>
+
+          ${item.isUnlocked && item.quote ? `
+            <blockquote class="gallery-exhibit__quote">“${item.quote}”</blockquote>
+          ` : ''}
+
+          <p class="gallery-exhibit__caption">
+            ${item.isUnlocked ? item.caption : item.requirementText}
+          </p>
+
+          ${item.isUnlocked ? `
+            <div class="gallery-exhibit__actions">
+              <button type="button" class="btn btn--secondary gallery-action-btn" data-open-cg="${item.chapterId}">
+                <span class="icon-slot icon-slot--xs">${getIcon('gallery')}</span>
+                <span>Ver en grande</span>
+              </button>
+              <button type="button" class="btn btn--gold-solid gallery-action-btn" data-replay-extra="${item.chapterId}">
+                <span class="icon-slot icon-slot--xs">${getIcon('play')}</span>
+                <span>Revivir escena</span>
+              </button>
+            </div>
+          ` : ''}
+        </div>
+      </article>
+    `;
+
+    const openBtn = stage.querySelector('[data-open-cg]');
+    if (openBtn) openBtn.addEventListener('click', () => this.openCgLightbox(item));
+
+    const replayBtn = stage.querySelector('[data-replay-extra]');
+    if (replayBtn) replayBtn.addEventListener('click', () => this.replayExtraSceneFromGallery(item.chapterId));
+
+    if (this.dom.galleryCounter) {
+      this.dom.galleryCounter.textContent = `${safeIdx + 1} / ${list.length}`;
+    }
+    if (progressFill) {
+      progressFill.style.width = `${Math.round(((safeIdx + 1) / list.length) * 100)}%`;
+    }
+    if (this.dom.btnGalleryPrev) this.dom.btnGalleryPrev.disabled = list.length <= 1;
+    if (this.dom.btnGalleryNext) this.dom.btnGalleryNext.disabled = list.length <= 1;
+
+    if (jumpSelect) {
+      jumpSelect.innerHTML = list.map((entry, idx) =>
+        `<option value="${idx}"${idx === safeIdx ? ' selected' : ''}>Cap. ${entry.roman} · ${entry.philosopher}</option>`
+      ).join('');
+    }
+  }
+
+  async replayExtraSceneFromGallery(chapterId) {
+    const meta = this._findChapterMetaById(chapterId);
+    if (!meta || !meta.carpetaCsv) return;
+    audio.ensureUnlocked();
+    try {
+      this.activeChapter = await this._loadChapterFromCsv(meta);
+    } catch (err) {
+      this._showGlobalToast('No se pudo cargar la escena extra.');
+      console.error(err);
+      return;
+    }
+    this._applyChapterTheme(this.activeChapter.colorAcento || this.activeChapter.temaColor, this.activeChapter.id);
+    preloadChapterBackground(this.activeChapter.id);
+    const chapterCharId = this.activeChapter.jefe_final?.personaje || meta.personajeId || null;
+    if (chapterCharId) preloadCharacterExpressions(chapterCharId);
+
+    const saved = storage.getChapter(chapterId);
+    this.vn = {
+      mode: 'extra',
+      readingMode: 'profunda',
+      blockedRealByMode: false,
+      nodeId: this.activeChapter.nodoInicial,
+      currentNode: null,
+      sequenceList: [],
+      sequenceIndex: 0,
+      endingType: 'real',
+      sintonia: Math.max(95, saved.bestSintonia || 95),
+      history: [],
+      modeChoicePlan: null
+    };
+    this.closeGallery();
+    this.startExtraScenes();
+  }
+
   openGallery(focusChapterId = null) {
     if (!this.dom.modalGallery) return;
     this._hideMicroTip();
     this._cancelAutoAdvance();
-    const entries = Object.entries(CHAPTER_CG_META);
-    const settings = storage.getSettings();
-    let unlockedTotal = 0;
+    this._bindGalleryEventsOnce();
 
-    this.dom.galleryTrack.innerHTML = '';
-    let initialIdx = 0;
+    this._galleryEntries = this._buildGalleryEntries();
+    this._galleryFilter = 'all';
 
-    entries.forEach(([chId, cg], idx) => {
-      if (chId === focusChapterId) initialIdx = idx;
-      const rec = storage.getChapter(chId);
-      const isUnlocked = Boolean(rec.cgUnlocked || rec.endingsUnlocked.real || settings.testMode);
-      if (rec.cgUnlocked || rec.endingsUnlocked.real) unlockedTotal += 1;
-
-      const card = document.createElement('article');
-      card.setAttribute('role', 'listitem');
-      card.className = `cg-card carousel-card${isUnlocked ? '' : ' cg-card--locked'}`;
-      card.style.setProperty('--card-accent', this._ensureReadableAccent(cg.accent));
-      card.innerHTML = `
-        <div class="cg-card__art">
-          ${cg.renderSvg()}
-          ${isUnlocked ? '' : `
-            <div class="cg-card__lock-overlay">
-              <span class="icon-slot icon-slot--lg">${getIcon('lock')}</span>
-              <span>Desbloquea el Final Real en Lectura profunda</span>
-            </div>
-          `}
-        </div>
-        <div class="cg-card__body">
-          <span class="cg-card__sub">${cg.subtitle}</span>
-          <h3 class="cg-card__title">${cg.title}</h3>
-          <p class="cg-card__caption">${isUnlocked ? cg.caption : 'Restaura el Final Real de este capítulo para contemplar la ilustración completa.'}</p>
-          ${isUnlocked ? `
-            <button type="button" class="btn btn--secondary btn--sm" data-open-cg="${chId}">
-              <span class="icon-slot icon-slot--xs">${getIcon('gallery')}</span>
-              <span>Ver a pantalla completa</span>
-            </button>
-          ` : ''}
-        </div>
-      `;
-
-      const openBtn = card.querySelector('[data-open-cg]');
-      if (openBtn) {
-        openBtn.addEventListener('click', () => this.openCgLightbox(cg));
-      }
-
-      this.dom.galleryTrack.appendChild(card);
-    });
-
-    if (this.dom.galleryCountLabel) {
-      this.dom.galleryCountLabel.textContent = `${unlockedTotal} de ${entries.length} escenas recompensa desbloqueadas`;
+    const filterWrap = document.getElementById('gallery-filter-pills');
+    if (filterWrap) {
+      filterWrap.querySelectorAll('[data-gallery-filter]').forEach((b) => {
+        const active = b.dataset.galleryFilter === 'all';
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
     }
 
-    this.dom.modalGallery.hidden = false;
-    this.galleryCarousel = createHorizontalCarousel({
-      trackEl: this.dom.galleryTrack,
-      prevBtn: this.dom.btnGalleryPrev,
-      nextBtn: this.dom.btnGalleryNext,
-      dotsEl: this.dom.galleryDots,
-      counterEl: this.dom.galleryCounter,
-      initialIndex: initialIdx,
-      onChange: () => audio.playSfx('carousel')
-    });
+    const total = this._galleryEntries.length;
+    const unlockedCount = this._galleryEntries.filter((e) => e.isTrulyUnlocked).length;
+    if (this.dom.galleryCountLabel) {
+      this.dom.galleryCountLabel.textContent = `${unlockedCount} de ${total} escenas recompensa desbloqueadas`;
+    }
 
+    const focusIdx = focusChapterId
+      ? this._galleryEntries.findIndex((e) => e.chapterId === focusChapterId)
+      : 0;
+    this._galleryIndex = focusIdx >= 0 ? focusIdx : 0;
+
+    this._renderGalleryExhibit();
+    this.dom.modalGallery.hidden = false;
     audio.playSfx('codice_open');
-    this._showMicroTip('gallery_swipe', 'Desliza para explorar las escenas recompensa');
   }
 
   closeGallery() {
@@ -6594,11 +6881,25 @@ class LogosEngine {
     audio.playSfx('codice_close');
   }
 
-  openCgLightbox(cg) {
-    if (!this.dom.cgLightbox || !cg) return;
-    this.dom.cgLightboxArt.innerHTML = cg.renderSvg();
-    this.dom.cgLightboxTitle.textContent = `${cg.title} · ${cg.subtitle}`;
-    this.dom.cgLightboxText.textContent = cg.caption;
+  openCgLightbox(item) {
+    if (!this.dom.cgLightbox || !item) return;
+    this.dom.cgLightboxArt.innerHTML = item.artSrc
+      ? `<img class="cg-lightbox__img" src="${item.artSrc}" alt="Ilustración de ${item.title}" decoding="async" draggable="false"/>`
+      : (item.renderSvg ? item.renderSvg() : '');
+    const kickerEl = document.getElementById('cg-lightbox-kicker');
+    if (kickerEl) kickerEl.textContent = item.kicker || item.subtitle || '';
+    this.dom.cgLightboxTitle.textContent = item.title || '';
+    const quoteEl = document.getElementById('cg-lightbox-quote');
+    if (quoteEl) {
+      quoteEl.textContent = item.quote ? `“${item.quote}”` : '';
+      quoteEl.hidden = !item.quote;
+    }
+    this.dom.cgLightboxText.textContent = item.caption || '';
+    const replayBtn = document.getElementById('btn-lightbox-replay');
+    if (replayBtn) {
+      replayBtn.hidden = !item.chapterId;
+      replayBtn.dataset.chapterId = item.chapterId || '';
+    }
     this.dom.cgLightbox.hidden = false;
     audio.playSfx('quote');
   }

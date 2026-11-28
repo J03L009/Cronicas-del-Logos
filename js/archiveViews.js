@@ -385,6 +385,7 @@ export const CHAPTER_CG_META = {
     id: 'cg_anaxagoras',
     title: 'Claridad del Nous sobre Atenas',
     subtitle: 'Anaxágoras de Clazomenai · Final Real',
+    quote: 'Lo que aparece ante nuestros ojos es una ventana hacia lo invisible.',
     caption: 'En todo hay una parte de todo, excepto del Nous: la inteligencia pura que ordena el movimiento del cielo.',
     accent: '#5B7FC7',
     renderSvg: () => `
@@ -407,7 +408,118 @@ export const CHAPTER_CG_META = {
         <circle cx="62" cy="206" r="5" fill="#8CD6F2"/>
         <path d="M0 398 L72 384 L126 392 L234 382 L288 394 L360 386 L360 460 L0 460 Z" fill="#101522"/>
       </svg>`
+  },
+  fil_09_democrito: {
+    id: 'cg_democrito',
+    title: 'Claridad de Abdera en el Vacío',
+    subtitle: 'Demócrito de Abdera · Final Real',
+    quote: 'La alegría de vivir nace de la medida y de la serenidad del ánimo.',
+    caption: 'Solo existen átomos indivisibles y vacío; comprender su orden transforma el temor en curiosidad serena.',
+    accent: '#42A8B8',
+    renderSvg: () => `
+      <svg viewBox="0 0 360 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración CG: Átomos y vacío en la costa de Abdera">
+        <rect width="360" height="225" fill="#0D2230"/>
+        <ellipse cx="180" cy="112" rx="112" ry="44" transform="rotate(-24 180 112)" fill="none" stroke="#5EC8DA" stroke-opacity="0.65" stroke-width="1.6"/>
+        <ellipse cx="180" cy="112" rx="112" ry="44" transform="rotate(24 180 112)" fill="none" stroke="#F5DA8A" stroke-opacity="0.65" stroke-width="1.6"/>
+        <circle cx="180" cy="112" r="22" fill="#42A8B8" fill-opacity="0.3" stroke="#FFF0BE" stroke-width="1.8"/>
+      </svg>`
+  },
+  fil_10_protagoras: {
+    id: 'cg_protagoras',
+    title: 'Medida y Palabra en el Pórtico',
+    subtitle: 'Protágoras de Abdera · Final Real',
+    quote: 'Sobre todo asunto existen dos razones contrapuestas que conviene sopesar con cuidado.',
+    caption: 'Escuchar ambas caras antes de decidir convierte la palabra cívica en puente de convivencia justa.',
+    accent: '#D47C52',
+    renderSvg: () => `
+      <svg viewBox="0 0 360 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración CG: La balanza y el pórtico de Atenas">
+        <rect width="360" height="225" fill="#23141B"/>
+        <line x1="180" y1="42" x2="180" y2="180" stroke="#F5DA8A" stroke-width="2.4"/>
+        <line x1="92" y1="76" x2="268" y2="76" stroke="#FFF0BE" stroke-width="2.4"/>
+        <path d="M92 76 L72 128 H112 Z M268 76 L248 128 H288 Z" fill="none" stroke="#E89D72" stroke-width="1.6"/>
+      </svg>`
+  },
+  fil_11_socrates: {
+    id: 'cg_socrates',
+    title: 'Lucidez del Ágora de Atenas',
+    subtitle: 'Sócrates · Final Real',
+    quote: 'Solo sé que nada sé, y por eso nunca dejo de examinar y aprender.',
+    caption: 'Reconocer los límites de nuestro saber abre el diálogo honesto y orienta el cuidado del alma.',
+    accent: '#C9A449',
+    renderSvg: () => `
+      <svg viewBox="0 0 360 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración CG: La brújula del Ágora">
+        <rect width="360" height="225" fill="#131E1F"/>
+        <circle cx="180" cy="112" r="78" fill="none" stroke="#C9A449" stroke-dasharray="5 5" stroke-width="1.4"/>
+        <polygon points="180,38 194,98 254,112 194,126 180,186 166,126 106,112 166,98" fill="#E8C962" fill-opacity="0.24" stroke="#FFF2C4" stroke-width="1.6"/>
+      </svg>`
+  },
+  fil_12_platon: {
+    id: 'cg_platon',
+    title: 'Claridad de la Academia',
+    subtitle: 'Platón · Final Real',
+    quote: 'La justicia es la armonía que nace cuando cada parte cumple su medida bajo la guía de la razón.',
+    caption: 'Más allá de las sombras cambiantes, el diálogo educa la mirada hacia modelos estables y ordena el alma.',
+    accent: '#768AD6',
+    renderSvg: () => `
+      <svg viewBox="0 0 360 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración CG: El compás y la Idea en la Academia">
+        <rect width="360" height="225" fill="#0F1830"/>
+        <circle cx="180" cy="112" r="76" fill="none" stroke="#768AD6" stroke-width="1.6"/>
+        <polygon points="180,44 242,152 118,152" fill="#768AD6" fill-opacity="0.24" stroke="#FFF0BE" stroke-width="1.8"/>
+      </svg>`
+  },
+  fil_13_aristoteles: {
+    id: 'cg_aristoteles',
+    title: 'Equilibrio del Liceo',
+    subtitle: 'Aristóteles de Estagira · Final Real',
+    quote: 'La virtud es el punto de equilibrio entre dos extremos, guiado por la prudencia en cada acción.',
+    caption: 'Observar con rigor la naturaleza y entrenar hábitos constantes sostienen una vida lograda.',
+    accent: '#CE924A',
+    renderSvg: () => `
+      <svg viewBox="0 0 360 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración CG: El eje y el justo medio en el Liceo">
+        <rect width="360" height="225" fill="#24180E"/>
+        <line x1="72" y1="112" x2="288" y2="112" stroke="#FFF0BE" stroke-width="2"/>
+        <line x1="180" y1="36" x2="180" y2="188" stroke="#F5DA8A" stroke-width="1.6"/>
+        <circle cx="180" cy="112" r="34" fill="#CE924A" fill-opacity="0.26" stroke="#FFF0BE" stroke-width="1.8"/>
+      </svg>`
+  },
+  fil_14_epicuro: {
+    id: 'cg_epicuro',
+    title: 'Paz Serena del Jardín',
+    subtitle: 'Epicuro · Final Real',
+    quote: 'De todos los bienes que ofrece la sabiduría para una vida dichosa, el mayor es la amistad.',
+    caption: 'Distinguir los deseos naturales de los vanos disipa los miedos infundados y abre paso a la calma.',
+    accent: '#6AA878',
+    renderSvg: () => `
+      <svg viewBox="0 0 360 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración CG: El Jardín y la calma de Epicuro">
+        <rect width="360" height="225" fill="#0F2319"/>
+        <circle cx="180" cy="112" r="76" fill="none" stroke="#6AA878" stroke-width="1.6"/>
+        <path d="M180 48 C216 80, 216 144, 180 176 C144 144, 144 80, 180 48 Z" fill="#6AA878" fill-opacity="0.28" stroke="#FFF0BE" stroke-width="1.8"/>
+      </svg>`
+  },
+  fil_15_zenon: {
+    id: 'cg_zenon',
+    title: 'Firmeza de la Stoa Poikile',
+    subtitle: 'Zenón de Citio · Final Real',
+    quote: 'Hice un viaje próspero el día en que naufragué, pues aprendí a gobernar mi propio timón.',
+    caption: 'Distinguir lo que depende de nosotros y sostener el freno interior convierte la adversidad en fortaleza.',
+    accent: '#B26858',
+    renderSvg: () => `
+      <svg viewBox="0 0 360 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración CG: El Pórtico Pintado y el freno">
+        <rect width="360" height="225" fill="#241214"/>
+        <rect x="116" y="48" width="128" height="128" fill="none" stroke="#B26858" stroke-width="1.8"/>
+        <polygon points="180,32 260,112 180,192 100,112" fill="#B26858" fill-opacity="0.24" stroke="#FFF0BE" stroke-width="1.8"/>
+      </svg>`
   }
+};
+
+export const EXTRA_SCENE_QUOTES = {
+  filosofia_cap01_tales: 'Conócete a ti mismo y observa el principio que une todo lo que cambia.',
+  fil_02_heraclito: 'Nadie se baña dos veces en el mismo río, pues nuevas aguas corren siempre bajo una misma medida.',
+  fil_03_parmenides: 'Lo mismo es pensar y ser: solo el examen firme distingue la verdad de la apariencia.',
+  fil_04_anaximandro: 'Las cosas regresan al origen del que brotaron según la necesidad y el orden del tiempo.',
+  fil_05_anaximenes: 'Así como nuestra alma, que es aire, nos sostiene, el aliento y el aire envuelven el cosmos entero.',
+  fil_06_pitagoras: 'Educa la medida desde temprano y la armonía acompañará cada paso del camino.',
+  fil_07_empedocles: 'Nada nace de la nada absoluta: solo hay mezcla y separación de lo que permanece.'
 };
 
 /* ==================== MAPA VISUAL DEL LOGOS (CONSTELACIÓN SVG INTERACTIVA) ==================== */
