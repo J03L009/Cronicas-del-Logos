@@ -21,6 +21,10 @@ import {
   EXTRA_SCENE_QUOTES,
   renderLogosMapSvg
 } from './archiveViews.js';
+import {
+  getExtraCinematicScript,
+  renderExtraCinemaMotifSvg
+} from './extraCinematic.js';
 import { CHAPTER_VISUAL_THEMES } from './portraits.js';
 import {
   preloadChapterBackground,
@@ -5134,7 +5138,14 @@ class LogosEngine {
     }
   }
 
-  startExtraScenes() {
+  startExtraScenes(options = {}) {
+    const chapterId = options.chapterId || this.activeChapter?.id || null;
+    const script = chapterId ? getExtraCinematicScript(chapterId) : null;
+    if (script) {
+      this.playExtraCinematic(chapterId, { returnTo: options.returnTo || 'ending' });
+      return;
+    }
+
     if (!this.activeChapter || !Array.isArray(this.activeChapter.escenas_extra)) return;
     if (this.activeChapter.escenas_extra.length === 0) {
       this._showEndingSummaryScreen();
@@ -5158,6 +5169,308 @@ class LogosEngine {
     audio.setChapterContext(this.activeChapter.id);
     audio.setAmbient('final_real');
     this._renderNode(this.vn.currentNode);
+  }
+
+  _bindCinemaEventsOnce() {
+    if (this._cinemaBound) return;
+    this._cinemaBound = true;
+
+    const overlay = document.getElementById('extra-cinema-overlay');
+    const stage = document.getElementById('cinema-stage');
+    const btnNext = document.getElementById('btn-cinema-next');
+    const btnSkip = document.getElementById('btn-cinema-skip');
+    const btnClose = document.getElementById('btn-cinema-close');
+    const btnReplay = document.getElementById('btn-cinema-replay');
+    const btnContinue = document.getElementById('btn-cinema-continue');
+
+    if (btnNext) {
+      btnNext.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        this._advanceExtraCinemaBeat();
+      });
+    }
+    if (stage) {
+      stage.addEventListener('click', () => {
+        if (this._cinemaState && !this._cinemaState.inFinale) {
+          this._advanceExtraCinemaBeat();
+        }
+      });
+    }
+    if (btnSkip) {
+      btnSkip.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        this._showExtraCinemaFinale();
+      });
+    }
+    if (btnClose) {
+      btnClose.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        this.closeExtraCinematic();
+      });
+    }
+    if (btnReplay) {
+      btnReplay.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        if (this._cinemaState?.chapterId) {
+          audio.playSfx('choice');
+          this.playExtraCinematic(this._cinemaState.chapterId, {
+            returnTo: this._cinemaState.returnTo
+          });
+        }
+      });
+    }
+    if (btnContinue) {
+      btnContinue.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        audio.playSfx('choice');
+        this.closeExtraCinematic();
+      });
+    }
+
+    document.addEventListener('keydown', (ev) => {
+      if (!overlay || overlay.hidden) return;
+      if (ev.key === 'Escape') {
+        ev.preventDefault();
+        this.closeExtraCinematic();
+      } else if (ev.key === ' ' || ev.key === 'ArrowRight' || ev.key === 'Enter') {
+        if (this._cinemaState && !this._cinemaState.inFinale) {
+          ev.preventDefault();
+          this._advanceExtraCinemaBeat();
+        }
+      }
+    });
+  }
+
+  _clearCinemaTimer() {
+    if (this._cinemaAdvanceTimer) {
+      window.clearTimeout(this._cinemaAdvanceTimer);
+      this._cinemaAdvanceTimer = null;
+    }
+  }
+
+  playExtraCinematic(chapterId, { returnTo = 'ending' } = {}) {
+    const script = getExtraCinematicScript(chapterId);
+    const overlay = document.getElementById('extra-cinema-overlay');
+    if (!script || !overlay) return;
+
+    this._bindCinemaEventsOnce();
+    this._hideMicroTip();
+    this._cancelAutoAdvance();
+    this._clearCinemaTimer();
+    audio.stopSpeech();
+
+    const cinemaToken = (this._cinemaToken || 0) + 1;
+    this._cinemaToken = cinemaToken;
+    this._cinemaState = {
+      chapterId,
+      script,
+      beatIndex: 0,
+      inFinale: false,
+      returnTo,
+      token: cinemaToken
+    };
+
+    // Configurar estética y lienzo de escena
+    overlay.style.setProperty('--cinema-accent', script.accent || '#D4AF37');
+    overlay.dataset.motif = script.motif || '';
+    overlay.classList.remove('is-finale');
+
+    const kicker = document.getElementById('cinema-kicker');
+    const title = document.getElementById('cinema-title');
+    const loc = document.getElementById('cinema-loc');
+    const speakerLabel = document.getElementById('cinema-speaker-label');
+    const bgImg = document.getElementById('cinema-bg-img');
+    const motifSlot = document.getElementById('cinema-motif-slot');
+    const finale = document.getElementById('cinema-finale');
+    const subWrap = document.getElementById('cinema-subtitle-wrap');
+    const btnSkip = document.getElementById('btn-cinema-skip');
+    const btnNext = document.getElementById('btn-cinema-next');
+
+    if (kicker) kicker.textContent = `ESCENA EXTRA · CAPÍTULO ${script.roman}`;
+    if (title) title.textContent = script.title;
+    if (loc) loc.textContent = script.locationEra;
+    if (speakerLabel) speakerLabel.textContent = script.philosopher;
+    if (finale) finale.hidden = true;
+    if (subWrap) subWrap.hidden = false;
+    if (btnSkip) btnSkip.hidden = false;
+    if (btnNext) btnNext.hidden = false;
+
+    if (bgImg) {
+      bgImg.onerror = () => {
+        if (script.fallbackBg && !bgImg.dataset.fallbackApplied) {
+          bgImg.dataset.fallbackApplied = '1';
+          bgImg.src = script.fallbackBg;
+        }
+      };
+      bgImg.dataset.fallbackApplied = '';
+      bgImg.src = script.bgSrc || script.fallbackBg || '';
+      bgImg.alt = `Escena cinematográfica: ${script.title}`;
+    }
+
+    if (motifSlot) {
+      motifSlot.innerHTML = renderExtraCinemaMotifSvg(script);
+    }
+
+    // Mostrar overlay en modo cine puro a pantalla completa (oculta visualmente toda UI de novela visual)
+    overlay.hidden = false;
+    hydrateIcons(overlay);
+
+    // Música ambiental contemplativa profunda y contexto del capítulo
+    audio.setChapterContext(chapterId);
+    audio.setAmbient('final_real');
+
+    this._renderExtraCinemaBeat(0);
+  }
+
+  _renderExtraCinemaBeat(index) {
+    const st = this._cinemaState;
+    if (!st || st.token !== this._cinemaToken) return;
+    const { script } = st;
+    const beats = script.beats || [];
+    if (index >= beats.length) {
+      this._showExtraCinemaFinale();
+      return;
+    }
+
+    this._clearCinemaTimer();
+    st.beatIndex = index;
+    st.inFinale = false;
+
+    const beat = beats[index];
+    const overlay = document.getElementById('extra-cinema-overlay');
+    const bgWrap = document.getElementById('cinema-bg-wrap');
+    const subText = document.getElementById('cinema-subtitle-text');
+    const progressFill = document.getElementById('cinema-progress-fill');
+    const stepIndicator = document.getElementById('cinema-step-indicator');
+    const btnNext = document.getElementById('btn-cinema-next');
+
+    // Actualizar clase de plano/atmósfera (p. ej. oscurecimiento y corona del eclipse en Tales)
+    if (overlay) {
+      overlay.dataset.beat = String(index);
+      overlay.dataset.mood = beat.moodClass || '';
+    }
+
+    // Reiniciar animación Ken Burns suavemente por cada plano
+    if (bgWrap) {
+      bgWrap.className = 'cinema-stage__bg-wrap';
+      void bgWrap.offsetWidth;
+      bgWrap.classList.add(beat.camera || 'kb-zoom-in');
+    }
+
+    const spokenText = this._interpolatePlain(beat.text);
+    if (subText) {
+      subText.classList.remove('is-visible');
+      void subText.offsetWidth;
+      subText.textContent = spokenText;
+      subText.classList.add('is-visible');
+    }
+
+    const pct = Math.round(((index + 1) / beats.length) * 100);
+    if (progressFill) progressFill.style.width = `${pct}%`;
+    if (stepIndicator) stepIndicator.textContent = `${index + 1} / ${beats.length}`;
+    if (btnNext) {
+      const lbl = btnNext.querySelector('span:first-child');
+      if (lbl) lbl.textContent = index === beats.length - 1 ? 'Ver pergamino' : 'Siguiente plano';
+    }
+
+    // Solo habla el filósofo (sin Narrador). Al terminar la locución o el temporizador, avanza con suavidad.
+    const token = st.token;
+    const expectedBeat = index;
+    const fallbackMs = Math.max(4800, beat.durationMs || 6500);
+
+    const scheduleNext = (delayMs) => {
+      this._clearCinemaTimer();
+      this._cinemaAdvanceTimer = window.setTimeout(() => {
+        if (!this._cinemaState || this._cinemaState.token !== token || this._cinemaState.beatIndex !== expectedBeat || this._cinemaState.inFinale) {
+          return;
+        }
+        this._renderExtraCinemaBeat(expectedBeat + 1);
+      }, delayMs);
+    };
+
+    const spoke = audio.speak(spokenText, script.speakerRole, null, null, {
+      force: false,
+      onEnd: () => {
+        if (!this._cinemaState || this._cinemaState.token !== token || this._cinemaState.beatIndex !== expectedBeat || this._cinemaState.inFinale) {
+          return;
+        }
+        scheduleNext(1100);
+      }
+    });
+
+    // Temporizador de seguridad por si la voz está silenciada o el motor de voz no dispara onEnd
+    scheduleNext(spoke ? fallbackMs + 4500 : fallbackMs);
+  }
+
+  _advanceExtraCinemaBeat() {
+    const st = this._cinemaState;
+    if (!st || st.inFinale) return;
+    audio.stopSpeech();
+    this._clearCinemaTimer();
+    this._renderExtraCinemaBeat(st.beatIndex + 1);
+  }
+
+  _showExtraCinemaFinale() {
+    const st = this._cinemaState;
+    if (!st) return;
+    st.inFinale = true;
+    this._clearCinemaTimer();
+    audio.stopSpeech();
+
+    const { script, chapterId } = st;
+    const overlay = document.getElementById('extra-cinema-overlay');
+    const finale = document.getElementById('cinema-finale');
+    const subWrap = document.getElementById('cinema-subtitle-wrap');
+    const parchmentSlot = document.getElementById('cinema-finale-parchment');
+    const btnSkip = document.getElementById('btn-cinema-skip');
+    const btnNext = document.getElementById('btn-cinema-next');
+    const progressFill = document.getElementById('cinema-progress-fill');
+    const stepIndicator = document.getElementById('cinema-step-indicator');
+
+    if (overlay) overlay.classList.add('is-finale');
+    if (subWrap) subWrap.hidden = true;
+    if (btnSkip) btnSkip.hidden = true;
+    if (btnNext) btnNext.hidden = true;
+    if (progressFill) progressFill.style.width = '100%';
+    if (stepIndicator) stepIndicator.textContent = 'PERGAMINO FINAL';
+
+    if (parchmentSlot) {
+      parchmentSlot.innerHTML = renderParchmentQuoteHtml({
+        quote: script.finalQuote,
+        author: script.philosopher,
+        era: script.era,
+        sealMark: script.sealMark,
+        note: `${script.title} · ${script.locationEra}`
+      });
+    }
+
+    // Persistir frase sabia y desbloqueo de escena extra en localStorage v4 sin romper el esquema
+    if (chapterId && script.finalQuote && typeof storage.registerDiscoveredQuotes === 'function') {
+      storage.registerDiscoveredQuotes(chapterId, [script.finalQuote]);
+    }
+
+    if (finale) finale.hidden = false;
+    audio.playSfx('ending_real');
+  }
+
+  closeExtraCinematic() {
+    const overlay = document.getElementById('extra-cinema-overlay');
+    const st = this._cinemaState;
+    this._clearCinemaTimer();
+    audio.stopSpeech();
+    this._cinemaToken = (this._cinemaToken || 0) + 1;
+    this._cinemaState = null;
+
+    if (overlay) {
+      overlay.hidden = true;
+      overlay.classList.remove('is-finale');
+    }
+
+    if (st?.returnTo === 'gallery') {
+      this.openGallery(st.chapterId);
+    } else if (this.activeChapter) {
+      this._showEndingSummaryScreen();
+    }
   }
 
   _showEndingSummaryScreen() {
@@ -6850,7 +7163,7 @@ class LogosEngine {
       modeChoicePlan: null
     };
     this.closeGallery();
-    this.startExtraScenes();
+    this.startExtraScenes({ chapterId, returnTo: 'gallery' });
   }
 
   openGallery(focusChapterId = null) {

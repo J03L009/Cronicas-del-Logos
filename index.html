@@ -1308,6 +1308,74 @@
       </div>
     </div>
 
+    <!-- ==================== REPRODUCTOR CINEMATOGRÁFICO DE ESCENA EXTRA (PANTALLA COMPLETA) ==================== -->
+    <section id="extra-cinema-overlay" class="cinema-overlay" role="dialog" aria-modal="true" aria-labelledby="cinema-title" hidden>
+      <!-- Lienzo cinematográfico a pantalla completa (Ken Burns + motivo animado + partículas) -->
+      <div class="cinema-stage" id="cinema-stage" aria-hidden="true">
+        <div class="cinema-stage__bg-wrap" id="cinema-bg-wrap">
+          <img id="cinema-bg-img" class="cinema-stage__bg" src="" alt="" decoding="async" draggable="false">
+        </div>
+        <div class="cinema-stage__atmosphere" id="cinema-atmosphere"></div>
+        <div class="cinema-stage__motif" id="cinema-motif-slot"></div>
+        <div class="cinema-stage__vignette"></div>
+      </div>
+
+      <!-- Barra letterbox superior -->
+      <header class="cinema-bar cinema-bar--top">
+        <div class="cinema-meta">
+          <span class="cinema-meta__kicker" id="cinema-kicker">ESCENA EXTRA · CAPÍTULO I</span>
+          <h2 class="cinema-meta__title" id="cinema-title">El Eclipse del 585 a. C.</h2>
+          <p class="cinema-meta__loc" id="cinema-loc">Río Halis · 585 a. C.</p>
+        </div>
+        <div class="cinema-top-actions">
+          <button type="button" class="cinema-ctrl-btn" id="btn-cinema-skip" aria-label="Saltar al pergamino final">
+            <span>Saltar</span>
+          </button>
+          <button type="button" class="cinema-ctrl-btn cinema-ctrl-btn--close" id="btn-cinema-close" aria-label="Cerrar cortometraje">
+            <span class="icon-slot icon-slot--xs" data-icon="close"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Subtítulos cinematográficos inferiores (solo voz del filósofo) -->
+      <div class="cinema-subtitles" id="cinema-subtitle-wrap" role="region" aria-live="polite">
+        <span class="cinema-subtitles__speaker" id="cinema-speaker-label">Tales de Mileto</span>
+        <p class="cinema-subtitles__text" id="cinema-subtitle-text"></p>
+      </div>
+
+      <!-- Cierre ceremonial en pergamino con la frase sabia de la escena extra -->
+      <div class="cinema-finale" id="cinema-finale" hidden>
+        <div class="cinema-finale__inner">
+          <p class="cinema-finale__kicker" id="cinema-finale-kicker">RECUERDO PRESERVADO EN EL ARCHIVO</p>
+          <div class="cinema-finale__parchment" id="cinema-finale-parchment"></div>
+          <div class="cinema-finale__actions">
+            <button type="button" class="btn btn--secondary" id="btn-cinema-replay">
+              <span class="icon-slot icon-slot--xs" data-icon="play"></span>
+              <span>Repetir cortometraje</span>
+            </button>
+            <button type="button" class="btn btn--gold-solid" id="btn-cinema-continue">
+              <span>Continuar</span>
+              <span class="icon-slot icon-slot--xs" data-icon="chevron-right"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra letterbox inferior con progreso y avance -->
+      <footer class="cinema-bar cinema-bar--bottom">
+        <div class="cinema-progress" aria-hidden="true">
+          <span class="cinema-progress__fill" id="cinema-progress-fill" style="width:0%"></span>
+        </div>
+        <div class="cinema-bottom-row">
+          <span class="cinema-step-indicator" id="cinema-step-indicator">1 / 4</span>
+          <button type="button" class="cinema-next-btn" id="btn-cinema-next">
+            <span>Siguiente plano</span>
+            <span class="icon-slot icon-slot--xs" data-icon="chevron-right"></span>
+          </button>
+        </div>
+      </footer>
+    </section>
+
     <!-- ==================== AVISO CEREMONIAL DE LOGRO DESBLOQUEADO ==================== -->
     <button type="button" id="achievement-toast" class="achievement-toast" role="status" aria-live="polite" hidden>
       <span class="achievement-toast__seal" id="achievement-toast-seal" aria-hidden="true"></span>

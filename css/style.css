@@ -15381,3 +15381,504 @@ button:focus-visible {
     height: 6px;
   }
 }
+
+
+/* ============================================================================
+   REPRODUCTOR CINEMATOGRÁFICO DE ESCENAS EXTRA (PANTALLA COMPLETA · 60 FPS)
+   ============================================================================ */
+
+.cinema-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 240;
+  background: #04060B;
+  color: #F6EFE2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.cinema-overlay[hidden] {
+  display: none !important;
+}
+
+/* Lienzo visual cinematográfico a pantalla completa */
+.cinema-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.cinema-stage__bg-wrap {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  will-change: transform;
+}
+
+.cinema-stage__bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  opacity: 0.72;
+  transition: opacity 0.9s ease;
+}
+
+.cinema-overlay.is-finale .cinema-stage__bg {
+  opacity: 0.36;
+}
+
+/* Planos Ken Burns suaves a 60 FPS (solo transform) */
+.cinema-stage__bg-wrap.kb-zoom-in {
+  animation: cinemaKbZoomIn 14s ease-out forwards;
+}
+
+.cinema-stage__bg-wrap.kb-pan-right {
+  animation: cinemaKbPanRight 14s ease-out forwards;
+}
+
+.cinema-stage__bg-wrap.kb-pan-left {
+  animation: cinemaKbPanLeft 14s ease-out forwards;
+}
+
+.cinema-stage__bg-wrap.kb-drift-up {
+  animation: cinemaKbDriftUp 14s ease-out forwards;
+}
+
+@keyframes cinemaKbZoomIn {
+  from { transform: scale(1) translate3d(0, 0, 0); }
+  to { transform: scale(1.09) translate3d(0, -1.2%, 0); }
+}
+
+@keyframes cinemaKbPanRight {
+  from { transform: scale(1.06) translate3d(-2.5%, 0, 0); }
+  to { transform: scale(1.09) translate3d(2.2%, -0.8%, 0); }
+}
+
+@keyframes cinemaKbPanLeft {
+  from { transform: scale(1.06) translate3d(2.5%, 0, 0); }
+  to { transform: scale(1.09) translate3d(-2.2%, -0.8%, 0); }
+}
+
+@keyframes cinemaKbDriftUp {
+  from { transform: scale(1.04) translate3d(0, 2.2%, 0); }
+  to { transform: scale(1.1) translate3d(0, -2%, 0); }
+}
+
+/* Atmósfera cromática dinámica */
+.cinema-stage__atmosphere {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 38%, rgba(212, 175, 55, 0.14), rgba(5, 8, 16, 0.62) 72%);
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+
+.cinema-overlay[data-mood="cinema-mood--eclipse"] .cinema-stage__atmosphere {
+  background: radial-gradient(circle at 50% 38%, rgba(244, 210, 118, 0.22), rgba(4, 7, 16, 0.84) 68%);
+}
+
+.cinema-stage__motif {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.cinema-motif {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Viñeta cinematográfica para contraste AAA */
+.cinema-stage__vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(4, 6, 11, 0.82) 0%, rgba(4, 6, 11, 0.08) 22%, rgba(4, 6, 11, 0.06) 62%, rgba(4, 6, 11, 0.9) 100%);
+}
+
+/* ==================== ANIMACIONES DE MOTIVOS (60 FPS, SOLO TRANSFORM/OPACITY) ==================== */
+
+/* Cap. I — El Eclipse del 585 a. C. (Río Halis) */
+.cinema-motif--eclipse_585 .eclipse-sky-veil {
+  opacity: 0.28;
+  transition: opacity 1.4s ease;
+}
+.cinema-overlay[data-beat="1"] .cinema-motif--eclipse_585 .eclipse-sky-veil,
+.cinema-overlay[data-beat="2"] .cinema-motif--eclipse_585 .eclipse-sky-veil {
+  opacity: 0.72;
+}
+.cinema-overlay[data-beat="3"] .cinema-motif--eclipse_585 .eclipse-sky-veil {
+  opacity: 0.46;
+}
+
+.cinema-motif--eclipse_585 .eclipse-stars {
+  opacity: 0.15;
+  transition: opacity 1.4s ease;
+}
+.cinema-overlay[data-beat="1"] .cinema-motif--eclipse_585 .eclipse-stars,
+.cinema-overlay[data-beat="2"] .cinema-motif--eclipse_585 .eclipse-stars {
+  opacity: 0.88;
+}
+
+.cinema-motif--eclipse_585 .eclipse-moon-disc {
+  transform: translate3d(-58px, -8px, 0);
+  transition: transform 2.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cinema-overlay[data-beat="1"] .cinema-motif--eclipse_585 .eclipse-moon-disc,
+.cinema-overlay[data-beat="2"] .cinema-motif--eclipse_585 .eclipse-moon-disc {
+  transform: translate3d(0, 0, 0);
+}
+.cinema-overlay[data-beat="3"] .cinema-motif--eclipse_585 .eclipse-moon-disc {
+  transform: translate3d(14px, 3px, 0);
+}
+
+.cinema-motif--eclipse_585 .eclipse-ring-outer {
+  transform-origin: 400px 172px;
+  animation: cinemaOrbitSlow 32s linear infinite;
+}
+
+.cinema-motif--eclipse_585 .eclipse-ring-inner {
+  transform-origin: 400px 172px;
+  animation: cinemaPulseSoft 4.6s ease-in-out infinite;
+}
+
+.cinema-motif--eclipse_585 .eclipse-river-shimmer {
+  animation: cinemaPulseSoft 3.8s ease-in-out infinite;
+}
+
+/* Motivos reutilizables 60 FPS para Cap. II–XV */
+.cinema-motif .motif-orbit-slow {
+  animation: cinemaOrbitSlow 36s linear infinite;
+}
+
+.cinema-motif .motif-breathe {
+  transform-origin: 400px 190px;
+  animation: cinemaPulseSoft 5.2s ease-in-out infinite;
+}
+
+.cinema-motif .motif-float {
+  animation: cinemaFloatGentle 6s ease-in-out infinite;
+}
+
+.cinema-motif .motif-flow {
+  animation: cinemaFlowDrift 7.5s ease-in-out infinite alternate;
+}
+
+.cinema-motif .motif-embers {
+  animation: cinemaEmberRise 6.5s ease-in-out infinite alternate;
+}
+
+@keyframes cinemaOrbitSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes cinemaPulseSoft {
+  0%, 100% { opacity: 0.42; transform: scale(0.985); }
+  50% { opacity: 0.88; transform: scale(1.03); }
+}
+
+@keyframes cinemaFloatGentle {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
+}
+
+@keyframes cinemaFlowDrift {
+  0% { transform: translate3d(-12px, 0, 0); opacity: 0.44; }
+  100% { transform: translate3d(14px, -4px, 0); opacity: 0.78; }
+}
+
+@keyframes cinemaEmberRise {
+  0% { transform: translate3d(0, 10px, 0); opacity: 0.42; }
+  100% { transform: translate3d(0, -14px, 0); opacity: 0.9; }
+}
+
+/* ==================== BARRAS LETTERBOX SUPERIOR E INFERIOR ==================== */
+
+.cinema-bar {
+  position: relative;
+  z-index: 6;
+  background: linear-gradient(180deg, rgba(4, 6, 11, 0.94), rgba(4, 6, 11, 0.76));
+  border-color: rgba(212, 175, 55, 0.22);
+  padding: max(12px, env(safe-area-inset-top)) clamp(16px, 4vw, 34px) 12px;
+}
+
+.cinema-bar--top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.cinema-meta {
+  min-width: 0;
+}
+
+.cinema-meta__kicker {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cinema-accent, #E8C962);
+}
+
+.cinema-meta__title {
+  margin: 2px 0 0;
+  font-family: var(--font-display, 'Cinzel', Georgia, serif);
+  font-size: clamp(0.98rem, 2.2vw, 1.24rem);
+  font-weight: 600;
+  color: #FAF3E3;
+  line-height: 1.2;
+}
+
+.cinema-meta__loc {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  color: rgba(235, 224, 198, 0.76);
+}
+
+.cinema-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.cinema-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  background: rgba(14, 18, 30, 0.76);
+  color: #F4E8CD;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.cinema-ctrl-btn:hover,
+.cinema-ctrl-btn:focus-visible {
+  background: rgba(212, 175, 55, 0.2);
+  border-color: rgba(232, 201, 98, 0.75);
+}
+
+.cinema-ctrl-btn--close {
+  width: 36px;
+  padding: 0;
+}
+
+/* ==================== SUBTÍTULOS CINEMATOGRÁFICOS INFERIORES ==================== */
+
+.cinema-subtitles {
+  position: relative;
+  z-index: 6;
+  margin-top: auto;
+  padding: 20px clamp(18px, 6vw, 84px) 18px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(4, 6, 11, 0) 0%, rgba(4, 6, 11, 0.74) 48%, rgba(4, 6, 11, 0.92) 100%);
+  pointer-events: none;
+}
+
+.cinema-subtitles__speaker {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.38);
+  background: rgba(10, 14, 24, 0.76);
+  font-family: var(--font-display, 'Cinzel', Georgia, serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #F2D783;
+}
+
+.cinema-subtitles__text {
+  margin: 0 auto;
+  max-width: 760px;
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(1.16rem, 2.6vw, 1.56rem);
+  font-weight: 500;
+  line-height: 1.42;
+  color: #FCF7EB;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92);
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.cinema-subtitles__text.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* ==================== CIERRE CEREMONIAL EN PERGAMINO ==================== */
+
+.cinema-finale {
+  position: relative;
+  z-index: 7;
+  margin: auto;
+  width: min(92vw, 620px);
+  max-height: calc(100dvh - 150px);
+  overflow-y: auto;
+  padding: 12px 6px;
+  animation: cinemaFinaleFadeIn 0.55s ease forwards;
+}
+
+.cinema-finale[hidden] {
+  display: none !important;
+}
+
+@keyframes cinemaFinaleFadeIn {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.cinema-finale__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.cinema-finale__kicker {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #E8C962;
+  text-align: center;
+}
+
+.cinema-finale__parchment {
+  width: 100%;
+}
+
+.cinema-finale__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+/* Barra inferior letterbox */
+.cinema-bar--bottom {
+  background: rgba(4, 6, 11, 0.94);
+  border-top: 1px solid rgba(212, 175, 55, 0.2);
+  padding: 10px clamp(16px, 4vw, 34px) max(12px, env(safe-area-inset-bottom));
+}
+
+.cinema-progress {
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.cinema-progress__fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--cinema-accent, #D4AF37), #F6DC8C);
+  transition: width 0.45s ease;
+}
+
+.cinema-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cinema-step-indicator {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(235, 224, 198, 0.74);
+}
+
+.cinema-next-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 201, 98, 0.56);
+  background: rgba(212, 175, 55, 0.16);
+  color: #FAF1D8;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.cinema-next-btn:hover,
+.cinema-next-btn:focus-visible {
+  background: rgba(212, 175, 55, 0.28);
+  border-color: #F4DC8D;
+}
+
+/* ==================== RESPONSIVIDAD MÓVIL HORIZONTAL ==================== */
+@media (max-height: 460px) and (orientation: landscape) {
+  .cinema-bar--top {
+    padding: 6px 18px;
+  }
+  .cinema-meta__loc {
+    display: none;
+  }
+  .cinema-subtitles {
+    padding: 8px 28px 10px;
+  }
+  .cinema-subtitles__text {
+    font-size: 1.04rem;
+    line-height: 1.32;
+  }
+  .cinema-bar--bottom {
+    padding: 6px 18px 8px;
+  }
+  .cinema-progress {
+    margin-bottom: 6px;
+  }
+  .cinema-finale {
+    max-height: calc(100dvh - 102px);
+  }
+}
+
+/* ==================== RESPETO ESTRICTO A REDUCIR ANIMACIONES ==================== */
+[data-reduced-motion="true"] .cinema-stage__bg-wrap,
+[data-reduced-motion="true"] .cinema-motif .motif-orbit-slow,
+[data-reduced-motion="true"] .cinema-motif .motif-breathe,
+[data-reduced-motion="true"] .cinema-motif .motif-float,
+[data-reduced-motion="true"] .cinema-motif .motif-flow,
+[data-reduced-motion="true"] .cinema-motif .motif-embers,
+[data-reduced-motion="true"] .cinema-motif--eclipse_585 .eclipse-ring-outer,
+[data-reduced-motion="true"] .cinema-motif--eclipse_585 .eclipse-ring-inner,
+[data-reduced-motion="true"] .cinema-motif--eclipse_585 .eclipse-river-shimmer {
+  animation: none !important;
+}

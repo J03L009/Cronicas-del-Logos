@@ -513,13 +513,13 @@ export const CHAPTER_CG_META = {
 };
 
 export const EXTRA_SCENE_QUOTES = {
-  filosofia_cap01_tales: 'Conócete a ti mismo y observa el principio que une todo lo que cambia.',
-  fil_02_heraclito: 'Nadie se baña dos veces en el mismo río, pues nuevas aguas corren siempre bajo una misma medida.',
-  fil_03_parmenides: 'Lo mismo es pensar y ser: solo el examen firme distingue la verdad de la apariencia.',
-  fil_04_anaximandro: 'Las cosas regresan al origen del que brotaron según la necesidad y el orden del tiempo.',
-  fil_05_anaximenes: 'Así como nuestra alma, que es aire, nos sostiene, el aliento y el aire envuelven el cosmos entero.',
-  fil_06_pitagoras: 'Educa la medida desde temprano y la armonía acompañará cada paso del camino.',
-  fil_07_empedocles: 'Nada nace de la nada absoluta: solo hay mezcla y separación de lo que permanece.'
+  filosofia_cap01_tales: 'Lo más sabio es el tiempo, pues todo lo revela.',
+  fil_02_heraclito: 'La naturaleza ama ocultarse.',
+  fil_03_parmenides: 'No dejes que la costumbre de múltiples experiencias te obligue a dirigir por este camino una mirada sin rumbo.',
+  fil_04_anaximandro: 'Las cosas se pagan unas a otras culpa y reparación por su injusticia según el orden del tiempo.',
+  fil_05_anaximenes: 'La condensación y la rarefacción producen los contrarios.',
+  fil_06_pitagoras: 'Educa a los niños y no será necesario castigar a los hombres.',
+  fil_07_empedocles: 'Doble es la verdad que diré: unas veces crece para ser uno solo a partir de lo múltiple, y otras se separa para ser múltiple a partir de lo uno.'
 };
 
 /* ==================== MAPA VISUAL DEL LOGOS (CONSTELACIÓN SVG INTERACTIVA) ==================== */
